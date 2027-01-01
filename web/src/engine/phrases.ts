@@ -372,4 +372,6 @@ export const PHRASES: string[] = [
   "Q&As and interviews",
   "live streams",
   "usual uploads",
+  "Moving background",
+  "The pattern behind this page is printed from this plan: one petal for each creator, as wide as their share of the money.",
 ];

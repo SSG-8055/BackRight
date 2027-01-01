@@ -59,6 +59,7 @@ See [docs/design.md](docs/design.md) for the full design.
 - **See everyone it compared**, by price and forecast, and try any creator by number.
 - **See where topics are heading**, with the range around each six-week forecast.
 - **Go back.** Every version of the plan is kept side by side.
+- **A background printed from your plan.** Behind the page is a moving banknote pattern with one petal for each creator, as wide as their share of the money. It redraws when the plan changes, answers the pointer, and can be paused.
 - **Save, share, print, download or listen to it.** Dark and light mode included.
 
 There is no login on purpose. Saved plans stay in the visitor's browser and a shared link carries the request itself, so there is no account, password or personal data to protect.

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Colleague, what } from "./engine/colleague.ts";
+import { Backdrop, engrave, strike } from "./Backdrop.tsx";
 import { capital, count, day, list, money, percent, rupees, solid } from "./engine/format.ts";
 import { language, LANGUAGES, locale, rightToLeft, speak, t } from "./engine/i18n.ts";
 import { Intel } from "./engine/model.ts";
@@ -35,6 +36,7 @@ export function App() {
   const [broken, setBroken] = useState(false);
   const [view, setView] = useState<"plan" | "proof">(location.hash === "#proof" ? "proof" : "plan");
   const [lang, setLang] = useState("en"), [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme as Theme) ?? "light");
+  const [moving, setMoving] = useState(() => recall("moving", !matchMedia("(prefers-reduced-motion: reduce)").matches));
   const [intro, setIntro] = useState(() => !location.hash && !recall("seen", false)), [menu, setMenu] = useState(false), [desk, setDesk] = useState(false);
 
   const choose = (next: string) => speak(next).then(() => {
@@ -58,6 +60,7 @@ export function App() {
   return (
     <>
       {intro && <Intro key={lang + theme} onDone={() => { remember("seen", true); setIntro(false); }} />}
+      <Backdrop moving={moving && !intro} theme={theme} />
       <header className="bar" inert={intro}>
         <a className="brand" href="#" onClick={() => setView("plan")}><img src="/icon.svg" alt="" width="26" height="26" />BackRight</a>
         <nav>
@@ -65,6 +68,8 @@ export function App() {
           <button className="link" onClick={() => setIntro(true)}>{t("Watch the intro")}</button>
           <label className="tongue"><span className="hide">{t("Language")}</span>
             <select value={lang} onChange={(e) => choose(e.target.value)}>{LANGUAGES.map(([c, name]) => <option key={c} value={c} lang={c}>{name}</option>)}</select></label>
+          <button className="theme" aria-pressed={moving} aria-label={t("Moving background")} title={t("Moving background")} onClick={() => { remember("moving", !moving); setMoving(!moving); }}><svg viewBox="0 0 24 24" aria-hidden="true">{moving
+            ? <path d="M3 8c3-4 6-4 9 0s6 4 9 0M3 16c3-4 6-4 9 0s6 4 9 0" /> : <path d="M3 8h18M3 16h18" />}</svg></button>
           <button className="theme" onClick={flip} aria-label={theme === "dark" ? t("Use light mode") : t("Use dark mode")}><svg viewBox="0 0 24 24" aria-hidden="true">{theme === "dark"
             ? <><circle cx="12" cy="12" r="4.5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" /></> : <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />}</svg></button>
           {desk && view === "plan" && <button className="plain options" aria-expanded={menu} onClick={() => setMenu(!menu)}>{t("Options")}</button>}
@@ -100,6 +105,9 @@ function Desk({ pl, lang, menu, onMenu, onDesk }: { pl: Planner | null; lang: st
     if (!m.has(t)) m.set(t, HUES[m.size] ?? "var(--soft)");
     return m.get(t)!;
   }, []);
+
+  useEffect(() => engrave(now && now.plan.picks.map((p) => ({ share: p.spend, hue: colour(p.topic) }))), [now]);
+  useEffect(() => { if (approved) strike(); }, [approved]);
 
   const land = (brief: Brief, said: string, answered = known) => {
     const plan = pl!.plan(brief);
@@ -194,7 +202,6 @@ if (o.op === "doubt") return reply(`${t("My 80% range is {a} to {b} {w}, so abou
   if (!now || !pl || !co)
     return (
       <main className="start">
-        <Guilloche />
         <h1>{t("What are you launching, and what can you spend?")}</h1>
         <Talk big placeholder={t(EXAMPLES[0])} busy={busy || (pl ? "" : t("Loading creators"))} onSay={handle} action={t("Plan it")} />
         {notes.length > 0 && <p className="say" role="status">{notes.at(-1)!.reply}</p>}
@@ -310,7 +317,7 @@ if (o.op === "doubt") return reply(`${t("My 80% range is {a} to {b} {w}, so abou
           {approved && <button className="plain" onClick={() => save(plan, co, notes)}>{t("Download the plan")}</button>}
           {result && <button className="plain" onClick={fresh}>{t("Start another")}</button>}
         </section>
-        <p className="fine">{t("Creator names are hidden and prices are simulated. Forecasts are for sponsored posts, planned as if today were {day}.", { day: day(pl.intel.meta.today) })}</p>
+        <p className="fine">{t("Creator names are hidden and prices are simulated. Forecasts are for sponsored posts, planned as if today were {day}.", { day: day(pl.intel.meta.today) })} {t("The pattern behind this page is printed from this plan: one petal for each creator, as wide as their share of the money.")}</p>
       </main>
       <Sheet plan={plan} colleague={co} />
       <p className={"told" + (told ? " on" : "")} role="status">{told}</p>
@@ -367,15 +374,6 @@ function Talk({ big, placeholder, busy, onSay, action }: { big?: boolean; placeh
       </div>
     </form>
   );
-}
-
-/** Rosette of the kind printed on banknotes. */
-function Guilloche() {
-  const d = useMemo(() => Array.from({ length: 22 }, (_, k) => "M" + Array.from({ length: 241 }, (_, i) => {
-    const a = (i / 240) * 2 * Math.PI, r = 150 + 92 * Math.sin(6 * a + k * 0.29) * Math.cos(k * 0.07) + k * 5.5;
-    return `${(400 + 1.5 * r * Math.cos(a)).toFixed(1)},${(300 + r * Math.sin(a)).toFixed(1)}`;
-  }).join("L")).join(""), []);
-  return <svg className="rosette" viewBox="0 0 800 600" aria-hidden="true"><path d={d} /></svg>;
 }
 
 const given_ = (notes: Note[]) => notes.some((n) => amounts(inEnglish(n.said)).length);

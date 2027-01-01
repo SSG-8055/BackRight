@@ -15,6 +15,7 @@
   --go: #c9307f; --going: #dd4892; --focus: #6cc0ee; --them: #77839c; --out: #ff9c8c; --shade: #05091799;
 }
 * { box-sizing: border-box; }
+.backdrop { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
 body { margin: 0; min-height: 100vh; overflow-x: clip; }
 [hidden] { display: none !important; }
 h1, h2, h3, p, ul, dl, figure { margin: 0; }
@@ -34,7 +35,7 @@ button:disabled { cursor: default; opacity: .5; }
 .bar nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: .4rem 1.1rem; font-size: .95rem; }
 .link { background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: .2em; min-height: 36px; }
 .tongue select { font: inherit; color: inherit; background: var(--sheet); border: 1.5px solid var(--line); border-radius: 10px; min-height: 40px; padding: .2rem .5rem; max-width: 9.5rem; }
-.theme { background: none; border: 1.5px solid var(--line); border-radius: 10px; width: 40px; height: 40px; display: grid; place-items: center; }
+.theme { background: var(--sheet); border: 1.5px solid var(--line); border-radius: 10px; width: 40px; height: 40px; display: grid; place-items: center; }
 .theme:hover, .tongue select:hover { border-color: var(--ink); }
 .theme svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -46,9 +47,6 @@ button:disabled { cursor: default; opacity: .5; }
 
 .start { position: relative; max-width: 1240px; margin: 0 auto; padding: clamp(1.5rem, 9vh, 6rem) clamp(1rem, 4vw, 3.5rem) 3rem; display: grid; gap: 1.6rem; }
 .start h1 { font-size: clamp(2.2rem, 6.2vw, 4.9rem); font-weight: 700; font-stretch: 122%; line-height: 1.02; max-width: 15ch; letter-spacing: -.025em; }
-.start > :not(.rosette) { position: relative; }
-.rosette { position: absolute; right: -22%; top: -9%; width: min(84%, 1040px); overflow: visible; pointer-events: none; }
-.rosette path { fill: none; stroke: var(--h1); stroke-width: .8; opacity: .3; }
 .talk { background: var(--sheet); border: 1.5px solid var(--ink); border-radius: 14px; display: flex; align-items: flex-end; padding: .5rem; gap: .5rem; }
 .talk textarea { flex: 1; min-width: 0; border: 0; background: none; resize: none; padding: .55rem .7rem; field-sizing: content; max-height: 9rem; outline: 0; }
 .talk:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 35%, transparent); }
@@ -245,6 +243,7 @@ th:first-child, td:first-child { text-align: start; padding-left: 0; }
 }
 @media (max-width: 640px) { .card { grid-template-columns: minmax(0, 1fr); } .card form { grid-column: 1; grid-row: auto; } }
 @media print {
+  .backdrop { display: none; }
   :root, :root[data-theme="dark"] { --paper: #fff; --ink: #000; --soft: #333; --line: #bbb; font-size: 11pt; }
   .bar, .side, .desk, .told, .intro { display: none !important; } .frame { display: block; padding: 0; }
   .sheet { display: grid; gap: .7rem; } .sheet h1 { font-size: 20pt; } .sheet ul { padding-inline-start: 1.1rem; } .sheet td:first-child { width: 48%; } .sheet tr { break-inside: avoid; }
@@ -253,3 +252,7 @@ th:first-child, td:first-child { text-align: start; padding-left: 0; }
 
 /* drawings keep left and right, whatever the language */
 svg { direction: ltr; } [dir="rtl"] svg :is(text, tspan) { unicode-bidi: plaintext; }
+/* charts keep clear paper under them, so no background line can be mistaken for data */
+:is(.stage > :first-child, .curve > svg, .map > svg, .trends svg, .promise svg) { background: color-mix(in srgb, var(--paper) 86%, transparent); box-shadow: 0 0 18px 14px color-mix(in srgb, var(--paper) 86%, transparent); border-radius: 12px; }
+/* text that sits straight on the pattern gets a little paper around each letter */
+:is(.start, .bar, .brief) :is(h1, p, a, .link, .token, .example) { text-shadow: 0 0 3px var(--paper), 0 0 6px var(--paper), 0 0 10px var(--paper); }

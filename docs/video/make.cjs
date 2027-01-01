@@ -22,7 +22,7 @@ iframe{border:0;width:1536px;height:760px;transform:scale(1.25);transform-origin
 
 (async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "demo-"));
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
   page.setDefaultTimeout(8000);
   await page.route("**/demo.html", (r) => r.fulfill({ contentType: "text/html", body: FRAME }));
@@ -83,7 +83,7 @@ iframe{border:0;width:1536px;height:760px;transform:scale(1.25);transform-origin
   await see(app.locator(".reply"), "center"); await wait(3.5);
   await say("The boss asks for the famous name. BackRight tries it and shows what it would cost.");
   await click(app.locator(".tries button", { hasText: "Why not C" })); await wait(5);
-  await say("It works in 20 languages, typed or read, in light or dark.");
+  await say("20 languages, light or dark. Even the background is printed from the plan: one petal per creator, sized by money.");
   const choose = app.locator("header select, select").first();
   await see(app.locator("h1").first()); await point(choose); await choose.selectOption("hi"); await wait(2.2);
   await click(app.locator(".top .theme, button[aria-label*='डार्क'], button[aria-label*='dark' i]").first()); await wait(1.2);
@@ -104,6 +104,7 @@ iframe{border:0;width:1536px;height:760px;transform:scale(1.25);transform-origin
   await cdp.send("Page.stopScreencast");
   await browser.close();
 
+  // a slow computer takes longer to record, so the film is fitted to two minutes
   let list = "";
   frames.forEach(([t, data], i) => {
     const f = path.join(dir, `${i}.jpg`);
@@ -111,7 +112,7 @@ iframe{border:0;width:1536px;height:760px;transform:scale(1.25);transform-origin
     list += `file '${f}'\nduration ${Math.max(0.001, (frames[i + 1]?.[0] ?? end) - t).toFixed(4)}\n`;
   });
   fs.writeFileSync(path.join(dir, "list.txt"), list);
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", path.join(dir, "list.txt"), "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-movflags", "+faststart", out]);
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", path.join(dir, "list.txt"), "-vf", `setpts=PTS*${Math.min(1, 118 / (end - began)).toFixed(4)},fps=30,format=yuv420p`, "-c:v", "libx264", "-preset", "veryfast", "-crf", "24", "-movflags", "+faststart", out]);
   fs.rmSync(dir, { recursive: true });
   console.log(`${frames.length} frames, ${(end - began).toFixed(1)} seconds, ${out}`);
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -370,3 +370,5 @@ reaksi
 tanya jawab dan wawancara
 siaran langsung
 unggahan biasa
+Latar bergerak
+Pola di balik halaman ini dibuat dari rencana ini: satu kelopak untuk tiap kreator, selebar bagian uangnya.

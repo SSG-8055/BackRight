@@ -2,7 +2,7 @@
  * Turns what the manager typed into changes to the brief. The language model produces the
  * same list of changes; this reader checks its output, and stands in when it is unreachable.
  */
-import type { Brief, Meta, Plan } from "./types.ts";
+import type { Agent, Brief, Meta, Plan } from "./types.ts";
 
 export type Op =
   | { op: "budget"; value: number }
@@ -19,6 +19,7 @@ export type Op =
   | { op: "out" | "keep" | "trust" | "why" | "why_not"; id: string }
   | { op: "price"; id: string; value: number }
   | { op: "views"; id: string; factor: number }
+  | { op: "agent"; id: Agent; on: boolean }
   | { op: "why_not_famous" | "compare" | "approve" | "undo" | "doubt" };
 
 /** product or audience word -> topics that reach those people, and how closely (a judgement, not data) */
@@ -103,6 +104,9 @@ export function read(raw: string, meta: Meta, plan: Plan | null, looking: string
   if (plan && /most.followed|usual way|compare|versus|\bvs\b/.test(t)) return [{ op: "compare" }];
   if (plan && /how sure|wrong|confident|risk(?:s)? here|trust you/.test(t) && !id) return [{ op: "doubt" }];
   if (plan && id && /\bwhy\b|explain|tell me about/.test(t)) return [{ op: "why", id }];
+
+  const agent = plan && t.match(/\b(?:switch|turn)\s+(on|off)\b.*?\b(trend|intel|audit)/) || plan && t.match(/\b(?:switch|turn)\b.*?\b(trend|intel|audit)\w*(?: scout)?\s+(on|off)\b/);
+  if (agent) { const on = agent.includes("on"); return [{ op: "agent", id: agent.find((x) => /^(trend|intel|audit)$/.test(x)) as Agent, on }]; }
 
   const cash = amounts(raw);
   if (id) {
@@ -201,6 +205,7 @@ export function apply(b: Brief, ops: Op[]): Brief {
     else if (o.op === "add_topic") { n.topics[o.id] = Math.max(n.topics[o.id] ?? 0, .9); n.avoid = without(n.avoid, o.id); }
     else if (o.op === "drop_topic") { delete n.topics[o.id]; n.avoid = [...without(n.avoid, o.id), o.id]; }
     else if (o.op === "avoid") { delete n.topics[o.id]; n.avoid = [...without(n.avoid, o.id), o.id]; }
+    else if (o.op === "agent") n.off = [...(n.off ?? []).filter((a) => a !== o.id), ...(o.on ? [] : [o.id])];
     else if (o.op === "goal") n.goal = o.value;
     else if (o.op === "risk") n.risk = o.value;
     else if (o.op === "size") n.size = o.value;

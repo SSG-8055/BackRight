@@ -9,12 +9,22 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types --no-warnings --test scripts/engine.test.ts",
+    "test": "node --experimental-strip-types --no-warnings --test scripts/*.test.ts",
     "plan-test": "node --experimental-strip-types --no-warnings scripts/plan-test.ts",
     "plan-range": "node --experimental-strip-types --no-warnings scripts/plan-range.ts"
   },
   "dependencies": {
+    "@fontsource-variable/anek-bangla": "^6.0.0",
+    "@fontsource-variable/anek-devanagari": "^6.0.0",
+    "@fontsource-variable/anek-gujarati": "^6.0.0",
+    "@fontsource-variable/anek-gurmukhi": "^6.0.0",
+    "@fontsource-variable/anek-kannada": "^6.0.0",
     "@fontsource-variable/anek-latin": "^6.0.1",
+    "@fontsource-variable/anek-malayalam": "^6.0.0",
+    "@fontsource-variable/anek-odia": "^6.0.0",
+    "@fontsource-variable/anek-tamil": "^6.0.0",
+    "@fontsource-variable/anek-telugu": "^6.0.0",
+    "@fontsource-variable/noto-sans-arabic": "^6.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

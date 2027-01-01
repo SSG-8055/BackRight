@@ -110,7 +110,7 @@ html = f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>BackRight
 <tr><th>Views against the same planner using recent averages</th><td>no clear difference</td></tr></table></section>
 
 <img class="shot" src="plan.png" alt="BackRight's plan for a sunscreen launch">
-<p class="cap">The plan for that sentence. Threads show where the money goes. Shapes on the right show the range of views forecast for each creator.</p>
+<p class="cap">The plan for that sentence, with the controls hidden. Threads show where the money goes. Shapes on the right show the range of views forecast for each creator.</p>
 
 <h2>Data</h2>
 <p>We used YouNiverse (Ribeiro and West, 2021, CC BY 4.0), a public record of English-language YouTube. After cleaning, it gave us {inr(meta['posts'])} posts by {inr(meta['creatorsStudied'])} public channels, with weekly follower and view counts up to late 2019. Channel ids were hashed and names removed. Titles were used to find topics and formats and as model inputs. They are not shown or shared; the app carries only coded words.</p>
@@ -128,7 +128,8 @@ html = f"""<!doctype html><html lang="en"><meta charset="utf-8"><title>BackRight
 <tr><td>Strong forecast, but something to check</td><td>One post at most, valued from the low end of the range.</td></tr>
 <tr><td>Strong creator, but the topic is slowing</td><td>Their value is cut by the forecast drop. They stay only if they still win.</td></tr>
 <tr><td>Manager disagrees with a forecast</td><td>Their adjustment is used and the plan is made again.</td></tr></table>
-<p><b>The language model</b> reads the manager's words, in English or Hinglish, and phrases replies. It never supplies a number: a budget counts only if the manager said it, and a reply containing any figure outside the plan's facts is thrown away. If it is unavailable, a built-in reader takes over.</p>
+<p><b>The language model</b> reads the manager's words, in any of 20 languages or Hinglish, and phrases replies. It never supplies a number: a budget counts only if the manager said it, and a reply containing any figure outside the plan's facts is thrown away. If it is unavailable, a built-in reader takes over.</p>
+<p><b>The manager stays in charge.</b> They can type, or use sliders for budget, risk and limits. They can switch an agent off to see the plan without it, read the chance of reaching any number they might promise, see what more or less money would buy, and return to any earlier version.</p>
 
 <h2>Test 1: later posts, against two simple baselines</h2>
 <p>We tested on {inr(m['rows']['test'])} posts by {inr(m['rows']['creators_test'])} creators, published from 1 July to 15 September 2019. The average miss, as a multiple of the true views:</p>

@@ -60,6 +60,8 @@ export type Brief = {
   prices: Record<string, number>;
   /** manager thinks the forecast is off by this factor */
   views: Record<string, number>;
+  /** agents the manager switched off */
+  off?: Agent[];
 };
 
 /** 80% range, the typical result, and the average result with occasional hits counted in */

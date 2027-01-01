@@ -1,0 +1,372 @@
+lakh
+crore
+tayangan
+suka
+Data kreator tidak termuat. Periksa koneksi Anda, lalu muat ulang halaman.
+Kembali ke rencana
+Bisakah saya percaya prakiraannya?
+Tonton pengantar
+Bahasa
+Pakai mode terang
+Pakai mode gelap
+Opsi
+Sedang menghitung
+Membaca permintaan Anda
+Saya belum tahu ini untuk siapa. Apa yang Anda jual, dan siapa yang sebaiknya membelinya?
+Sepertinya itu tidak mengubah rencana. Anda bisa mengubah anggaran, topik, atau risiko, atau bertanya tentang kreator lewat nomornya.
+Belum ada yang bisa dibatalkan.
+Kembali ke rencana sebelumnya.
+Dukung {id} untuk {n} unggahan.
+Dengan uang yang sama, kreator dengan pengikut terbanyak adalah {ids}.
+Dari mereka saya perkirakan sekitar {a} {w}, dibanding {b} dari rencana ini.
+Itu {x} kali lipat.
+Rentang 80% saya {a} sampai {b} {w}, jadi sekitar satu dari lima kali hasilnya di luar itu.
+Disetujui. Tidak ada yang dikirim ke siapa pun. Anda bisa mengunduh rencana, atau melihat hasil nyata unggahan berikutnya dari para kreator ini.
+Dibuka dari tautan
+Membuka hasil nyata
+Apa yang Anda luncurkan, dan berapa yang bisa Anda belanjakan?
+Memuat kreator
+Buat rencana
+Atau mulai dari salah satu ini
+Rencana tersimpan
+Rencana tanpa judul
+BackRight belajar dari {n} video nyata di {c} kanal publik. Ia merencanakan seolah hari ini {day}, agar prakiraannya bisa dibandingkan dengan yang terjadi kemudian. Harga kreator adalah simulasi.
+aktif
+nonaktif
+Simpan rencana ini
+Tersimpan di perangkat ini
+Salin tautannya
+Tautan disalin. Siapa pun yang membukanya melihat rencana ini.
+Peramban Anda memblokir penyalinan.
+Cetak atau simpan sebagai PDF
+Unduh rencana
+Bacakan untuk saya
+Mulai lagi
+Rencana
+Untuk {product}, saya melihat kreator tentang:
+peluncuran Anda
+Hapus {topic}
+Anda tidak menyebut anggaran, jadi saya anggap {m}.
+Pakai versi itu
+Jawaban Anda bisa memindahkan {m} ke kreator lain.
+Baik, itu yang saya asumsikan. Rencananya tetap.
+Kenapa bukan {id}?
+Bandingkan dengan kreator berpengikut terbanyak
+Seberapa yakin Anda?
+Batalkan
+Cara biasa, dengan uang yang sama
+{n} pengikut
+Perkiraan: {a} {w}, dibanding {b} dari rencana ini.
+Rencanakan dengan {m}
+Di mana buktinya bertentangan
+Apa yang diubah tiap agen
+Apa yang Anda lepaskan
+Tetap coba
+Apa yang bisa membuktikan saya salah
+Pertanyakan atau ubah
+Kirim
+Setujui
+Setujui {m}
+Lihat yang benar-benar terjadi
+Nama kreator disembunyikan dan harga disimulasikan. Prakiraan untuk unggahan bersponsor, seolah hari ini {day}.
+Rencana tersimpan
+Hasil unggahan nyata para kreator itu
+Unggahan dalam rencana Anda benar-benar mendapat {n} {w}
+Prakiraan saya {a} sampai {b}.
+Totalnya berada di dalam rentang saya.
+Totalnya di bawah rentang saya.
+Totalnya di atas rentang saya.
+{k} dari {n} unggahan berada di dalam rentangnya sendiri.
+{n} unggahan yang direncanakan tidak punya padanan nyata, jadi uang itu tidak terpakai.
+Rencana ini
+Kreator berpengikut terbanyak
+Itu {x} kali hasil kreator berpengikut terbanyak.
+Itu {p} lebih banyak dari kreator berpengikut terbanyak.
+Kali ini kreator berpengikut terbanyak akan lebih baik, sebesar {p}.
+Belanja: {a} di sini, {b} di sana, dengan harga asumsi yang sama.
+Satu rencana tidak membuktikan banyak.
+Lihat hasilnya di banyak rencana
+Tiap unggahan dicocokkan dengan video nyata berikutnya dari kreator itu setelah {day}. Itu bukan iklan Anda, jadi anggap ini uji prakiraan, bukan kampanye nyata.
+Mendengarkan
+Bicara
+Tujuan: dilihat orang yang tepat
+Tujuan: membuat orang bereaksi
+bermain aman
+mengejar hasil tinggi
+kreator kecil
+kreator besar
+India dulu
+menghindari {topics}
+{n} unggahan
+Kami meluncurkan tabir surya untuk mahasiswa dan punya ₹10 lakh.
+Protein bar untuk orang yang baru ikut gym. 6 lakh, dan saya tidak boleh gagal.
+Earbud murah baru, 15 lakh, saya ingin orang membicarakannya. Jangan kanal judi.
+Anda punya uang untuk kreator.
+Salah pilih, uangnya hilang. Dan tak ada yang memberi tahu alasannya.
+Ratusan tampak cocok.
+Yang paling terkenal mudah dibela, dan sering paling tidak sepadan harganya.
+Tiga agen membaca buktinya.
+Trend Scout mengikuti topik. Influencer Intel memprakirakan tayangan. Campaign Auditor mempertanyakan angka aneh.
+Anda mendapat satu rencana.
+Siapa yang didukung, berapa untuk masing-masing, apa yang diharapkan, dan alasannya.
+Bantah, dan ia merencanakan ulang.
+Potong anggaran, ragukan prakiraan, atau minta nama terkenal. Ia menunjukkan biayanya.
+Lalu cocokkan dengan kenyataan.
+Ia merencanakan seolah Juli 2019, agar Anda bisa melihat hasil nyata unggahan berikutnya.
+Apa yang dilakukan BackRight
+Rencanakan anggaran saya
+Langsung ke aplikasi
+Jeda
+Putar
+Tutup
+Di halaman ini
+Agen yang bekerja
+Nonaktifkan satu untuk melihat rencana tanpanya.
+Simpan dan bagikan
+Rencana tersimpan tetap di perangkat ini. Tidak perlu akun.
+Hapus {name}
+Kontrol
+Apa yang bisa Anda janjikan
+Uang lebih atau kurang
+Semua yang saya bandingkan
+Ke mana arah topik
+Alasan dan risiko
+Versi rencana ini
+Mengikuti topik
+Memprakirakan tayangan
+Mempertanyakan angka aneh
+Anggaran
+Maksimum kreator
+Maksimum per kreator
+Risiko
+Hati-hati
+Seimbang
+Berani
+Kejar
+Ukuran kreator
+Semua
+Kecil
+Besar
+Utamakan kreator yang mengunggah tentang India
+Aktifkan Influencer Intel untuk melihat ini. Rata-rata terkini tidak punya rentang.
+lebih dari {p}
+kurang dari {p}
+peluang mendapat minimal {n} {w}
+Target
+Jika harus menjanjikan angka, katakan {n}. Peluang menepatinya sekitar 80%.
+Merencanakan dengan anggaran lain
+membeli sekitar {n} {w}, dari {a} sampai {b}
+Uang tambahan tidak banyak menambah di sini. Yang cocok sudah masuk.
+Tambahan {m} memberi sekitar {n} {w}. Tiap rupee itu membeli {p} dibanding yang sekarang.
+hampir sama
+{p} lebih sedikit
+{p} lebih banyak
+{n} kreator mengunggah tentang topik ini. Makin tinggi makin banyak {w}, makin kiri makin murah. Nilai terbaik ada di kiri atas.
+Harga dan prakiraan tiap kreator yang dibandingkan
+Harga satu unggahan, simulasi
+Dalam rencana
+Tidak dipilih
+Dikecualikan atau ditahan untuk diperiksa
+{m} per unggahan, {a} sampai {b} {w}
+Arahkan ke titik, atau ketik nomor kreator.
+Nomor kreator
+Tampilkan
+stabil
+Kemungkinan antara {a} dan {b}
+Empat puluh minggu porsi tiap topik, lalu enam minggu berikutnya. Dalam pengujian arahnya benar {p} dari waktu, jadi anggap sebagai petunjuk.
+Yang Anda katakan
+Kreator
+Perkiraan
+Rentang
+Per seribu
+nilai terbaik
+Ditampilkan
+Pakai ini
+Belanja
+Unggahan
+Dukung {n} kreator untuk {m} unggahan.
+{a} dari {b}
+Rentang prakiraan, dan yang benar-benar terjadi
+Prakiraan {w}, rendah ke tinggi
+Hasil nyata
+tidak pernah mengunggah, uang tidak terpakai
+hasil mereka di topik ini
+hasil mereka di format ini
+arah topik ini
+unggahan terbaru mereka
+pertumbuhan kanal mereka
+{m} per unggahan, sesuai penawaran untuk Anda.
+{m} per unggahan, simulasi.
+Kurang pasti
+Dinonaktifkan. Rencana mengabaikan pendapatnya.
+{a} sampai {b} {w} per unggahan.
+Dipengaruhi oleh: {what}.
+Ada yang perlu diperiksa. Dibatasi satu unggahan.
+Anda menjamin kreator ini.
+Tidak ada yang aneh untuk kanal seukuran ini.
+Menurut Anda saya salah? Geser
+Anda berharap {p} lebih banyak dari saya
+Anda berharap {p} lebih sedikit dari saya
+Memeriksa seberapa kuat pilihan ini
+Tetap masuk rencana meski prakiraan saya terlalu tinggi.
+Ini tipis. Prakiraan sedikit lebih rendah akan menyingkirkannya.
+Tetap masuk kecuali prakiraan saya lebih dari {p} terlalu tinggi.
+Keluarkan
+Saya percaya angka mereka
+Pakai prakiraan sendiri
+Punya judul? Coba di sini
+Judul lama tidak termuat. Periksa koneksi lalu ketik lagi.
+Hampir sama dengan rencana saya
+{p} dibanding rencana saya
+{a} sampai {b} {w}, paling mungkin {m}.
+Untuk kreator ini, judul dengan kata-kata ini menghasilkan:
+{n} unggahan terakhir mereka, dan rentang saya untuk berikutnya. Titik penuh bertopik ini; garis adalah tingkat biasa, {m}.
+Laporan pengujian lengkap tersedia dalam bahasa Inggris.
+unggahan {topic}
+{topic}: {format}
+Saya perkirakan sekitar {p} lebih banyak tayangan dari unggahan biasanya.
+Unggahan {topic} mereka {p} lebih baik dari biasanya.
+Unggahan biasa mendapat tayangan {x} kali jumlah pengikutnya.
+Unggahan biasa mendapat tayangan setara {p} pengikutnya, jadi orang masih menonton.
+{topic} diprakirakan naik {p} porsi unggahan dalam enam minggu.
+Pengikut mereka tumbuh {p} dalam dua belas minggu.
+Dengan {price} per unggahan, mereka memberi lebih banyak {w} yang cocok daripada siapa pun yang tidak dipilih.
+Saya perkirakan sekitar {p} lebih sedikit tayangan dari unggahan biasanya.
+Hanya ada {n} unggahan tentang {topic} untuk dinilai.
+Unggahan terbaru mereka sangat bervariasi, jadi rentangnya lebar.
+{topic} diprakirakan kehilangan {p} porsi unggahannya.
+Dibanding kreator seukuran: {signs}. Ini perlu diperiksa, bukan bukti apa pun.
+{id} tidak ikut sampai angkanya diperiksa
+Dari prakiraan saja, mereka akan masuk.
+{id} mendapat satu unggahan, dihitung dari batas bawah
+Prakiraannya kuat tetapi auditnya tidak bersih, jadi kerugian Anda saya batasi {m}.
+{id} masuk meski {topic} melambat
+Trend Scout memperkirakan topik ini kehilangan {p} porsi dalam enam minggu. Influencer Intel masih memperkirakan sekitar {n} {w} per unggahan. Setelah dikurangi penurunan itu, mereka tetap layak.
+Tidak ada yang ke {topic}, meski sedang naik
+Trend Scout memperkirakan porsinya naik {p}. Nilai terbaik di sana {id}, dan tiap rupee membeli {q} lebih sedikit jangkauan yang cocok daripada kreator terlemah di rencana.
+Ia tidak melihat perubahan berarti pada topik ini dalam enam minggu.
+Pandangan enam minggu: {topics}.
+Memprakirakan unggahan berikutnya dari {n} kreator yang cocok.
+Memeriksa {n} kreator, menahan {held}, dan menandai {check} agar hati-hati.
+Rencananya akan sama tanpanya.
+Itu memindahkan {m}.
+Memasukkan {ids}.
+Menyingkirkan {ids}.
+Mengubah jumlah unggahan tiap kreator.
+Satu unggahan berharga {m}, lebih dari {p} anggaran yang saya izinkan per kreator.
+{a} per seribu {w}, dibanding {b} untuk rencana ini.
+Angkanya bagus, tetapi hanya sebagian unggahannya cocok.
+Tipis, tetapi yang lain lebih pas dengan sisa anggaran.
+Mereka mengunggah tentang {topic}.
+{p} uang bergantung pada {id}.
+Jika unggahan pertama di bawah {n} {w}, tahan sisanya dan pindahkan uangnya.
+Jika unggahannya di bawah {n} {w}, perkirakan total mendekati batas bawah.
+Influencer Intel nonaktif, jadi rencana ini memakai rata-rata terkini tanpa rentang.
+{id} adalah prakiraan paling tidak pasti: {a} sampai {b} {w} per unggahan.
+Campaign Auditor nonaktif, jadi tidak ada angka yang dipertanyakan.
+Sedikit unggahan topik ini dari {ids}, jadi saya bertumpu pada karya lainnya.
+Minat bisa bergeser: {topic} bisa kehilangan {p} porsi dalam enam minggu jika memburuk.
+Harga di sini simulasi. Penawaran nyata bisa mengubah siapa yang layak didukung.
+Saya tidak bisa membuat rencana {m} dengan batas ini. Naikkan anggaran atau izinkan lebih banyak topik.
+Perkirakan sekitar {mid} {w}, dan bersiaplah untuk {low} sampai {high}.
+Rata-rata terkini menunjukkan sekitar {mid} {w}.
+Itu tidak mengubah pilihan saya. Rencananya tetap.
+Keluar: {ids}.
+Masuk: {ids}.
+Unggahan berubah: {ids}.
+Sekarang saya perkirakan sekitar {n} {w}.
+Perkiraan {w} hampir sama, sekitar {n}.
+Perkiraan {w} naik {p}, menjadi sekitar {n}.
+Perkiraan {w} turun {p}, menjadi sekitar {n}.
+Saya tidak punya kreator bernama {id}.
+{id} sudah ada di rencana.
+Mereka kebanyakan mengunggah tentang {topic}.
+Satu unggahan {id} berharga {a}, yang tidak muat di {b}.
+Saya sudah mencobanya.
+Yang harus keluar: {ids}.
+Tidak ada yang harus keluar.
+{w} yang cocok: {a}. Semua {w}: {b}.
+Mereka jarang mengunggah topik ini.
+Anda ingin orang melihatnya, atau bereaksi?
+Bereaksi
+Melihatnya
+Haruskah saya mengutamakan kreator yang mengunggah tentang India?
+Ya, utamakan
+Tidak, dari mana saja
+Apakah hasil lemah jadi masalah besar bagi Anda?
+Ya, main aman
+Tidak, kejar hasil terbanyak
+Boleh mendukung kreator yang tidak dikenal orang kantor?
+Tidak, nama besar saja
+Ya, tidak masalah
+sedikit pengikut mereka yang menonton
+suka mereka tidak cocok dengan tayangannya
+pengikut melonjak tanpa tambahan tayangan
+satu video menopang rata-ratanya
+unggahan mereka tidak biasa banyak ditolak
+tabir surya
+protein bar
+earbud murah
+Angkanya perlu diperiksa dulu.
+Anda meminta kreator kecil.
+Anda meminta kreator besar.
+Anda mengecualikannya.
+judi
+alkohol dan rokok
+kekerasan
+bahasa kasar
+konten seksual
+politik yang memecah belah
+Perawatan kulit
+Riasan
+Rambut
+Kuku
+Mode
+Kebugaran
+Kesehatan dan nutrisi
+Pikiran dan kesejahteraan
+Memasak
+Jajanan dan makan di luar
+Ponsel
+Gawai dan komputer
+Koding dan perangkat lunak
+Belajar dan ujian
+Uang dan investasi
+Bisnis dan karier
+Perjalanan
+Rumah dan dekorasi
+DIY dan kerajinan
+Berkebun
+Orang tua dan keluarga
+Anak dan mainan
+Hewan peliharaan
+Mobil
+Motor dan sepeda
+Kriket
+Sepak bola
+Olahraga lain
+Gim battle royale
+Minecraft dan Roblox
+Gim lain
+Musik
+Tari
+Film dan TV
+Komedi
+Seni dan gambar
+Buku
+Sains dan antariksa
+Berita dan politik
+Keyakinan
+Hidup berkelanjutan
+Vlog keseharian
+Lainnya
+tutorial
+ulasan
+belanjaan dan unboxing
+tantangan
+vlog
+daftar teratas
+reaksi
+tanya jawab dan wawancara
+siaran langsung
+unggahan biasa

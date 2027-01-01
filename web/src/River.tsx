@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Colleague } from "./engine/colleague.ts";
 import { what } from "./engine/colleague.ts";
-import { count, money, plural } from "./engine/format.ts";
+import { count, money } from "./engine/format.ts";
+import { t as say } from "./engine/i18n.ts";
 import type { Result } from "./engine/reveal.ts";
 import type { Plan } from "./engine/types.ts";
 
@@ -44,9 +45,9 @@ export function River({ plan, colleague, colour, chosen, onChoose, result }: {
   const ticks = narrow ? [0.25, 1] : [0.04, 0.25, 0.5, 1];
   return (
     <div className="river" ref={box}>
-      <svg width={wide} height={height} role="group" aria-label={`Spending plan: ${plural(rows.length, "creator")}, ${money(plan.spend)} in total`}>
-        {!narrow && <text x={stemX - 14} y={16} className="axis">{money(plan.spend)} of {money(plan.brief.budget)}</text>}
-        <text x={x0} y={16} className="axis">{result ? `Forecast range, and what really happened` : `Forecast ${what(plan.brief)}, low to high`}</text>
+      <svg width={wide} height={height} role="group" aria-label={say("Back {n:creator:creators} for {m:post:posts}.", { n: rows.length, m: rows.reduce((s, p) => s + p.posts, 0) })}>
+        {!narrow && <text x={stemX - 14} y={16} className="axis">{say("{a} of {b}", { a: money(plan.spend), b: money(plan.brief.budget) })}</text>}
+        <text x={x0} y={16} className="axis">{result ? say("Forecast range, and what really happened") : say("Forecast {w}, low to high", { w: what(plan.brief) })}</text>
         {ticks.map((t) => (
           <g key={t}>
             <line x1={X(ceiling * t)} x2={X(ceiling * t)} y1={26} y2={height - 26} className="grid" />
@@ -58,21 +59,21 @@ export function River({ plan, colleague, colour, chosen, onChoose, result }: {
           if (!g) return null;
           const [sy, , ny] = g, h = Math.max(0, g[1]), id = p.c.id, col = colour(p.topic), dim = chosen && chosen !== id;
           const land = result?.landed.find((l) => l.pick.c.id === id);
-          const said = land && land.posts.length ? ` Real result ${count(land.got)}.` : "";
+          const said = land && land.posts.length ? ` ${say("Real result")}: ${count(land.got)}.` : "";
           return (
             <g key={id} className={"row" + (dim ? " dim" : "") + (chosen === id ? " on" : "")} style={{ color: col }}
               role="button" tabIndex={0} aria-pressed={chosen === id}
-              aria-label={`${id}, ${colleague.kind(p)}, ${plural(p.posts, "post")}, ${money(p.spend)}, forecast ${count(p.total.low)} to ${count(p.total.high)}.${said}`}
+              aria-label={`${id}, ${colleague.kind(p)}, ${say("{n:post:posts}", { n: p.posts })}, ${money(p.spend)}, ${count(p.total.low)} – ${count(p.total.high)}.${said}`}
               onClick={() => onChoose(chosen === id ? null : id)}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onChoose(chosen === id ? null : id); } }}>
               <rect x={nodeX} y={top + rowH * i} width={wide - nodeX} height={rowH} fill="transparent" />
               <Engraved x0={stemX} x1={nodeX} sy={sy} ny={ny} h={h} seed={i} />
               <rect x={nodeX} y={ny - h / 2} width={5} height={Math.max(h, 2)} fill="currentColor" />
               {narrow
-                ? <text x={x0} y={ny - 34} className="who"><tspan className="id">{id}</tspan><tspan dx="7">{money(p.spend)}</tspan><tspan dx="7" className="soft">{plural(p.posts, "post")}</tspan></text>
+                ? <text x={x0} y={ny - 34} className="who"><tspan className="id">{id}</tspan><tspan dx="7">{money(p.spend)}</tspan><tspan dx="7" className="soft">{say("{n:post:posts}", { n: p.posts })}</tspan></text>
                 : <>
                     <text x={nodeX + 18} y={ny - 4} className="who"><tspan className="id">{id}</tspan><tspan dx="9">{money(p.spend)}</tspan></text>
-                    <text x={nodeX + 18} y={ny + 15} className="soft">{plural(p.posts, "post")}, {colleague.kind(p)}</text>
+                    <text x={nodeX + 18} y={ny + 15} className="soft">{say("{n:post:posts}", { n: p.posts })}, {colleague.kind(p)}</text>
                   </>}
               <Beam a={X(p.total.low)} m={X(p.total.mid)} b={X(p.total.high)} y={ny} h={Math.min(rowH * 0.42, 34)} />
               {!land && <text x={X(p.total.mid)} y={ny + 32} className="mid" textAnchor="middle">{count(p.total.mid)}</text>}
@@ -82,7 +83,7 @@ export function River({ plan, colleague, colour, chosen, onChoose, result }: {
                   <text x={X(land.got)} y={ny + 32} className="mid" textAnchor={X(land.got) > x1 - 40 ? "end" : "middle"}>{count(land.got)}</text>
                 </g>
               )}
-              {land && !land.posts.length && <text x={X(p.total.mid)} y={ny + 32} className="soft" textAnchor="middle">never posted, money unspent</text>}
+              {land && !land.posts.length && <text x={X(p.total.mid)} y={ny + 32} className="soft" textAnchor="middle">{say("never posted, money unspent")}</text>}
             </g>
           );
         })}

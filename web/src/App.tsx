@@ -1,35 +1,49 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Colleague, what } from "./engine/colleague.ts";
-import { capital, count, list, money, percent, plural, rupees } from "./engine/format.ts";
+import { capital, count, day, list, money, percent, rupees, solid } from "./engine/format.ts";
+import { language, LANGUAGES, locale, rightToLeft, speak, t } from "./engine/i18n.ts";
 import { Intel } from "./engine/model.ts";
 import { defaults, Planner } from "./engine/planner.ts";
 import { amounts, apply, type Op } from "./engine/reader.ts";
 import { reveal, type Outcomes, type Result } from "./engine/reveal.ts";
 import { phrase, understand } from "./engine/talk.ts";
-import type { Brief, Creator, Meta, ModelFile, Plan } from "./engine/types.ts";
+import { inEnglish } from "./engine/words.ts";
+import type { Agent, Brief, Creator, Meta, ModelFile, Plan } from "./engine/types.ts";
 import { Detail } from "./Detail.tsx";
+import { Intro } from "./Intro.tsx";
+import { Controls, CreatorMap, Curve, Panel, Promise_, Sheet, Trends, Versions, type Version } from "./Panels.tsx";
 import { Proof } from "./Proof.tsx";
 import { River } from "./River.tsx";
+import { SECTIONS, Sidebar, type Section } from "./Sidebar.tsx";
+import { fromLink, linkTo, recall, remember, trusted, type Saved } from "./store.ts";
 
-const HUES = ["#c01f74", "#0e7db4", "#b57a00", "#6a55c2", "#2e8b3a"];
+const HUES = ["var(--h1)", "var(--h2)", "var(--h3)", "var(--h4)", "var(--h5)"];
+/** What each example shows, and the English the planner reads. */
 const EXAMPLES = [
   "We are launching a sunscreen for college students and we have ₹10 lakh.",
   "Protein bars for people who just joined a gym. 6 lakh, and I can't afford a flop.",
   "New budget earbuds, 15 lakh, I want people talking about them. No gambling channels.",
 ];
-
-const APPROVED = "Approved. Nothing has been sent to anyone. You can download the plan, or see what these creators' next posts really did.";
+const PRODUCTS: Record<string, string> = { sunscreen: "sunscreen", "protein bars": "protein bars", "budget earbuds": "budget earbuds" };
 
 type Note = { said: string; reply: string; by: "model" | "rules"; tried?: Brief };
-type Step = { brief: Brief; plan: Plan };
 type Asked = NonNullable<ReturnType<Colleague["question"]>>;
+type Theme = "light" | "dark";
 
 export function App() {
   const [pl, setPl] = useState<Planner | null>(null);
   const [broken, setBroken] = useState(false);
   const [view, setView] = useState<"plan" | "proof">(location.hash === "#proof" ? "proof" : "plan");
+  const [lang, setLang] = useState("en"), [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme as Theme) ?? "light");
+  const [intro, setIntro] = useState(() => !location.hash && !recall("seen", false)), [menu, setMenu] = useState(false), [desk, setDesk] = useState(false);
 
+  const choose = (next: string) => speak(next).then(() => {
+    document.documentElement.lang = next; document.documentElement.dir = rightToLeft() ? "rtl" : "ltr";
+    remember("language", next); setLang(next);
+  }, () => setLang(language()));
   useEffect(() => {
+    const own = navigator.language.slice(0, 2), want = recall("language", "");
+    if (want || LANGUAGES.some(([c]) => c === own)) choose(want || own);
     const get = (n: string) => fetch(`/data/${n}.json`).then((r) => { if (!r.ok) throw r; return r.json(); });
     Promise.all([get("model"), get("meta"), get("creators")])
       .then(([m, meta, cs]: [ModelFile, Meta, Creator[]]) => setPl(new Planner(new Intel(m, meta), cs)))
@@ -38,23 +52,33 @@ export function App() {
     addEventListener("hashchange", h);
     return () => removeEventListener("hashchange", h);
   }, []);
+  const flip = () => { const next = theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = next; remember("theme", next); setTheme(next); };
 
-  if (broken) return <main className="start"><p className="say">The creator data didn't load. Check your connection, then reload the page.</p></main>;
+  if (broken) return <main className="start"><p className="say">{t("The creator data didn't load. Check your connection, then reload the page.")}</p></main>;
   return (
     <>
-      <header className="bar">
+      {intro && <Intro key={lang + theme} onDone={() => { remember("seen", true); setIntro(false); }} />}
+      <header className="bar" inert={intro}>
         <a className="brand" href="#" onClick={() => setView("plan")}><img src="/icon.svg" alt="" width="26" height="26" />BackRight</a>
-        <nav>{view === "proof" ? <a href="#">Back to the plan</a> : <a href="#proof">Can I trust the forecasts?</a>}</nav>
+        <nav>
+          {view === "proof" ? <a href="#">{t("Back to the plan")}</a> : <a href="#proof">{t("Can I trust the forecasts?")}</a>}
+          <button className="link" onClick={() => setIntro(true)}>{t("Watch the intro")}</button>
+          <label className="tongue"><span className="hide">{t("Language")}</span>
+            <select value={lang} onChange={(e) => choose(e.target.value)}>{LANGUAGES.map(([c, name]) => <option key={c} value={c} lang={c}>{name}</option>)}</select></label>
+          <button className="theme" onClick={flip} aria-label={theme === "dark" ? t("Use light mode") : t("Use dark mode")}><svg viewBox="0 0 24 24" aria-hidden="true">{theme === "dark"
+            ? <><circle cx="12" cy="12" r="4.5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" /></> : <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />}</svg></button>
+          {desk && view === "plan" && <button className="plain options" aria-expanded={menu} onClick={() => setMenu(!menu)}>{t("Options")}</button>}
+        </nav>
       </header>
       {view === "proof" && pl && <Proof meta={pl.intel.meta} />}
-      <div hidden={view === "proof"}><Desk pl={pl} /></div>
+      <div hidden={view === "proof"} inert={intro}><Desk pl={pl} lang={lang} menu={menu} onMenu={setMenu} onDesk={setDesk} /></div>
     </>
   );
 }
 
-function Desk({ pl }: { pl: Planner | null }) {
+function Desk({ pl, lang, menu, onMenu, onDesk }: { pl: Planner | null; lang: string; menu: boolean; onMenu: (open: boolean) => void; onDesk: (on: boolean) => void }) {
   const co = useMemo(() => pl && new Colleague(pl), [pl]);
-  const [steps, setSteps] = useState<Step[]>([]);
+  const [steps, setSteps] = useState<Version[]>([]);
   const [notes, setNotes] = useState<Note[]>([]);
   const [busy, setBusy] = useState("");
   const [chosen, setChosen] = useState<string | null>(null);
@@ -63,19 +87,24 @@ function Desk({ pl }: { pl: Planner | null }) {
   const [rival, setRival] = useState<Plan | null>(null);
   const [approved, setApproved] = useState(false);
   const [result, setResult] = useState<{ ours: Result; theirs: Result; rival: Plan } | null>(null);
+  const [showing, setShowing] = useState(0), [told, setTold] = useState("");
+  const [shown, setShown] = useState<Section[]>(() => recall("sections", SECTIONS.map(([id]) => id)));
+  const [saved, setSaved] = useState<Saved[]>(() => recall("plans", []));
   const hues = useRef(new Map<number, string>());
 
-  const now = steps.at(-1) ?? null;
-  const effects = useMemo(() => (co && now ? co.effects(now.plan) : []), [co, now]);
+  const now = steps[showing] ?? null;
+  useEffect(() => onDesk(!!now), [!!now]);
+  const effects = useMemo(() => (co && now ? co.effects(now.plan) : []), [co, now, lang]);
   const colour = useCallback((t: number) => {
     const m = hues.current;
-    if (!m.has(t)) m.set(t, HUES[m.size] ?? "#5b6478");
+    if (!m.has(t)) m.set(t, HUES[m.size] ?? "var(--soft)");
     return m.get(t)!;
   }, []);
 
-  const land = (brief: Brief, answered = known) => {
+  const land = (brief: Brief, said: string, answered = known) => {
     const plan = pl!.plan(brief);
-    setSteps((s) => [...s, { brief, plan }]);
+    setSteps([...steps, { brief, plan, said }]);
+    setShowing(steps.length);
     setRival(null);
     setAsk(null);
     // find the next question after the plan is on screen
@@ -86,7 +115,7 @@ function Desk({ pl }: { pl: Planner | null }) {
   async function handle(said: string, given?: Op[]) {
     if (!pl || !co || busy || !said.trim()) return;
     const meta = pl.intel.meta;
-    setBusy(now ? "Working it through" : "Reading your brief");
+    setBusy(now ? t("Working it through") : t("Reading your brief"));
     const { ops, by } = given ? { ops: given, by: "rules" as const } : await understand(said, meta, now?.plan ?? null, chosen);
     const seen = new Set([...known, ...ops.map((o) => o.op)]);
     setKnown(seen);
@@ -95,29 +124,29 @@ function Desk({ pl }: { pl: Planner | null }) {
     if (!now) {
       const brief = apply({ ...structuredClone(defaults), text: said, product: "" }, ops);
       if (!Object.keys(brief.topics).length) {
-        note("I can't tell who this is for yet. What are you selling, and who should buy it?");
+        note(t("I can't tell who this is for yet. What are you selling, and who should buy it?"));
         return setBusy("");
       }
-      const plan = land(brief, seen);
-      note(co.opening(plan) + (ops.some((o) => o.op === "budget") ? "" : ` You didn't mention a budget, so I assumed ${rupees(brief.budget)}.`));
+      const plan = land(brief, said, seen);
+      note(co.opening(plan));
       return setBusy("");
     }
 
     const { brief, plan } = now;
     const reply = async (draft: string, extra: Partial<Note> = {}) => {
-      const p = given ? { text: draft, by: "rules" as const } : await phrase(said, draft, facts(co, plan));
+      const p = given || language() !== "en" ? { text: draft, by: "rules" as const } : await phrase(said, draft, facts(co, plan));
       setNotes((n) => [...n, { said, reply: p.text, by: p.by, ...extra }]);
       setBusy("");
     };
     const o = ops[0];
     if (!ops.length)
-      return reply("That wouldn't change the plan, as far as I can tell. You can change the budget, the topics, how careful I am, or ask about any creator by their number.");
+      return reply(t("That wouldn't change the plan, as far as I can tell. You can change the budget, the topics, how careful I am, or ask about any creator by their number."));
     if (o.op === "undo") {
-      if (steps.length < 2) return reply("There is nothing to undo yet.");
-      setSteps((s) => s.slice(0, -1)); setApproved(false); setResult(null);
-      return reply("Back to the previous plan.");
+      if (!showing) return reply(t("There is nothing to undo yet."));
+      back(showing - 1);
+      return reply(t("Back to the previous plan."));
     }
-    if (o.op === "approve") { approve(); setBusy(""); return note(APPROVED); }
+    if (o.op === "approve") { approve(); setBusy(""); return note(approvedText()); }
     if (o.op === "why_not") {
       const w = co.whyNot(plan, o.id);
       return reply(w.text, w.tried ? { tried: w.tried.brief } : {});
@@ -127,27 +156,33 @@ function Desk({ pl }: { pl: Planner | null }) {
       const p = plan.picks.find((x) => x.c.id === o.id);
       if (!p) { const w = co.whyNot(plan, o.id); return reply(w.text, w.tried ? { tried: w.tried.brief } : {}); }
       const r = co.reasons(p, brief);
-      return reply(`Back ${o.id} for ${plural(p.posts, "post")}. ${[...r.good, ...r.unsure].join(" ")}`);
+      return reply([t("Back {id} for {n:post:posts}.", { id: o.id, n: p.posts }), ...r.good, ...r.unsure].join(" "));
     }
     if (o.op === "compare" || o.op === "why_not_famous") {
       const m = pl.mostFollowed(brief);
       setRival(m);
-      const d = plan.total.mid / Math.max(1, m.total.mid) - 1;
-      return reply(`Buying the most-followed creators on these topics gets you ${plural(m.picks.length, "creator")} for ${money(m.spend)}: ${list(m.picks.slice(0, 4).map((p) => p.c.id))}. I'd expect around ${count(m.total.mid)} ${what(brief)} from them, against ${count(plan.total.mid)} from this plan${d > 0 ? `, which is ${d >= 1 ? `${(d + 1).toFixed(1)} times as many` : `${percent(d)} more`}` : ""}.`);
+      const d = plan.total.mid / Math.max(1, m.total.mid);
+      return reply(`${t("For the same money, the most-followed creators would be {ids}.", { ids: list(m.picks.slice(0, 4).map((p) => p.c.id)) })} ${t("I'd expect around {a} {w} from them, against {b} from this plan.", { a: count(m.total.mid), b: count(plan.total.mid), w: what(brief) })}${d >= 1.5 ? " " + t("That is {x} times as many.", { x: d.toFixed(1) }) : ""}`);
     }
-    if (o.op === "doubt") return reply(`My 80% range is ${count(plan.total.low)} to ${count(plan.total.high)} ${what(brief)}, so about one time in five the result lands outside it. ${co.couldBeWrong(plan)[0] ?? ""}`);
+if (o.op === "doubt") return reply(`${t("My 80% range is {a} to {b} {w}, so about one time in five the result lands outside it.", { a: count(plan.total.low), b: count(plan.total.high), w: what(brief) })} ${co.couldBeWrong(plan)[0] ?? ""}`);
 
-    const next = land(apply(brief, ops), seen);
+    const next = land(apply(brief, ops), said, seen);
     setApproved(false); setResult(null);
     return reply(co.changed(plan, next));
   }
 
   const edit = (ops: Op[], said: string) => handle(said, ops);
+  const back = (i: number) => { setShowing(i); setApproved(false); setResult(null); setRival(null); setAsk(null); setChosen(null); };
+  const approvedText = () => t("Approved. Nothing has been sent to anyone. You can download the plan, or see what these creators' next posts really did.");
+  const start = (brief: Brief, said: string) => { hues.current.clear(); setApproved(false); setResult(null); setChosen(null); const plan = land(brief, said, known); setNotes([{ said, reply: co!.opening(plan), by: "rules" }]); scrollTo(0, 0); };
+  const tell = (x: string) => { setTold(x); setTimeout(() => setTold(""), 3500); };
+  const keep = (next: Saved[]) => { setSaved(next); remember("plans", next); };
+  useEffect(() => { const b = pl && co && fromLink(pl); if (b) { start(b, t("Opened from a link")); history.replaceState(null, "", location.pathname); } }, [pl, co]);
   const approve = () => { setApproved(true); setChosen(null); setAsk(null); };
 
   async function fastForward() {
     if (!pl || !now) return;
-    setBusy("Opening the real results");
+    setBusy(t("Opening the real results"));
     const later: Outcomes = await fetch("/data/outcomes.json").then((r) => r.json());
     const m = pl.mostFollowed(now.brief);
     setChosen(null);
@@ -160,114 +195,135 @@ function Desk({ pl }: { pl: Planner | null }) {
     return (
       <main className="start">
         <Guilloche />
-        <h1>What are you launching, and what can you spend?</h1>
-        <Talk big placeholder="We are launching a sunscreen for college students and we have ₹10 lakh." busy={busy || (pl ? "" : "Loading creators")} onSay={handle} action="Plan it" />
+        <h1>{t("What are you launching, and what can you spend?")}</h1>
+        <Talk big placeholder={t(EXAMPLES[0])} busy={busy || (pl ? "" : t("Loading creators"))} onSay={handle} action={t("Plan it")} />
         {notes.length > 0 && <p className="say" role="status">{notes.at(-1)!.reply}</p>}
         <div className="examples">
-          <p>Or start from one of these</p>
-          {EXAMPLES.map((e) => <button key={e} className="example" disabled={!!busy || !pl} onClick={() => handle(e)}>{e}</button>)}
+          <p>{t("Or start from one of these")}</p>
+          {EXAMPLES.map((e) => <button key={e} className="example" disabled={!!busy || !pl} onClick={() => example(e)}>{t(e)}</button>)}
         </div>
-        {pl && <p className="fine">BackRight learned from {count(pl.intel.meta.posts)} real videos by {count(pl.intel.meta.creatorsStudied)} public channels. It plans as if today were {day(pl.intel.meta.today)}, so its forecasts can be checked against what happened next. Creator prices are simulated.</p>}
+        {saved.length > 0 && <div className="examples"><p>{t("Saved plans")}</p>{saved.slice(0, 3).map((s) => <button key={s.at} className="example" disabled={!pl} onClick={() => reopen(s)}>{s.name || t("Untitled plan")}, {money(s.brief.budget)}</button>)}</div>}
+        {pl && <p className="fine">{t("BackRight learned from {n} real videos by {c} public channels. It plans as if today were {day}, so its forecasts can be checked against what happened next. Creator prices are simulated.", { n: count(pl.intel.meta.posts), c: count(pl.intel.meta.creatorsStudied), day: day(pl.intel.meta.today) })}</p>}
       </main>
     );
 
-  const { brief, plan } = now, last = notes.at(-1);
+  const { brief, plan } = now, last = notes.at(-1), off = brief.off ?? [];
   const detail = chosen ? plan.picks.find((p) => p.c.id === chosen) : null;
-  const famous = co.givenUp(plan)[0]?.o.c.id;
-  const settled = co.settled(plan), given = co.givenUp(plan);
+  const settled = co.settled(plan), given = co.givenUp(plan), famous = given[0]?.o.c.id, on = (s: Section) => shown.includes(s), title = (s: Section) => t(SECTIONS.find(([id]) => id === s)![1]);
+  const flipAgent = (agent: Agent) => edit([{ op: "agent", id: agent, on: off.includes(agent) }], `${{ trend: "Trend Scout", intel: "Influencer Intel", audit: "Campaign Auditor" }[agent]}: ${off.includes(agent) ? t("on") : t("off")}`);
+  const say = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance([co.opening(plan), ...plan.picks.slice(0, 3).map((p) => `${p.c.id}. ${co.reasons(p, brief).good[0]}`), co.couldBeWrong(plan)[0]].join(" ")); u.lang = locale().split("-u-")[0]; speechSynthesis.speak(u); };
+  const acts: [string, () => void][] = [
+    [t("Save this plan"), () => { keep([{ at: Date.now(), name: brief.product, brief }, ...saved].slice(0, 12)); tell(t("Saved on this device")); }],
+    [t("Copy a link to it"), () => navigator.clipboard.writeText(linkTo(brief)).then(() => tell(t("Link copied. Anyone who opens it sees this plan.")), () => tell(t("Your browser blocked copying.")))],
+    [t("Print or save as PDF"), () => print()],
+    [t("Download the plan"), () => save(plan, co, notes)],
+    ...("speechSynthesis" in window ? [[t("Read it to me"), say] as [string, () => void]] : []),
+    [t("Start another"), fresh],
+  ];
   return (
-    <main className="desk">
-      <section className="brief" aria-label="Your brief">
-        <h1>{co.opening(plan)}</h1>
-        <p className="took">
-          For {brief.product || "your launch"}, I looked at creators on{" "}
-          {Object.entries(brief.topics).sort((a, b) => b[1] - a[1]).map(([id], i) => (
-            <span key={id}>{i > 0 && ", "}<button className="token" title="Leave this topic out" disabled={!!busy || Object.keys(brief.topics).length < 2}
-              onClick={() => edit([{ op: "drop_topic", id }], `Leave out ${co.topic(pl.topicIndex[id])}`)}>{co.topic(pl.topicIndex[id])}<span aria-hidden="true"> ×</span></button></span>
-          ))}
-          {assumptions(brief, co)}
-          {!notes.some((n) => amounts(n.said).length) && !amounts(brief.text).length && <> You didn't mention a budget, so I assumed <b>{rupees(brief.budget)}</b>.</>}
-        </p>
-      </section>
-
-      <section className="talkback" aria-live="polite">
-        {last && (
-          <div className="note">
-            {notes.length > 1 && <p className="said">{last.said}</p>}
-            {notes.length > 1 && <p className="reply">{last.reply}</p>}
-            {last.tried && <button className="plain" onClick={() => { const t = last.tried!; const n = land(t); setNotes((x) => [...x, { said: "Use that version", reply: co.changed(plan, n), by: "rules" }]); }}>Use that version</button>}
-          </div>
-        )}
-        {ask && !approved && (
-          <div className="ask">
-            <p>{ask.ask}</p>
-            <p className="soft">Your answer could move {money(ask.moves)} to different creators.</p>
-            <div>{ask.answers.map((a) => (
-              <button key={a.say} className="plain" disabled={!!busy} onClick={() => {
-                const k = new Set([...known, ask.key]); setKnown(k);
-                if (a.ops.length) return handle(`${ask.ask} ${a.say}.`, a.ops);
-                setAsk(co.question(plan, k));
-                setNotes((n) => [...n, { said: `${ask.ask} ${a.say}.`, reply: "Good, that's what I assumed. The plan stands.", by: "rules" }]);
-              }}>{a.say}</button>))}</div>
-          </div>
-        )}
-        {!approved && (
-          <div className="tries">
-            {[brief.budget > 6e5 ? "Cut the budget to ₹6,00,000" : "What if I had ₹10,00,000?", famous && `Why not ${famous}?`, brief.risk !== "safe" && "Play it safe", "Compare with the most-followed creators"]
-              .filter((x): x is string => !!x).map((t) => <button key={t} className="plain" disabled={!!busy} onClick={() => handle(t)}>{t}</button>)}
-            {steps.length > 1 && <button className="plain" disabled={!!busy} onClick={() => handle("Undo", [{ op: "undo" }])}>Undo</button>}
-          </div>
-        )}
-      </section>
-
-      <div className={"stage" + (detail ? " open" : "")}>
-        <River plan={plan} colleague={co} colour={colour} chosen={chosen} onChoose={setChosen} result={result?.ours ?? null} />
-        {detail && <Detail key={detail.c.id} pick={detail} plan={plan} colleague={co} colour={colour(detail.topic)} busy={!!busy} onClose={() => setChosen(null)} onEdit={edit} />}
-      </div>
-
-      {result && <Verdict r={result} plan={plan} meta={pl.intel.meta} />}
-      {rival && !result && (
-        <section className="rival">
-          <h2>The usual way, for the same money</h2>
-          <p>{list(rival.picks.map((p) => `${p.c.id} (${count(p.c.subs)} followers, ${money(p.price)})`))}. Expected: {count(rival.total.mid)} {what(brief)}, against {count(plan.total.mid)} for this plan.</p>
+    <div className="frame">
+      <Sidebar open={menu} shown={shown} onShow={(s) => { const next = on(s) ? shown.filter((x) => x !== s) : [...shown, s]; setShown(next); remember("sections", next); }} off={off} onAgent={flipAgent} busy={!!busy}
+        saved={saved} onOpen={reopen} onForget={(s) => keep(saved.filter((x) => x !== s))} acts={acts} onClose={() => onMenu(false)} />
+      <main className="desk" key={lang}>
+        <section className="brief" id="plan" aria-label={t("The plan")}>
+          <h1>{co.opening(plan)}</h1>
+          <p className="took">
+            {t("For {product}, I looked at creators on:", { product: brief.product || t("your launch") })}{" "}
+            {Object.entries(brief.topics).sort((a, b) => b[1] - a[1]).map(([id]) => (
+              <button key={id} className="token" aria-label={t("Leave out {topic}", { topic: co.topic(pl.topicIndex[id]) })} disabled={!!busy || Object.keys(brief.topics).length < 2}
+                onClick={() => edit([{ op: "drop_topic", id }], t("Leave out {topic}", { topic: co.topic(pl.topicIndex[id]) }))}>{co.topic(pl.topicIndex[id])}<span aria-hidden="true"> ×</span></button>
+            ))}{" "}
+            {assumptions(brief, co)}
+            {!given_(notes) && !amounts(inEnglish(brief.text)).length && steps[0].brief.budget === brief.budget && <> {t("You didn't mention a budget, so I assumed {m}.", { m: rupees(brief.budget) })}</>}
+          </p>
         </section>
-      )}
 
-      <div className="reasons">
-        {settled.length > 0 && (
-          <section>
-            <h2>Where the evidence disagreed</h2>
-            {settled.map((s) => <div key={s.id} className="point"><h3>{s.title}</h3><p>{s.text}</p></div>)}
+        {on("controls") && <section id="controls" className="panel" aria-label={title("controls")}><Controls brief={brief} busy={!!busy} onEdit={edit} /></section>}
+
+        <section className="talkback" aria-live="polite">
+          {last && notes.length > 1 && (
+            <div className="note">
+              <p className="said">{last.said}</p>
+              <p className="reply">{last.reply}</p>
+              {last.tried && <button className="plain" onClick={() => { const n = land(last.tried!, t("Use that version")); setApproved(false); setResult(null); setNotes((x) => [...x, { said: t("Use that version"), reply: co.changed(plan, n), by: "rules" }]); }}>{t("Use that version")}</button>}
+            </div>
+          )}
+          {ask && !approved && (
+            <div className="ask">
+              <p>{ask.ask}</p>
+              <p className="soft">{t("Your answer could move {m} to different creators.", { m: money(ask.moves) })}</p>
+              <div>{ask.answers.map((a) => (
+                <button key={a.say} className="plain" disabled={!!busy} onClick={() => {
+                  const k = new Set([...known, ask.key]); setKnown(k);
+                  if (a.ops.length) return handle(`${ask.ask} ${a.say}.`, a.ops);
+                  setAsk(co.question(plan, k));
+                  setNotes((n) => [...n, { said: `${ask.ask} ${a.say}.`, reply: t("Good, that's what I assumed. The plan stands."), by: "rules" }]);
+                }}>{a.say}</button>))}</div>
+            </div>
+          )}
+          {!approved && (
+            <div className="tries">
+              {famous && <button className="plain" disabled={!!busy} onClick={() => edit([{ op: "why_not", id: famous }], t("Why not {id}?", { id: famous }))}>{t("Why not {id}?", { id: famous })}</button>}
+              <button className="plain" disabled={!!busy} onClick={() => edit([{ op: "compare" }], t("Compare with the most-followed creators"))}>{t("Compare with the most-followed creators")}</button>
+              <button className="plain" disabled={!!busy} onClick={() => edit([{ op: "doubt" }], t("How sure are you?"))}>{t("How sure are you?")}</button>
+              {showing > 0 && <button className="plain" disabled={!!busy} onClick={() => edit([{ op: "undo" }], t("Undo"))}>{t("Undo")}</button>}
+            </div>
+          )}
+        </section>
+
+        <div className={"stage" + (detail ? " open" : "")} dir="ltr">
+          <River plan={plan} colleague={co} colour={colour} chosen={chosen} onChoose={setChosen} result={result?.ours ?? null} />
+          {detail && <Detail key={detail.c.id} pick={detail} plan={plan} colleague={co} colour={colour(detail.topic)} busy={!!busy} onClose={() => setChosen(null)} onEdit={edit} />}
+        </div>
+
+        {result && <Verdict r={result} plan={plan} meta={pl.intel.meta} />}
+        {rival && !result && (
+          <section className="rival">
+            <h2>{t("The usual way, for the same money")}</h2>
+            <p>{list(rival.picks.map((p) => `${solid(p.c.id)} (${t("{n} followers", { n: count(p.c.subs) })}, ${money(p.price)})`))}. {t("Expected: {a} {w}, against {b} for this plan.", { a: count(rival.total.mid), b: count(plan.total.mid), w: what(brief) })}</p>
           </section>
         )}
-        <section>
-          <h2>What each agent changed</h2>
-          {effects.map((e) => <div key={e.name} className="point"><h3>{e.name}</h3><p>{e.text}</p></div>)}
-        </section>
-        <section>
-          <h2>What you give up</h2>
-          {given.map(({ o, why }) => (
-            <div key={o.c.id} className="point"><h3>{o.c.id}, {count(o.c.subs)} followers</h3><p>{why}</p>
-              <button className="plain" disabled={!!busy} onClick={() => handle(`Why not ${o.c.id}?`)}>Try them anyway</button></div>
-          ))}
-        </section>
-        <section>
-          <h2>What could prove me wrong</h2>
-          <ul>{co.couldBeWrong(plan).map((t) => <li key={t}>{t}</li>)}</ul>
-        </section>
-      </div>
 
-      <section className="dock">
-        <Talk placeholder="Question it or change it" busy={busy} onSay={handle} action="Send" />
-        {!approved
-          ? <button className="main go" disabled={!!busy || !plan.picks.length} onClick={() => { approve(); setNotes((n) => [...n, { said: "Approve", reply: APPROVED, by: "rules" }]); }}>Approve {money(plan.spend)}</button>
-          : !result && <button className="main go" disabled={!!busy} onClick={fastForward}>See what really happened</button>}
-        {approved && <button className="plain" onClick={() => save(plan, co, notes)}>Download the plan</button>}
-        {result && <button className="plain" onClick={() => { setSteps([]); setNotes([]); setApproved(false); setResult(null); setKnown(new Set()); setChosen(null); setRival(null); hues.current.clear(); scrollTo(0, 0); }}>Start another</button>}
-      </section>
-      <p className="fine">Creator names are hidden and prices are simulated. Forecasts are for sponsored posts, planned as if today were {day(pl.intel.meta.today)}.</p>
-    </main>
+        {plan.picks.length > 0 && <div className="panels">
+          {on("promise") && <Panel id="promise" title={title("promise")}><Promise_ plan={plan} /></Panel>}
+          {on("curve") && <Panel id="curve" title={title("curve")}><Curve plan={plan} colleague={co} busy={!!busy} onPick={(value) => edit([{ op: "budget", value }], t("Plan with {m}", { m: money(value) }))} /></Panel>}
+          {on("evidence") && (
+            <div className="reasons wide" id="evidence">
+              {settled.length > 0 && <section><h2>{t("Where the evidence disagreed")}</h2>{settled.map((s) => <div key={s.id} className="point"><h3>{s.title}</h3><p>{s.text}</p></div>)}</section>}
+              <section><h2>{t("What each agent changed")}</h2>{effects.map((e) => <div key={e.name} className="point"><h3>{e.name}</h3><p>{e.text}</p></div>)}</section>
+              <section><h2>{t("What you give up")}</h2>{given.map(({ o, why }) => (
+                <div key={o.c.id} className="point"><h3><bdi>{o.c.id}</bdi>, {t("{n} followers", { n: count(o.c.subs) })}</h3><p>{why}</p>
+                  <button className="plain" disabled={!!busy} onClick={() => edit([{ op: "why_not", id: o.c.id }], t("Why not {id}?", { id: o.c.id }))}>{t("Try them anyway")}</button></div>))}</section>
+              <section><h2>{t("What could prove me wrong")}</h2><ul>{co.couldBeWrong(plan).map((x) => <li key={x}>{x}</li>)}</ul></section>
+            </div>
+          )}
+          {on("creators") && <Panel id="creators" wide title={title("creators")}><CreatorMap plan={plan} colleague={co} colour={colour} chosen={chosen} busy={!!busy} onChoose={(id) => { setChosen(id); document.querySelector(".stage")?.scrollIntoView({ behavior: "smooth", block: "start" }); }} onTry={(id) => edit([{ op: "why_not", id }], t("Why not {id}?", { id }))} /></Panel>}
+          {on("trends") && <Panel id="trends" wide title={title("trends")}><Trends plan={plan} colleague={co} colour={colour} /></Panel>}
+          {on("versions") && <Panel id="versions" wide title={title("versions")}><Versions all={steps} now={showing} busy={!!busy} onBack={back} /></Panel>}
+        </div>}
+
+        <section className="dock">
+          <Talk placeholder={t("Question it or change it")} busy={busy} onSay={handle} action={t("Send")} />
+          {!approved
+            ? <button className="main go" disabled={!!busy || !plan.picks.length} onClick={() => { approve(); setNotes((n) => [...n, { said: t("Approve"), reply: approvedText(), by: "rules" }]); }}>{t("Approve {m}", { m: money(plan.spend) })}</button>
+            : !result && <button className="main go" disabled={!!busy} onClick={fastForward}>{t("See what really happened")}</button>}
+          {approved && <button className="plain" onClick={() => save(plan, co, notes)}>{t("Download the plan")}</button>}
+          {result && <button className="plain" onClick={fresh}>{t("Start another")}</button>}
+        </section>
+        <p className="fine">{t("Creator names are hidden and prices are simulated. Forecasts are for sponsored posts, planned as if today were {day}.", { day: day(pl.intel.meta.today) })}</p>
+      </main>
+      <Sheet plan={plan} colleague={co} />
+      <p className={"told" + (told ? " on" : "")} role="status">{told}</p>
+    </div>
   );
+
+  function fresh() { setSteps([]); setShowing(0); setNotes([]); setApproved(false); setResult(null); setKnown(new Set()); setChosen(null); setRival(null); setAsk(null); hues.current.clear(); onMenu(false); scrollTo(0, 0); }
+  function reopen(s: Saved) { const b = trusted(s.brief, pl!); if (b) start(b, s.name || t("Saved plan")); }
+  /** Examples are read in English and shown in the manager's language. */
+  async function example(e: string) {
+    const ops = (await understand(e, pl!.intel.meta, null, null)).ops.map((o) => (o.op === "product" && PRODUCTS[o.value.toLowerCase()] ? { ...o, value: t(PRODUCTS[o.value.toLowerCase()]) } : o));
+    handle(t(e), ops);
+  }
 }
 
 function Verdict({ r, plan, meta }: { r: { ours: Result; theirs: Result; rival: Plan }; plan: Plan; meta: Meta }) {
@@ -275,17 +331,17 @@ function Verdict({ r, plan, meta }: { r: { ours: Result; theirs: Result; rival: 
   const inRange = ours.got >= plan.total.low && ours.got <= plan.total.high;
   return (
     <section className="verdict" aria-live="polite">
-      <h2>{ours.unposted ? "What those creators' real posts did" : `Your plan's posts really got ${count(ours.got)} ${w}`}</h2>
+      <h2>{ours.unposted ? t("What those creators' real posts did") : t("Your plan's posts really got {n} {w}", { n: count(ours.got), w })}</h2>
       <p>
-        I forecast {count(plan.total.low)} to {count(plan.total.high)}, so the total landed {inRange ? "inside" : ours.got < plan.total.low ? "below" : "above"} my range.{" "}
-        {ours.inside} of {plural(ours.counted, "post")} landed inside their own range.{ours.unposted ? ` ${plural(ours.unposted, "planned post")} had no real post to match, so that money stays unspent.` : ""}
+        {t("I forecast {a} to {b}.", { a: count(plan.total.low), b: count(plan.total.high) })} {inRange ? t("The total landed inside my range.") : ours.got < plan.total.low ? t("The total landed below my range.") : t("The total landed above my range.")}{" "}
+        {t("{k} of {n:post:posts} landed inside their own range.", { k: ours.inside, n: ours.counted })}{ours.unposted ? " " + t("{n:planned post:planned posts} had no real post to match, so that money stays unspent.", { n: ours.unposted }) : ""}
       </p>
-      <div className="duel" role="img" aria-label={`This plan ${count(ours.got)}, most-followed creators ${count(theirs.got)}`}>
-        <span>This plan</span><i style={{ width: `${(100 * ours.got) / top}%` }} /><b>{count(ours.got)}</b>
-        <span>Most-followed creators</span><i className="them" style={{ width: `${(100 * theirs.got) / top}%` }} /><b>{count(theirs.got)}</b>
+      <div className="duel" role="img" aria-label={`${t("This plan")} ${count(ours.got)}, ${t("Most-followed creators")} ${count(theirs.got)}`}>
+        <span>{t("This plan")}</span><i style={{ width: `${(100 * ours.got) / top}%` }} /><b>{count(ours.got)}</b>
+        <span>{t("Most-followed creators")}</span><i className="them" style={{ width: `${(100 * theirs.got) / top}%` }} /><b>{count(theirs.got)}</b>
       </div>
-      <p>{d >= 0 ? `That is ${d >= 1 ? `${(d + 1).toFixed(1)} times what` : `${percent(d)} more than`} the most-followed creators got` : `The most-followed creators would have done better this time, by ${percent(theirs.got / Math.max(ours.got, 1) - 1)}`}, spending {money(ours.spent)} here and {money(theirs.spent)} there at the same assumed prices. One plan proves little, so <a href="#proof">see how this holds up over many plans</a>.</p>
-      <p className="soft">Each planned post is matched to that creator's next real video after {day(meta.today)}. Those videos were not ads for you, so treat this as a test of the forecast, not of a real campaign.</p>
+      <p>{d >= 0.5 ? t("That is {x} times what the most-followed creators got.", { x: (d + 1).toFixed(1) }) : d >= 0 ? t("That is {p} more than the most-followed creators got.", { p: percent(d) }) : t("The most-followed creators would have done better this time, by {p}.", { p: percent(theirs.got / Math.max(ours.got, 1) - 1) })} {t("Spent: {a} here, {b} there, at the same assumed prices.", { a: money(ours.spent), b: money(theirs.spent) })} {t("One plan proves little.")} <a href="#proof">{t("See how this holds up over many plans")}</a></p>
+      <p className="soft">{t("Each planned post is matched to that creator's next real video after {day}. Those videos were not ads for you, so treat this as a test of the forecast, not of a real campaign.", { day: day(meta.today) })}</p>
     </section>
   );
 }
@@ -296,7 +352,7 @@ function Talk({ big, placeholder, busy, onSay, action }: { big?: boolean; placeh
   const send = () => { if (text.trim() && !busy) { onSay(text.trim()); setText(""); } };
   const listen = () => {
     const s = new Speech();
-    s.lang = "en-IN"; s.interimResults = true;
+    s.lang = locale().split("-u-")[0]; s.interimResults = true;
     s.onresult = (e: any) => setText([...e.results].map((r: any) => r[0].transcript).join(""));
     s.onend = () => setHearing(false); s.onerror = () => setHearing(false);
     setHearing(true); s.start();
@@ -306,7 +362,7 @@ function Talk({ big, placeholder, busy, onSay, action }: { big?: boolean; placeh
       <textarea aria-label={placeholder} rows={big ? 3 : 1} value={text} placeholder={busy && !big ? busy + "…" : placeholder} autoFocus={big}
         onChange={(e) => setText(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); } }} />
       <div>
-        {Speech && <button type="button" className={"plain mic" + (hearing ? " live" : "")} onClick={listen} disabled={hearing}>{hearing ? "Listening" : "Speak"}</button>}
+        {Speech && <button type="button" className={"plain mic" + (hearing ? " live" : "")} onClick={listen} disabled={hearing}>{hearing ? t("Listening") : t("Speak")}</button>}
         <button className="main" disabled={!!busy || !text.trim()}>{busy && big ? busy : action}</button>
       </div>
     </form>
@@ -322,28 +378,28 @@ function Guilloche() {
   return <svg className="rosette" viewBox="0 0 800 600" aria-hidden="true"><path d={d} /></svg>;
 }
 
+const given_ = (notes: Note[]) => notes.some((n) => amounts(inEnglish(n.said)).length);
+
 function assumptions(b: Brief, co: Colleague) {
-  const s: string[] = [b.goal === "views" ? "to be seen by the most suitable people" : "to get people reacting"];
-  if (b.risk === "safe") s.push("playing it safe");
-  if (b.risk === "bold") s.push("aiming for the high end");
-  if (b.size !== "any") s.push(b.size === "small" ? "using smaller creators" : "using bigger creators");
-  if (b.india) s.push("favouring creators who post about India");
-  if (b.format) s.push(`leaning on ${co.pl.intel.meta.formats[co.pl.formatIndex[b.format]].label}`);
-  if (b.avoid.length) s.push(`avoiding ${list(b.avoid.map((a) => (co.pl.topicIndex[a] !== undefined ? co.topic(co.pl.topicIndex[a]) : a)))}`);
-  return <>, {list(s)}.</>;
+  const s: string[] = [b.goal === "views" ? t("Aim: be seen by suitable people") : t("Aim: get people reacting")];
+  if (b.risk === "safe") s.push(t("playing it safe"));
+  if (b.risk === "bold") s.push(t("aiming for the high end"));
+  if (b.size !== "any") s.push(b.size === "small" ? t("smaller creators") : t("bigger creators"));
+  if (b.india) s.push(t("India first"));
+  if (b.format) s.push(co.format(co.pl.formatIndex[b.format]));
+  if (b.avoid.length) s.push(t("avoiding {topics}", { topics: list(b.avoid.map((a) => (co.pl.topicIndex[a] !== undefined ? co.topic(co.pl.topicIndex[a]) : t(a)))) }));
+  return <>{s.join(", ")}.</>;
 }
 
 function facts(co: Colleague, plan: Plan): string[] {
   const b = plan.brief;
   return [
     `Budget ${rupees(b.budget)}, spend ${rupees(plan.spend)}. Expected ${count(plan.total.mid)} ${what(b)}, 80% range ${count(plan.total.low)} to ${count(plan.total.high)}.`,
-    ...plan.picks.map((p) => { const r = co.reasons(p, b); return `${p.c.id}: ${plural(p.posts, "post")}, ${co.kind(p)}, ${rupees(p.spend)} in total, ${count(p.c.subs)} followers, ${count(p.perPost.low)} to ${count(p.perPost.high)} ${what(b)} a post. ${[...r.good, ...r.unsure].join(" ")}`; }),
+    ...plan.picks.map((p) => { const r = co.reasons(p, b); return `${p.c.id}: ${t("{n:post:posts}", { n: p.posts })}, ${co.kind(p)}, ${rupees(p.spend)} in total, ${count(p.c.subs)} followers, ${count(p.perPost.low)} to ${count(p.perPost.high)} ${what(b)} a post. ${[...r.good, ...r.unsure].join(" ")}`; }),
     ...co.givenUp(plan).map((g) => `Left out ${g.o.c.id}: ${g.why}`), ...co.couldBeWrong(plan),
     "Creator prices are simulated. Creator names are hidden.",
   ];
 }
-
-export const day = (iso: string) => new Date(iso + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
 
 function save(plan: Plan, co: Colleague, notes: Note[]) {
   const b = plan.brief, w = what(b), q = (s: unknown) => `"${String(s).replace(/"/g, '""')}"`;

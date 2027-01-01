@@ -8,6 +8,7 @@ import { writeFileSync } from "node:fs";
 import { reveal, type Result } from "../src/engine/reveal.ts";
 import { BRIEFS, briefFor, BUDGETS, everyFolder, load } from "./briefs.ts";
 
+if (!process.env.ONE && process.argv.length < 3) throw new Error("Give the folders made by export.py, for example: npm run plan-test -- ../data/work/*/app7");
 const RIVALS = ["famous", "average", "median"] as const;
 type Row = { date: string; brief: string; budget: number; inside: boolean | null; posts: [number, number] } & Record<(typeof RIVALS)[number], [number, number]>;
 // real views per rupee actually spent; "fit" counts each view by how well its creator suits the product

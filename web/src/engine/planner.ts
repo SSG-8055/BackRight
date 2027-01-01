@@ -32,7 +32,7 @@ export class Planner {
 
   /** Best use of one creator for this brief, or null when they have never posted about it. */
   option(c: Creator, b: Brief, without?: Agent): Option | null {
-    const kept = b.keep.includes(c.id);
+    const kept = b.keep.includes(c.id), off = (a: Agent) => without === a || !!b.off?.includes(a);
     let best: Option | null = null;
     const total = Object.values(c.topics).reduce((s, [, n]) => s + n, 0) || 1;
     // creators with one suitable topic and some history in it; a creator the manager insists on is always considered
@@ -52,12 +52,12 @@ export class Planner {
       const topic = this.topicIndex[id];
       const fit = Math.min(1, weight * (0.4 + 0.6 * Math.min(1, relevant / 0.6)) * (b.india ? 0.35 + 0.65 * Math.min(1, c.india / 0.3) : 1));
       for (const format of formats) {
-        let r = without === "intel" ? flat(this.intel.average(c))
-          : this.intel.views(c, topic, format, without === "trend");
+        let r = off("intel") ? flat(this.intel.average(c))
+          : this.intel.views(c, topic, format, off("trend"));
         if (b.goal === "engagement") r = times(r, c.engage ?? 0.01);
         if (b.views[c.id]) r = times(r, b.views[c.id]);
         // a post on a growing topic is worth more, by the growth Trend Scout forecasts
-        const worth = this.worth(c, r, fit, b) * (without === "trend" ? 1 : 1 + this.intel.meta.trends[topic].growth);
+        const worth = this.worth(c, r, fit, b) * (off("trend") ? 1 : 1 + this.intel.meta.trends[topic].growth);
         if (!best || worth > best.worth)
           best = { c, topic, format, fit, perPost: r, price: b.prices[c.id] ?? c.price, worth, maxPosts: this.maxPosts(c, b), blocked: this.block(c, b) };
       }
@@ -67,18 +67,20 @@ export class Planner {
 
   /** Unverified numbers are planned from the low end of the forecast. */
   private worth(c: Creator, r: Range, fit: number, b: Brief) {
-    const doubt = c.audit.status !== "clear" && !b.trusted.includes(c.id);
-    return value(r, doubt ? "safe" : b.risk) * fit;
+    return value(r, this.limited(c, b) ? "safe" : b.risk) * fit;
   }
 
+  /** The audit puts a limit on this creator: not clear, not vouched for, and the auditor is on. */
+  limited(c: Creator, b: Brief) { return c.audit.status !== "clear" && !b.trusted.includes(c.id) && !b.off?.includes("audit"); }
+
   private maxPosts(c: Creator, b: Brief) {
-    return c.audit.status !== "clear" && !b.trusted.includes(c.id) ? 1 : 3;
+    return this.limited(c, b) ? 1 : 3;
   }
 
   block(c: Creator, b: Brief): string | null {
     if (b.out.includes(c.id)) return "you ruled them out";
     if (b.keep.includes(c.id)) return null;
-    if (c.audit.status === "hold" && !b.trusted.includes(c.id)) return "their numbers need checking first";
+    if (c.audit.status === "hold" && this.limited(c, b)) return "their numbers need checking first";
     const flag = b.avoid.find((a) => (c.flags[a] ?? 0) >= 0.08);
     if (flag) return `they post about ${flag}`;
     if (b.avoid.includes(this.intel.meta.topics[c.home].id)) return `they mostly post about ${this.intel.meta.topics[c.home].label.toLowerCase()}`;

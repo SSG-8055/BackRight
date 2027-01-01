@@ -4,7 +4,7 @@ Say what you are launching and what you can spend. BackRight decides which creat
 
 Built for EnCode x Live2.ai 2027, "Spend It Right".
 
-Live app: _add your link here_ · [Demo video](docs/video/demo.mp4) · [Report (PDF)](docs/BackRight-report.pdf) · [System design](docs/design.md)
+Live app: https://back-right.vercel.app · [Demo video](docs/video/demo.mp4) · [Report (PDF)](docs/BackRight-report.pdf) · [System design](docs/design.md)
 
 ## Results on real posts
 
@@ -48,6 +48,20 @@ The last row is a real limit. Most of the gain over famous creators comes from b
 When the agents disagree, one rule settles it: the audit limits how much you can lose, and the forecast decides everything within that limit. The app says so whenever it happens, and the manager can overrule it.
 
 See [docs/design.md](docs/design.md) for the full design.
+
+## What you can do in the app
+
+- **Say it in your own words, in 20 languages.** English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu, Spanish, French, German, Portuguese, Arabic, Indonesian, Japanese and Chinese, with Urdu and Arabic laid out right to left. Both the screens and the requests you type work in each one. The translations were made with AI and have not been checked by native speakers. Without a language model key, the built-in reader understands common products and requests in these languages, not every sentence.
+- **Steer the plan by hand.** Sliders and switches set the budget, number of creators, limit per creator, risk, aim and creator size. The plan is solved again after each change.
+- **Switch an agent off** in the left sidebar to see the plan without it. Sections of the page can be hidden there too.
+- **See what you can promise.** Drag to any number of views and read the chance of reaching it.
+- **See what more or less money buys**, from a quarter of the budget to two and a half times it.
+- **See everyone it compared**, by price and forecast, and try any creator by number.
+- **See where topics are heading**, with the range around each six-week forecast.
+- **Go back.** Every version of the plan is kept side by side.
+- **Save, share, print, download or listen to it.** Dark and light mode included.
+
+There is no login on purpose. Saved plans stay in the visitor's browser and a shared link carries the request itself, so there is no account, password or personal data to protect.
 
 ## Run the app
 

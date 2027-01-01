@@ -1,0 +1,372 @@
+Lakh
+Crore
+Aufrufe
+Likes
+Die Creator-Daten wurden nicht geladen. Prüfe deine Verbindung und lade die Seite neu.
+Zurück zum Plan
+Kann ich den Prognosen trauen?
+Einführung ansehen
+Sprache
+Helles Design nutzen
+Dunkles Design nutzen
+Optionen
+Ich rechne
+Ich lese deinen Auftrag
+Ich weiß noch nicht, für wen das ist. Was verkaufst du, und wer soll es kaufen?
+Ich glaube, das ändert den Plan nicht. Du kannst Budget, Themen oder Risiko ändern oder nach der Nummer eines Creators fragen.
+Es gibt noch nichts rückgängig zu machen.
+Zurück zum vorherigen Plan.
+Setze auf {id} mit {n:Beitrag:Beiträgen}.
+Für dasselbe Geld wären die Creator mit den meisten Followern {ids}.
+Von ihnen erwarte ich etwa {a} {w}, gegenüber {b} mit diesem Plan.
+Das ist das {x}-Fache.
+Meine 80-%-Spanne reicht von {a} bis {b} {w}. Etwa jedes fünfte Mal liegt das Ergebnis außerhalb.
+Freigegeben. Es wurde niemandem etwas geschickt. Du kannst den Plan herunterladen oder sehen, was die nächsten Beiträge dieser Creator wirklich brachten.
+Über einen Link geöffnet
+Ich öffne die echten Ergebnisse
+Was bringst du auf den Markt, und wie viel kannst du ausgeben?
+Creator werden geladen
+Plan erstellen
+Oder starte mit einem davon
+Gespeicherte Pläne
+Plan ohne Titel
+BackRight hat aus {n} echten Videos von {c} öffentlichen Kanälen gelernt. Es plant, als wäre heute der {day}, damit sich die Prognosen mit dem vergleichen lassen, was danach geschah. Die Preise der Creator sind simuliert.
+an
+aus
+Diesen Plan speichern
+Auf diesem Gerät gespeichert
+Link kopieren
+Link kopiert. Wer ihn öffnet, sieht diesen Plan.
+Dein Browser hat das Kopieren blockiert.
+Drucken oder als PDF sichern
+Plan herunterladen
+Vorlesen
+Neu beginnen
+Der Plan
+Für {product} habe ich Creator zu diesen Themen angesehen:
+deinen Launch
+{topic} entfernen
+Du hast kein Budget genannt, also nehme ich {m} an.
+Diese Version nehmen
+Deine Antwort könnte {m} zu anderen Creatorn verschieben.
+Gut, davon bin ich ausgegangen. Der Plan bleibt gleich.
+Warum nicht {id}?
+Mit den meistgefolgten Creatorn vergleichen
+Wie sicher bist du?
+Rückgängig
+Der übliche Weg, für dasselbe Geld
+{n} Follower
+Erwartet: {a} {w}, gegenüber {b} mit diesem Plan.
+Mit {m} planen
+Wo sich die Hinweise widersprachen
+Was jeder Agent geändert hat
+Worauf du verzichtest
+Trotzdem versuchen
+Was mich widerlegen könnte
+Hinterfrage oder ändere ihn
+Senden
+Freigeben
+{m} freigeben
+Sehen, was wirklich geschah
+Namen sind verborgen und Preise simuliert. Prognosen gelten für gesponserte Beiträge, als wäre heute der {day}.
+Gespeicherter Plan
+Was die echten Beiträge brachten
+Die Beiträge deines Plans erhielten wirklich {n} {w}
+Meine Prognose war {a} bis {b}.
+Die Summe lag in meiner Spanne.
+Die Summe lag unter meiner Spanne.
+Die Summe lag über meiner Spanne.
+{k} von {n:Beitrag:Beiträgen} lagen in ihrer eigenen Spanne.
+Für {n:geplanten Beitrag:geplante Beiträge} gab es kein echtes Gegenstück, dieses Geld bleibt also übrig.
+Dieser Plan
+Meistgefolgte Creator
+Das ist das {x}-Fache der meistgefolgten Creator.
+Das sind {p} mehr als bei den meistgefolgten Creatorn.
+Diesmal wären die meistgefolgten Creator um {p} besser gewesen.
+Ausgaben: {a} hier, {b} dort, zu denselben angenommenen Preisen.
+Ein einzelner Plan beweist wenig.
+Sieh, wie es über viele Pläne aussieht
+Jeder geplante Beitrag wird mit dem nächsten echten Video des Creators nach dem {day} verglichen. Das waren nicht deine Anzeigen: Es prüft die Prognose, nicht eine echte Kampagne.
+Ich höre zu
+Sprechen
+Ziel: von den Richtigen gesehen werden
+Ziel: Reaktionen auslösen
+auf Nummer sicher
+hoch hinaus
+kleinere Creator
+größere Creator
+Indien zuerst
+ohne {topics}
+{n:Beitrag:Beiträge}
+Wir bringen eine Sonnencreme für Studierende heraus und haben ₹10 lakh.
+Proteinriegel für Leute, die gerade im Fitnessstudio anfangen. 6 lakh, und einen Flop kann ich mir nicht leisten.
+Neue günstige Ohrhörer, 15 lakh, die Leute sollen darüber reden. Keine Glücksspielkanäle.
+Du hast Geld für Creator.
+Falsch eingesetzt ist es weg. Und niemand sagt dir, warum.
+Hunderte scheinen zu passen.
+Die Bekanntesten lassen sich leicht verteidigen und sind oft ihr Geld am wenigsten wert.
+Drei Agenten lesen die Hinweise.
+Trend Scout verfolgt Themen. Influencer Intel sagt Aufrufe voraus. Campaign Auditor hinterfragt seltsame Zahlen.
+Du bekommst einen Plan.
+Auf wen du setzt, was jeder bekommt, was zu erwarten ist, und warum.
+Widersprich, und er plant neu.
+Kürze das Budget, bezweifle eine Prognose oder verlange einen berühmten Namen. Er zeigt, was das kosten würde.
+Dann vergleiche ihn mit der Wirklichkeit.
+Er plant wie im Juli 2019, damit du siehst, was die nächsten Beiträge wirklich erreichten.
+Was BackRight macht
+Mein Budget planen
+Direkt zur App
+Pause
+Abspielen
+Schließen
+Auf dieser Seite
+Agenten bei der Arbeit
+Schalte einen aus, um den Plan ohne ihn zu sehen.
+Behalten und teilen
+Gespeicherte Pläne bleiben auf diesem Gerät. Kein Konto nötig.
+{name} löschen
+Regler
+Was du versprechen kannst
+Mehr oder weniger Geld
+Alle, die ich verglichen habe
+Wohin sich Themen bewegen
+Gründe und Risiken
+Versionen dieses Plans
+Verfolgt Themen
+Sagt Aufrufe voraus
+Hinterfragt seltsame Zahlen
+Budget
+Höchstzahl Creator
+Maximum je Creator
+Risiko
+Vorsichtig
+Ausgewogen
+Mutig
+Ziel
+Größe der Creator
+Alle
+Kleinere
+Größere
+Creator bevorzugen, die über Indien posten
+Schalte Influencer Intel ein, um das zu sehen. Jüngste Durchschnitte haben keine Spanne.
+über {p}
+unter {p}
+Chance auf mindestens {n} {w}
+Zielwert
+Wenn du eine Zahl versprechen musst, sag {n}. Das hältst du mit etwa 80 % Wahrscheinlichkeit.
+Ich plane mit anderen Budgets
+bringt etwa {n} {w}, von {a} bis {b}
+Mehr Geld würde hier wenig bringen. Die Passenden sind schon dabei.
+Weitere {m} brächten etwa {n} {w}. Jede dieser Rupien bringt {p} wie die bisherigen.
+etwa gleich viel
+{p} weniger
+{p} mehr
+{n} Creator posten zu diesen Themen. Weiter oben heißt mehr {w}, weiter links günstiger. Der beste Wert liegt oben links.
+Preis und Prognose aller verglichenen Creator
+Preis eines Beitrags, simuliert
+Im Plan
+Nicht dabei
+Ausgeschlossen oder zur Prüfung zurückgehalten
+{m} je Beitrag, {a} bis {b} {w}
+Zeige auf einen Punkt oder gib die Nummer eines Creators ein.
+Creator-Nummer
+Zeigen
+stabil
+Wahrscheinlich zwischen {a} und {b}
+Vierzig Wochen Anteil jedes Themas, dann die nächsten sechs. Im Test stimmte die Richtung in {p} der Fälle, nimm es also als Hinweis.
+Was du gesagt hast
+Creator
+Erwartet
+Spanne
+Pro Tausend
+bester Wert
+Wird gezeigt
+Diesen nehmen
+Ausgaben
+Beiträge
+Setze auf {n:einen Creator:Creator} mit {m:Beitrag:Beiträgen}.
+{a} von {b}
+Prognosespanne und was wirklich geschah
+Prognose {w}, niedrig bis hoch
+Echtes Ergebnis
+nie gepostet, Geld nicht ausgegeben
+Abschneiden bei diesem Thema
+Abschneiden in diesem Format
+wohin sich das Thema bewegt
+die neuesten Beiträge
+wie der Kanal wächst
+{m} je Beitrag, wie dir angeboten.
+{m} je Beitrag, simuliert.
+Weniger sicher
+Ausgeschaltet. Der Plan ignoriert, was er sagen würde.
+{a} bis {b} {w} je Beitrag.
+Beeinflusst durch: {what}.
+Etwas ist zu prüfen. Auf einen Beitrag begrenzt.
+Du hast dich verbürgt.
+Nichts Seltsames für einen Kanal dieser Größe.
+Liege ich falsch? Verschiebe es
+Du erwartest {p} mehr als ich
+Du erwartest {p} weniger als ich
+Ich prüfe, wie fest diese Wahl ist
+Bliebe im Plan, selbst wenn meine Prognose viel zu hoch wäre.
+Das war knapp. Eine etwas niedrigere Prognose, und es reicht nicht mehr.
+Bleibt, solange meine Prognose nicht mehr als {p} zu hoch ist.
+Herausnehmen
+Ich vertraue diesen Zahlen
+Eigene Prognose nutzen
+Einen Titel im Kopf? Probier ihn aus
+Frühere Titel konnten nicht geladen werden. Prüfe deine Verbindung und tippe erneut.
+Etwa wie mein Plan
+{p} gegenüber meinem Plan
+{a} bis {b} {w}, am wahrscheinlichsten {m}.
+Bei diesem Creator brachten Titel mit diesen Wörtern:
+Die letzten {n} Beiträge und meine Spanne für den nächsten. Gefüllte Punkte gehören zu diesem Thema, die Linie ist das übliche Niveau von {m}.
+Der vollständige Prüfbericht ist auf Englisch.
+Beiträge zu {topic}
+{topic}: {format}
+Ich erwarte etwa {p} mehr Aufrufe als beim üblichen Beitrag.
+Beiträge zu {topic} laufen {p} besser als die üblichen.
+Ein üblicher Beitrag bekommt {x}-mal so viele Aufrufe, wie es Follower gibt.
+Ein üblicher Beitrag bekommt Aufrufe in Höhe von {p} der Follower, es wird also noch zugesehen.
+{topic} dürfte in sechs Wochen {p} Anteil an den Uploads gewinnen.
+Die Followerzahl wuchs in zwölf Wochen um {p}.
+Für {price} je Beitrag gibt es hier mehr passende {w} fürs Geld als bei allen, die ich weggelassen habe.
+Ich erwarte etwa {p} weniger Aufrufe als beim üblichen Beitrag.
+Es gibt nur {n:Beitrag:Beiträge} zu {topic} als Grundlage.
+Die jüngsten Beiträge schwanken stark, daher ist die Spanne breit.
+{topic} dürfte {p} seines Anteils an den Uploads verlieren.
+Verglichen mit ähnlich großen Creatorn: {signs}. Das sollte man prüfen, es beweist nichts.
+{id} bleibt draußen, bis jemand die Zahlen prüft
+Allein nach der Prognose wäre ein Platz drin gewesen.
+{id} bekommt einen Beitrag, am unteren Ende gerechnet
+Die Prognose ist stark, die Prüfung nicht ganz sauber. Ich habe deinen möglichen Verlust auf {m} begrenzt.
+{id} ist dabei, obwohl {topic} nachlässt
+Trend Scout erwartet in sechs Wochen {p} weniger Anteil. Influencer Intel erwartet noch etwa {n} {w} je Beitrag. Ich habe den Rückgang abgezogen, der Platz ist trotzdem verdient.
+Nichts geht an {topic}, obwohl es wächst
+Trend Scout erwartet {p} mehr Anteil. Am besten wäre dort {id}, doch jede Rupie kauft {q} weniger passende Reichweite als der schwächste Creator im Plan.
+Er erwartet in sechs Wochen keine echte Veränderung bei diesen Themen.
+Ausblick auf sechs Wochen: {topics}.
+Hat den nächsten Beitrag von {n} passenden Creatorn vorhergesagt.
+Hat {n} Creator geprüft, {held} zurückgehalten und {check} zur Vorsicht markiert.
+Ohne ihn wäre der Plan derselbe.
+Das hat {m} verschoben.
+Neu hereingebracht: {ids}.
+Draußen gehalten: {ids}.
+Die Zahl der Beiträge je Creator hat sich geändert.
+Ein Beitrag kostet {m}, mehr als die {p} des Budgets, die ich je Creator erlaube.
+{a} pro tausend {w}, gegenüber {b} in diesem Plan.
+Gute Zahlen, aber nur ein Teil der Beiträge passt zum Auftrag.
+Knapp, aber andere passten besser ins restliche Budget.
+Postet über {topic}.
+{p} des Geldes hängen an {id}.
+Bekommt der erste Beitrag unter {n} {w}, halte den Rest zurück und verschiebe das Geld.
+Bekommt der Beitrag unter {n} {w}, rechne mit einer Summe am unteren Ende.
+Influencer Intel ist aus, daher beruht dieser Plan auf jüngsten Durchschnitten und hat keine Spanne.
+{id} ist meine unsicherste Prognose: {a} bis {b} {w} je Beitrag.
+Campaign Auditor ist aus, niemandes Zahlen wurden hinterfragt.
+Wenige Beiträge zu diesem Thema von {ids}, ich stütze mich also auf die übrige Arbeit.
+Das Interesse könnte kippen: {topic} könnte in sechs Wochen {p} Anteil verlieren.
+Die Preise hier sind simuliert. Ein echtes Angebot könnte ändern, wer sich lohnt.
+Mit {m} und diesen Grenzen geht kein Plan. Erhöhe das Budget oder lass mehr Themen zu.
+Rechne mit etwa {mid} {w} und sei auf alles von {low} bis {high} gefasst.
+Jüngste Durchschnitte deuten auf etwa {mid} {w}.
+Das ändert meine Auswahl nicht. Der Plan bleibt.
+Raus: {ids}.
+Rein: {ids}.
+Beiträge geändert: {ids}.
+Ich erwarte jetzt etwa {n} {w}.
+Die erwarteten {w} bleiben etwa gleich, bei rund {n}.
+Die erwarteten {w} steigen um {p} auf etwa {n}.
+Die erwarteten {w} fallen um {p} auf etwa {n}.
+Ich habe keinen Creator namens {id}.
+{id} ist schon im Plan.
+Postet meist über {topic}.
+Ein Beitrag von {id} kostet {a}, das passt nicht in {b}.
+Ich habe es probiert.
+Weichen müssten: {ids}.
+Niemand müsste weichen.
+Passende {w}: {a}. Alle {w}: {b}.
+Postet selten über diese Themen.
+Sollen die Leute es sehen oder darauf reagieren?
+Darauf reagieren
+Es sehen
+Soll ich Creator bevorzugen, die über Indien posten?
+Ja, bevorzugen
+Nein, egal woher
+Wäre ein schwaches Ergebnis ein echtes Problem?
+Ja, geh auf Nummer sicher
+Nein, hol das meiste heraus
+Sind Creator in Ordnung, die im Büro niemand kennt?
+Nein, nur große Namen
+Ja, das passt
+wenige der Follower sehen zu
+Likes passen nicht zu den Aufrufen
+Follower sprangen hoch, Aufrufe nicht
+ein einziges Video trägt den Durchschnitt
+Beiträge werden ungewöhnlich oft abgelehnt
+Sonnencreme
+Proteinriegel
+günstige Ohrhörer
+Diese Zahlen müssen zuerst geprüft werden.
+Du wolltest kleinere Creator.
+Du wolltest größere Creator.
+Du hast diesen Creator ausgeschlossen.
+Glücksspiel
+Alkohol und Rauchen
+Gewalt
+derbe Sprache
+sexuelle Inhalte
+spaltende Politik
+Hautpflege
+Make-up
+Haare
+Nägel
+Mode
+Fitness
+Gesundheit und Ernährung
+Kopf und Wohlbefinden
+Kochen
+Streetfood und Restaurants
+Smartphones
+Technik und Computer
+Programmieren und Software
+Lernen und Prüfungen
+Geld und Anlage
+Business und Karriere
+Reisen
+Wohnen und Deko
+DIY und Basteln
+Garten
+Eltern und Familie
+Kinder und Spielzeug
+Tiere
+Autos
+Motorräder und Radfahren
+Cricket
+Fußball
+Andere Sportarten
+Battle-Royale-Spiele
+Minecraft und Roblox
+Andere Spiele
+Musik
+Tanz
+Film und TV
+Comedy
+Kunst und Zeichnen
+Bücher
+Wissenschaft und Weltraum
+Nachrichten und Politik
+Glaube
+Nachhaltig leben
+Alltags-Vlogs
+Alles andere
+Tutorials
+Tests
+Hauls und Unboxings
+Challenges
+Vlogs
+Toplisten
+Reaktionen
+Fragen und Interviews
+Livestreams
+normale Uploads

@@ -53,6 +53,13 @@ Creators qualify if they were active in the 60 days before today, had 10,000 to 
 7. "What each agent changed" is measured the same way: the plan is solved again with that agent switched off.
 8. The app asks a question only if the answer would move at least a quarter of the money. It finds out by planning with each possible answer.
 
+## Screens
+
+- **Languages.** Every sentence is an English template with named values, in `phrases.ts`. `public/lang/xx.txt` holds one line per template, and only the chosen language is downloaded. Numbers and dates follow the language. Requests typed in another language go to the language model as they are; the built-in reader first maps known product, audience and command words to English with `words.ts`. Tests check that every language is complete, that every value survives translation, and that three sample requests are understood in all 20.
+- **Agent switches.** Switching an agent off solves the plan again without its evidence. Without Influencer Intel, each creator's recent average takes over as the forecast.
+- **What you can promise.** A smooth curve through the plan's low, middle and high totals gives the chance of reaching any number.
+- **Saving and sharing.** Plans are kept in the browser's own storage. A link carries the brief, and the plan is solved again when it opens, so no account or database is needed.
+
 ## Settling disagreements
 
 | Situation | What happens |

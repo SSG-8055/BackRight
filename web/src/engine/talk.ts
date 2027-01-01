@@ -1,5 +1,6 @@
 import type { Meta, Plan } from "./types.ts";
 import { read, valid, type Op } from "./reader.ts";
+import { inEnglish } from "./words.ts";
 
 /** Every figure in a reply must appear, digit for digit, in the facts it was given. */
 export function honest(reply: string, facts: string): boolean {
@@ -22,7 +23,8 @@ async function ask(task: "read" | "say", said: string, context: string): Promise
 let offUntil = 0; // after a failure, stop trying for a minute so nobody waits on a dead service
 export const modelReachable = () => Date.now() > offUntil;
 
-export async function understand(said: string, meta: Meta, plan: Plan | null, looking: string | null): Promise<{ ops: Op[]; by: "model" | "rules" }> {
+export async function understand(original: string, meta: Meta, plan: Plan | null, looking: string | null): Promise<{ ops: Op[]; by: "model" | "rules" }> {
+  const said = inEnglish(original); // for our own reader; the model gets the original words
   const own = read(said, meta, plan, looking);
   if (modelReachable()) {
     try {
@@ -33,7 +35,7 @@ export async function understand(said: string, meta: Meta, plan: Plan | null, lo
       });
       const ids = new Set(plan?.options.map((o) => o.c.id));
       for (const m of said.toUpperCase().matchAll(/\bC\s?-?(\d{3,5})\b/g)) ids.add("C" + m[1]);
-      const ops = valid((await ask("read", said, context)).ops, meta, ids, said);
+      const ops = valid((await ask("read", original, context)).ops, meta, ids, said);
       // a stated budget is never lost, even if the model misses it
       const cash = own.find((o) => o.op === "budget");
       if (cash && !plan && !ops.some((o) => o.op === "budget")) ops.push(cash);

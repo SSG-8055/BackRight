@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#eef2ee" />
     <meta name="description" content="Say what you are launching and what you can spend. BackRight works out which creators to back." />
+    <script>
+      try { const t = JSON.parse(localStorage.getItem("backright-theme")); document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch { document.documentElement.dataset.theme = "light"; }
+    </script>
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>BackRight</title>
   </head>

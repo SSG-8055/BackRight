@@ -1,0 +1,372 @@
+lakh
+crore
+vues
+j'aime
+Les données des créateurs n'ont pas pu être chargées. Vérifiez votre connexion, puis rechargez la page.
+Revenir au plan
+Puis-je me fier aux prévisions ?
+Voir l'introduction
+Langue
+Passer en mode clair
+Passer en mode sombre
+Options
+Je fais les calculs
+Je lis votre demande
+Je ne vois pas encore à qui cela s'adresse. Que vendez-vous, et qui devrait l'acheter ?
+Je crois que cela ne change pas le plan. Vous pouvez changer le budget, les sujets ou le risque, ou m'interroger sur un créateur par son numéro.
+Il n'y a encore rien à annuler.
+Retour au plan précédent.
+Misez sur {id} pour {n:publication:publications}.
+Pour la même somme, les créateurs les plus suivis seraient {ids}.
+J'en attends environ {a} {w}, contre {b} avec ce plan.
+C'est {x} fois plus.
+Ma fourchette à 80 % va de {a} à {b} {w} : environ une fois sur cinq, le résultat en sortira.
+Approuvé. Rien n'a été envoyé à personne. Vous pouvez télécharger le plan, ou voir ce que les publications suivantes de ces créateurs ont vraiment donné.
+Ouvert depuis un lien
+J'ouvre les vrais résultats
+Que lancez-vous, et combien pouvez-vous dépenser ?
+Chargement des créateurs
+Faire le plan
+Ou partez d'un de ces exemples
+Plans enregistrés
+Plan sans titre
+BackRight a appris de {n} vraies vidéos de {c} chaînes publiques. Il planifie comme si nous étions le {day}, pour que ses prévisions puissent être comparées à la suite réelle. Les prix des créateurs sont simulés.
+activé
+désactivé
+Enregistrer ce plan
+Enregistré sur cet appareil
+Copier un lien
+Lien copié. Quiconque l'ouvre verra ce plan.
+Votre navigateur a bloqué la copie.
+Imprimer ou enregistrer en PDF
+Télécharger le plan
+Me le lire
+Recommencer
+Le plan
+Pour {product}, j'ai regardé les créateurs qui parlent de :
+votre lancement
+Retirer {topic}
+Vous n'avez pas donné de budget, j'ai donc supposé {m}.
+Utiliser cette version
+Votre réponse pourrait déplacer {m} vers d'autres créateurs.
+Bien, c'est ce que j'avais supposé. Le plan ne change pas.
+Pourquoi pas {id} ?
+Comparer aux créateurs les plus suivis
+À quel point êtes-vous sûr ?
+Annuler
+L'approche habituelle, pour la même somme
+{n} abonnés
+Attendu : {a} {w}, contre {b} avec ce plan.
+Planifier avec {m}
+Là où les indices se contredisaient
+Ce que chaque agent a changé
+Ce à quoi vous renoncez
+Essayer quand même
+Ce qui pourrait me donner tort
+Questionnez-le ou modifiez-le
+Envoyer
+Approuver
+Approuver {m}
+Voir ce qui s'est vraiment passé
+Les noms des créateurs sont masqués et les prix simulés. Les prévisions valent pour des publications sponsorisées, comme si nous étions le {day}.
+Plan enregistré
+Ce que les vraies publications ont donné
+Les publications de votre plan ont vraiment obtenu {n} {w}
+J'avais prévu de {a} à {b}.
+Le total est resté dans ma fourchette.
+Le total est passé sous ma fourchette.
+Le total a dépassé ma fourchette.
+{k} sur {n:publication est restée:publications sont restées} dans leur propre fourchette.
+{n:publication prévue n'a:publications prévues n'ont} pas de vraie publication en face, cet argent n'est donc pas dépensé.
+Ce plan
+Créateurs les plus suivis
+C'est {x} fois le résultat des créateurs les plus suivis.
+C'est {p} de plus que les créateurs les plus suivis.
+Cette fois, les créateurs les plus suivis auraient fait mieux, de {p}.
+Dépense : {a} ici, {b} là-bas, aux mêmes prix supposés.
+Un seul plan ne prouve pas grand-chose.
+Voir ce que cela donne sur de nombreux plans
+Chaque publication prévue est comparée à la vraie vidéo suivante du créateur après le {day}. Ce n'étaient pas vos publicités : voyez-y un test de la prévision, pas d'une vraie campagne.
+J'écoute
+Parler
+But : être vu par le bon public
+But : faire réagir
+la prudence d'abord
+viser haut
+petits créateurs
+grands créateurs
+l'Inde d'abord
+en évitant {topics}
+{n:publication:publications}
+Nous lançons une crème solaire pour les étudiants et nous avons ₹10 lakh.
+Des barres protéinées pour ceux qui débutent en salle de sport. 6 lakh, et je ne peux pas me permettre un échec.
+De nouveaux écouteurs à petit prix, 15 lakh, je veux qu'on en parle. Pas de chaînes de jeux d'argent.
+Vous avez de l'argent à investir dans des créateurs.
+Mal choisi, il disparaît. Et personne ne vous dit pourquoi.
+Des centaines semblent convenir.
+Les plus célèbres sont faciles à défendre, et souvent les moins rentables.
+Trois agents lisent les indices.
+Trend Scout suit les sujets. Influencer Intel prévoit les vues. Campaign Auditor questionne les chiffres étranges.
+Vous obtenez un seul plan.
+Sur qui miser, combien chacun reçoit, à quoi s'attendre, et pourquoi.
+Contestez-le, il recalcule.
+Réduisez le budget, doutez d'une prévision, ou demandez un nom célèbre. Il montre ce que cela coûterait.
+Puis confrontez-le à la réalité.
+Il planifie comme en juillet 2019, pour que vous voyiez ce que les publications suivantes ont vraiment obtenu.
+Ce que fait BackRight
+Planifier mon budget
+Aller à l'application
+Pause
+Lecture
+Fermer
+Sur cette page
+Agents au travail
+Désactivez-en un pour voir le plan sans lui.
+Garder et partager
+Les plans enregistrés restent sur cet appareil. Pas besoin de compte.
+Supprimer {name}
+Réglages
+Ce que vous pouvez promettre
+Plus ou moins d'argent
+Tous ceux que j'ai comparés
+Où vont les sujets
+Raisons et risques
+Versions de ce plan
+Suit les sujets
+Prévoit les vues
+Questionne les chiffres étranges
+Budget
+Nombre maximal de créateurs
+Maximum pour un créateur
+Risque
+Prudent
+Équilibré
+Audacieux
+Viser
+Taille du créateur
+Toutes
+Petits
+Grands
+Favoriser les créateurs qui parlent de l'Inde
+Activez Influencer Intel pour voir ceci. Les moyennes récentes n'ont pas de fourchette.
+plus de {p}
+moins de {p}
+de chances d'avoir au moins {n} {w}
+Objectif
+S'il faut promettre un chiffre, dites {n}. Vous aurez environ 80 % de chances de le tenir.
+Je recalcule pour d'autres budgets
+rapporte environ {n} {w}, de {a} à {b}
+Plus d'argent n'apporterait pas grand-chose ici. Les bons profils sont déjà là.
+{m} de plus apporteraient environ {n} {w}. Chacune de ces roupies rapporte {p} que les actuelles.
+à peu près autant
+{p} de moins
+{p} de plus
+{n} créateurs parlent de ces sujets. Plus haut, plus de {w} ; plus à gauche, moins cher. Le meilleur rapport est en haut à gauche.
+Prix et prévision de chaque créateur comparé
+Prix d'une publication, simulé
+Dans le plan
+Écartés
+Exclus ou retenus pour vérification
+{m} par publication, de {a} à {b} {w}
+Pointez un point, ou tapez le numéro d'un créateur.
+Numéro du créateur
+Le montrer
+stable
+Probablement entre {a} et {b}
+Quarante semaines de la part de chaque sujet, puis les six suivantes. En test, la direction était juste {p} du temps : prenez-le comme un indice.
+Ce que vous avez dit
+Créateurs
+Attendu
+Fourchette
+Par millier
+meilleur rapport
+Affiché
+Utiliser celui-ci
+Dépense
+Publications
+Misez sur {n:créateur:créateurs} pour {m:publication:publications}.
+{a} sur {b}
+Fourchette prévue, et ce qui s'est vraiment passé
+{w} prévues, de bas en haut
+Résultat réel
+jamais publié, argent non dépensé
+ses résultats sur ce sujet
+ses résultats dans ce format
+la direction du sujet
+ses dernières publications
+la croissance de sa chaîne
+{m} par publication, selon votre devis.
+{m} par publication, simulé.
+Moins sûr
+Désactivé. Le plan ignore ce qu'il dirait.
+De {a} à {b} {w} par publication.
+Influencé par : {what}.
+Un point à vérifier. Limité à une publication.
+Vous vous êtes porté garant.
+Rien d'étrange pour une chaîne de cette taille.
+Vous pensez que j'ai tort ? Déplacez-le
+Vous attendez {p} de plus que moi
+Vous attendez {p} de moins que moi
+Je vérifie la solidité de ce choix
+Resterait dans le plan même si ma prévision était bien trop haute.
+C'était serré. Une prévision un peu plus basse l'écarterait.
+Reste, sauf si ma prévision est trop haute de plus de {p}.
+Le retirer
+Je fais confiance à ses chiffres
+Utilisez votre propre prévision
+Un titre en tête ? Essayez-le
+Je n'ai pas pu charger ses anciens titres. Vérifiez votre connexion et retapez.
+À peu près comme mon plan
+{p} par rapport à mon plan
+De {a} à {b} {w}, le plus probable {m}.
+Avec ce créateur, les titres contenant ces mots ont donné :
+Ses {n} dernières publications, et ma fourchette pour la suivante. Les points pleins concernent ce sujet ; la ligne est son niveau habituel, {m}.
+Le rapport de test complet est en anglais.
+publications {topic}
+{topic} : {format}
+J'attends environ {p} de vues en plus que sa publication habituelle.
+Ses publications {topic} font {p} de mieux que les autres.
+Une publication habituelle obtient {x} fois plus de vues qu'il n'a d'abonnés.
+Une publication habituelle obtient l'équivalent de {p} de ses abonnés en vues : on regarde encore.
+{topic} devrait gagner {p} de part des publications en six semaines.
+Ses abonnés ont augmenté de {p} en douze semaines.
+À {price} par publication, il apporte plus de {w} utiles pour l'argent que tous ceux que j'ai écartés.
+J'attends environ {p} de vues en moins que sa publication habituelle.
+Seulement {n:publication:publications} sur {topic} pour juger.
+Ses publications récentes varient beaucoup, d'où une fourchette large.
+{topic} devrait perdre {p} de sa part des publications.
+Comparé aux créateurs de taille similaire : {signs}. Cela mérite une vérification, ce n'est pas une preuve.
+{id} reste hors du plan tant que ses chiffres ne sont pas vérifiés
+Sur la seule prévision, il aurait eu sa place.
+{id} reçoit une publication, calculée au bas de la fourchette
+La prévision est forte mais l'audit n'est pas net, j'ai donc limité votre perte possible à {m}.
+{id} est retenu alors que {topic} ralentit
+Trend Scout prévoit que le sujet perdra {p} de part en six semaines. Influencer Intel attend encore environ {n} {w} par publication. J'ai déduit la baisse, et il mérite encore sa place.
+Rien ne va à {topic}, pourtant en hausse
+Trend Scout prévoit {p} de part en plus. Le meilleur choix y est {id}, et chaque roupie y achète {q} de portée utile en moins que le créateur le plus faible du plan.
+Il ne prévoit aucun vrai changement sur ces sujets en six semaines.
+Perspective à six semaines : {topics}.
+A prévu la prochaine publication de {n} créateurs adaptés.
+A vérifié {n} créateurs, en a retenu {held} et signalé {check} avec prudence.
+Le plan serait le même sans lui.
+Cela a déplacé {m}.
+Il a fait entrer {ids}.
+Il a écarté {ids}.
+Il a changé le nombre de publications de chacun.
+Une publication coûte {m}, plus que les {p} du budget que j'autorise par créateur.
+{a} par millier de {w}, contre {b} pour ce plan.
+De bons chiffres, mais seule une partie de ses publications convient.
+C'était serré, mais d'autres convenaient mieux au budget restant.
+Publie sur {topic}.
+{p} de l'argent repose sur {id}.
+Si sa première publication fait moins de {n} {w}, suspendez le reste et déplacez l'argent.
+Si sa publication fait moins de {n} {w}, attendez-vous à un total vers le bas.
+Influencer Intel est désactivé : ce plan repose sur des moyennes récentes, sans fourchette.
+{id} est ma prévision la moins sûre : de {a} à {b} {w} par publication.
+Campaign Auditor est désactivé : personne n'a questionné les chiffres.
+Peu de publications de {ids} sur ce sujet, je m'appuie donc sur le reste de son travail.
+L'intérêt peut changer : {topic} pourrait perdre {p} de part en six semaines si cela tourne mal.
+Les prix sont simulés ici. Un vrai devis pourrait changer qui mérite l'investissement.
+Je ne peux pas faire de plan à {m} avec ces limites. Augmentez le budget ou acceptez plus de sujets.
+Attendez-vous à environ {mid} {w}, et préparez-vous à tout entre {low} et {high}.
+Les moyennes récentes suggèrent environ {mid} {w}.
+Cela ne change pas mes choix. Le plan reste le même.
+Sortent : {ids}.
+Entrent : {ids}.
+Publications modifiées : {ids}.
+J'attends maintenant environ {n} {w}.
+Les {w} attendues restent à peu près égales, environ {n}.
+Les {w} attendues montent de {p}, à environ {n}.
+Les {w} attendues baissent de {p}, à environ {n}.
+Je n'ai pas de créateur nommé {id}.
+{id} est déjà dans le plan.
+Publie surtout sur {topic}.
+Une publication de {id} coûte {a}, ce qui ne tient pas dans {b}.
+J'ai essayé.
+Devraient partir : {ids}.
+Personne ne doit partir.
+{w} utiles : {a}. Toutes les {w} : {b}.
+Publie rarement sur ces sujets.
+Voulez-vous que les gens le voient, ou qu'ils réagissent ?
+Qu'ils réagissent
+Qu'ils le voient
+Dois-je favoriser les créateurs qui parlent de l'Inde ?
+Oui, favorisez-les
+Non, peu importe
+Un résultat faible serait-il un vrai problème ?
+Oui, jouez la prudence
+Non, visez le maximum
+Miser sur des inconnus vous convient-il ?
+Non, seulement de grands noms
+Oui, c'est bien
+peu de ses abonnés regardent
+ses j'aime ne collent pas à ses vues
+ses abonnés ont bondi sans plus de vues
+une seule vidéo porte sa moyenne
+ses publications sont anormalement mal notées
+crème solaire
+barres protéinées
+écouteurs à petit prix
+Ses chiffres doivent d'abord être vérifiés.
+Vous avez demandé de petits créateurs.
+Vous avez demandé de grands créateurs.
+Vous l'avez exclu.
+jeux d'argent
+alcool et tabac
+violence
+langage cru
+contenu sexuel
+politique clivante
+Soins de la peau
+Maquillage
+Cheveux
+Ongles
+Mode
+Fitness
+Santé et nutrition
+Esprit et bien-être
+Cuisine
+Street food et restaurants
+Smartphones
+Gadgets et ordinateurs
+Code et logiciels
+Études et examens
+Argent et investissement
+Business et carrière
+Voyage
+Maison et déco
+Bricolage et loisirs créatifs
+Jardinage
+Parents et famille
+Enfants et jouets
+Animaux
+Voitures
+Motos et vélo
+Cricket
+Football
+Autres sports
+Jeux battle royale
+Minecraft et Roblox
+Autres jeux vidéo
+Musique
+Danse
+Cinéma et TV
+Humour
+Art et dessin
+Livres
+Science et espace
+Actualité et politique
+Foi
+Vie durable
+Vlogs du quotidien
+Tout le reste
+tutoriels
+tests
+achats et déballages
+défis
+vlogs
+classements
+réactions
+questions et interviews
+directs
+publications classiques

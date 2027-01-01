@@ -1,5 +1,5 @@
-import { day } from "./App.tsx";
-import { capital, count, percent } from "./engine/format.ts";
+import { capital, count, day, percent } from "./engine/format.ts";
+import { language, t as say } from "./engine/i18n.ts";
 import type { Meta } from "./engine/types.ts";
 
 /** The four checks, with the failures left in. Every figure comes from reports/*.json. */
@@ -10,8 +10,9 @@ export function Proof({ meta }: { meta: Meta }) {
   const cut = m.error_cut_percent["Recent average"], best = m.error_cut_percent["Recent median"], early = m.error_cut_percent_plan["Recent median"];
   const top = Object.entries(m.slices.topic as Record<string, any>).map(([id, s]) => ({ label: meta.topics.find((x) => x.id === id)?.label ?? id, gain: 1 - s.mae_model / s.mae_recent, ...s })).sort((x, y) => x.gain - y.gain);
   return (
-    <main className="proof">
-      <h1>Can you trust the forecasts?</h1>
+    <main className="proof" lang="en" dir="ltr">
+      <h1>{language() === "en" ? "Can you trust the forecasts?" : say("Can I trust the forecasts?")}</h1>
+      {language() !== "en" && <p className="soft">{say("The full test report is in English.")}</p>}
       <p className="lead">BackRight learned from posts before {day(m.dates.train_to)}. It was then tested on {m.rows.test.toLocaleString("en-IN")} later posts by {m.rows.creators_test.toLocaleString("en-IN")} creators, published from {day(m.dates.today)} on, that it had never seen.</p>
 
       <section>

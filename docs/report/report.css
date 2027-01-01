@@ -1,0 +1,22 @@
+@font-face { font-family: Anek; src: url(anek.woff2) format("woff2"); font-weight: 100 800; font-stretch: 75% 125%; }
+@page { size: A4; margin: 15mm 17mm 14mm; }
+* { box-sizing: border-box; }
+body { font: 10.2pt/1.42 Anek, "Noto Sans", "DejaVu Sans", sans-serif; color: #1b2440; margin: 0; }
+header { border-bottom: 2px solid #c01f74; margin-bottom: 9pt; }
+h1 { font-size: 30pt; font-stretch: 122%; font-weight: 750; line-height: 1; margin: 0 0 4pt; }
+header p { margin: 0 0 8pt; font-size: 11pt; }
+h2 { font-size: 13.5pt; font-stretch: 112%; font-weight: 700; margin: 12pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; orphans: 3; widows: 3; }
+.lead { display: grid; grid-template-columns: 1fr 1.1fr; gap: 16pt; }
+.key { border-collapse: collapse; align-self: start; }
+.key th { text-align: left; font-weight: 400; padding: 3pt 8pt 3pt 0; border-bottom: 1px solid #c9d3cd; }
+.key td { font-weight: 700; text-align: right; border-bottom: 1px solid #c9d3cd; white-space: nowrap; }
+.shot { width: 100%; border: 1px solid #c9d3cd; border-radius: 6px; margin-top: 4pt; }
+.cap { font-size: 8.8pt; color: #586277; }
+svg { width: 100%; max-width: 150mm; display: block; margin: 3pt 0; break-inside: avoid; font: 12px Anek, sans-serif; }
+svg text { fill: #1b2440; }
+ul { margin: 0 0 6pt; padding-left: 13pt; } li { margin-bottom: 3pt; }
+mark { background: #ffe28a; }
+.flow { max-width: none; margin: 6pt 0 8pt; }
+.settle { border-collapse: collapse; width: 100%; margin: 2pt 0 8pt; break-inside: avoid; }
+.settle th, .settle td { text-align: left; padding: 3pt 10pt 3pt 0; border-bottom: 1px solid #c9d3cd; vertical-align: top; }

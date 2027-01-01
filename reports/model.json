@@ -1,0 +1,532 @@
+{
+ "rows": {
+  "train": 5999992,
+  "train_available": 19315993,
+  "calibration": 799992,
+  "test": 3417893,
+  "creators_train": 100519,
+  "creators_test": 89716
+ },
+ "dates": {
+  "train_to": "2019-05-01",
+  "today": "2019-07-01",
+  "test_to": "2019-09-15"
+ },
+ "scores": {
+  "BackRight": {
+   "mae_log10": 0.3266,
+   "typical_factor": 1.6857,
+   "within_2x": 0.6077,
+   "rank_corr_vs_usual": 0.5429,
+   "auc_beats_usual": 0.7539
+  },
+  "BackRight, before a title": {
+   "mae_log10": 0.3603,
+   "typical_factor": 1.7882,
+   "within_2x": 0.566,
+   "rank_corr_vs_usual": 0.4181,
+   "auc_beats_usual": 0.6912
+  },
+  "Recent average": {
+   "mae_log10": 0.5181,
+   "typical_factor": 2.3431,
+   "within_2x": 0.4292,
+   "rank_corr_vs_usual": 0.0631,
+   "auc_beats_usual": 0.5317
+  },
+  "Recent average (log scale)": {
+   "mae_log10": 0.4068,
+   "typical_factor": 1.9684,
+   "within_2x": 0.5087,
+   "rank_corr_vs_usual": 0.1625,
+   "auc_beats_usual": 0.5666
+  },
+  "Recent median": {
+   "mae_log10": 0.4058,
+   "typical_factor": 1.9135,
+   "within_2x": 0.5237
+  }
+ },
+ "error_cut_percent": {
+  "Recent average": [
+   36.96,
+   36.38,
+   37.47
+  ],
+  "Recent average (log scale)": [
+   19.7,
+   19.07,
+   20.26
+  ],
+  "Recent median": [
+   19.51,
+   18.85,
+   20.15
+  ]
+ },
+ "error_cut_percent_plan": {
+  "Recent average": [
+   30.47,
+   29.94,
+   30.93
+  ],
+  "Recent average (log scale)": [
+   11.44,
+   11.04,
+   11.84
+  ],
+  "Recent median": [
+   11.22,
+   10.79,
+   11.68
+  ]
+ },
+ "coverage": {
+  "all": 0.7945441826294738,
+  "before_correction": 0.785635185185727,
+  "below": 0.11024686846545519,
+  "above": 0.09520894890507105,
+  "plan": 0.7948417343667575,
+  "title": 0.7955316666666666,
+  "by_size": {
+   "Under 50k": [
+    0.7977423324197312,
+    1258024
+   ],
+   "50k to 250k": [
+    0.7899644137319022,
+    1005163
+   ],
+   "250k to 1M": [
+    0.7951330718338389,
+    645253
+   ],
+   "Over 1M": [
+    0.7949369225424131,
+    509453
+   ]
+  },
+  "by_month": {
+   "2019-09": 0.7880138353066383,
+   "2019-08": 0.7950885552822481,
+   "2019-07": 0.7971073646341743
+  }
+ },
+ "mae_title_only": 0.32651171715541927,
+ "shared_luck": 0.050689829569209595,
+ "range_width_factor": 9.907970939458071,
+ "range_width_factor_plan": 13.339155670920483,
+ "slices": {
+  "topic": {
+   "skincare": {
+    "n": 5660,
+    "mae_model": 0.2722389686598588,
+    "mae_recent": 0.3299785852432251,
+    "coverage": 0.8001766784452297
+   },
+   "makeup": {
+    "n": 22281,
+    "mae_model": 0.26855409976516204,
+    "mae_recent": 0.33219826221466064,
+    "coverage": 0.7859611328037341
+   },
+   "hair": {
+    "n": 16578,
+    "mae_model": 0.30040558982435117,
+    "mae_recent": 0.35972484946250916,
+    "coverage": 0.7859814211605742
+   },
+   "nails": {
+    "n": 2414,
+    "mae_model": 0.25319166505764323,
+    "mae_recent": 0.292738676071167,
+    "coverage": 0.7874896437448219
+   },
+   "fashion": {
+    "n": 32335,
+    "mae_model": 0.2975977722547001,
+    "mae_recent": 0.3623506426811218,
+    "coverage": 0.8067109942786455
+   },
+   "fitness": {
+    "n": 38519,
+    "mae_model": 0.33061134820382543,
+    "mae_recent": 0.43737855553627014,
+    "coverage": 0.7967236947999689
+   },
+   "nutrition": {
+    "n": 12117,
+    "mae_model": 0.23342158641669344,
+    "mae_recent": 0.29927828907966614,
+    "coverage": 0.8180242634315424
+   },
+   "wellbeing": {
+    "n": 19748,
+    "mae_model": 0.3069246583788581,
+    "mae_recent": 0.4157898724079132,
+    "coverage": 0.781598136520154
+   },
+   "cooking": {
+    "n": 36226,
+    "mae_model": 0.2925063310032836,
+    "mae_recent": 0.35515570640563965,
+    "coverage": 0.8096118809694695
+   },
+   "eating": {
+    "n": 14616,
+    "mae_model": 0.2644206752810947,
+    "mae_recent": 0.31945186853408813,
+    "coverage": 0.8142446633825944
+   },
+   "phones": {
+    "n": 60264,
+    "mae_model": 0.327757385307091,
+    "mae_recent": 0.39183348417282104,
+    "coverage": 0.793077127306518
+   },
+   "gadgets": {
+    "n": 34740,
+    "mae_model": 0.3080081954041372,
+    "mae_recent": 0.3796778917312622,
+    "coverage": 0.7971214738054117
+   },
+   "coding": {
+    "n": 13122,
+    "mae_model": 0.2721354859509549,
+    "mae_recent": 0.32859304547309875,
+    "coverage": 0.7983539094650206
+   },
+   "study": {
+    "n": 76456,
+    "mae_model": 0.30787771241138856,
+    "mae_recent": 0.3868887722492218,
+    "coverage": 0.7941822747724181
+   },
+   "finance": {
+    "n": 56988,
+    "mae_model": 0.2750476371347947,
+    "mae_recent": 0.3505661189556122,
+    "coverage": 0.8045377974310381
+   },
+   "business": {
+    "n": 30308,
+    "mae_model": 0.3080606375438834,
+    "mae_recent": 0.4104369878768921,
+    "coverage": 0.7969842945756895
+   },
+   "travel": {
+    "n": 50628,
+    "mae_model": 0.3015528122385459,
+    "mae_recent": 0.3747616708278656,
+    "coverage": 0.7985304574543731
+   },
+   "home": {
+    "n": 10142,
+    "mae_model": 0.2819933625142087,
+    "mae_recent": 0.33451464772224426,
+    "coverage": 0.8060540327351607
+   },
+   "diy": {
+    "n": 37351,
+    "mae_model": 0.29523810004355683,
+    "mae_recent": 0.3431318700313568,
+    "coverage": 0.7875558887312254
+   },
+   "gardening": {
+    "n": 22287,
+    "mae_model": 0.27475385495698595,
+    "mae_recent": 0.34286728501319885,
+    "coverage": 0.797325795306681
+   },
+   "parenting": {
+    "n": 74716,
+    "mae_model": 0.32704223529176096,
+    "mae_recent": 0.3908482789993286,
+    "coverage": 0.7917715081107126
+   },
+   "kids": {
+    "n": 54941,
+    "mae_model": 0.3239109869176929,
+    "mae_recent": 0.3942341208457947,
+    "coverage": 0.8048633989188402
+   },
+   "pets": {
+    "n": 37704,
+    "mae_model": 0.33925573388312846,
+    "mae_recent": 0.4038260877132416,
+    "coverage": 0.7798907277742415
+   },
+   "cars": {
+    "n": 72651,
+    "mae_model": 0.30225889138487816,
+    "mae_recent": 0.3676408529281616,
+    "coverage": 0.8036227994108822
+   },
+   "bikes": {
+    "n": 14863,
+    "mae_model": 0.3063166703448351,
+    "mae_recent": 0.37436074018478394,
+    "coverage": 0.8021933660768351
+   },
+   "cricket": {
+    "n": 16258,
+    "mae_model": 0.43135108659670246,
+    "mae_recent": 0.5202430486679077,
+    "coverage": 0.7681756673637594
+   },
+   "football": {
+    "n": 45306,
+    "mae_model": 0.29599868069052715,
+    "mae_recent": 0.3831847906112671,
+    "coverage": 0.7956562044762283
+   },
+   "sports": {
+    "n": 74033,
+    "mae_model": 0.3133830321251994,
+    "mae_recent": 0.39608296751976013,
+    "coverage": 0.7942404063052962
+   },
+   "battle": {
+    "n": 62826,
+    "mae_model": 0.2565905268739726,
+    "mae_recent": 0.31139543652534485,
+    "coverage": 0.7905325820520167
+   },
+   "sandbox": {
+    "n": 41865,
+    "mae_model": 0.24931105426614433,
+    "mae_recent": 0.3062586188316345,
+    "coverage": 0.7994267287710498
+   },
+   "gaming": {
+    "n": 246816,
+    "mae_model": 0.2583877604064661,
+    "mae_recent": 0.3364730775356293,
+    "coverage": 0.8031164916374951
+   },
+   "music": {
+    "n": 235129,
+    "mae_model": 0.342788534745996,
+    "mae_recent": 0.41418734192848206,
+    "coverage": 0.7956228283197734
+   },
+   "dance": {
+    "n": 21465,
+    "mae_model": 0.35304766997691434,
+    "mae_recent": 0.43118131160736084,
+    "coverage": 0.801211274167249
+   },
+   "film": {
+    "n": 150207,
+    "mae_model": 0.40274809986470184,
+    "mae_recent": 0.49550920724868774,
+    "coverage": 0.782999460744173
+   },
+   "comedy": {
+    "n": 56812,
+    "mae_model": 0.32222800525448747,
+    "mae_recent": 0.40037110447883606,
+    "coverage": 0.8018200380201366
+   },
+   "art": {
+    "n": 25714,
+    "mae_model": 0.2904864547478607,
+    "mae_recent": 0.3670769929885864,
+    "coverage": 0.7903476705296726
+   },
+   "books": {
+    "n": 21476,
+    "mae_model": 0.22099030804084865,
+    "mae_recent": 0.290803462266922,
+    "coverage": 0.7950270068914137
+   },
+   "science": {
+    "n": 37687,
+    "mae_model": 0.32124972484542924,
+    "mae_recent": 0.3988731801509857,
+    "coverage": 0.7997452702523417
+   },
+   "news": {
+    "n": 485190,
+    "mae_model": 0.37547882548619965,
+    "mae_recent": 0.4803045690059662,
+    "coverage": 0.792524578000371
+   },
+   "faith": {
+    "n": 33743,
+    "mae_model": 0.27714210721453353,
+    "mae_recent": 0.36286553740501404,
+    "coverage": 0.8083454346086596
+   },
+   "sustain": {
+    "n": 2651,
+    "mae_model": 0.30425657158467523,
+    "mae_recent": 0.3947732150554657,
+    "coverage": 0.8102602791399471
+   },
+   "vlog": {
+    "n": 18522,
+    "mae_model": 0.22074960635467883,
+    "mae_recent": 0.2812671661376953,
+    "coverage": 0.8102796674225246
+   },
+   "other": {
+    "n": 994538,
+    "mae_model": 0.33834728040213646,
+    "mae_recent": 0.4178115725517273,
+    "coverage": 0.7914780531261751
+   }
+  },
+  "format": {
+   "tutorial": {
+    "n": 124331,
+    "mae_model": 0.3089323724793138,
+    "mae_recent": 0.36403888463974,
+    "coverage": 0.8023421351070932
+   },
+   "review": {
+    "n": 187726,
+    "mae_model": 0.3129486238868347,
+    "mae_recent": 0.38430556654930115,
+    "coverage": 0.79582476588219
+   },
+   "haul": {
+    "n": 31882,
+    "mae_model": 0.25261194472426657,
+    "mae_recent": 0.320674866437912,
+    "coverage": 0.8045292014302742
+   },
+   "challenge": {
+    "n": 22119,
+    "mae_model": 0.2853128101185335,
+    "mae_recent": 0.3451871871948242,
+    "coverage": 0.794339707943397
+   },
+   "vlog": {
+    "n": 23390,
+    "mae_model": 0.22689137288876793,
+    "mae_recent": 0.2867768406867981,
+    "coverage": 0.8038477982043608
+   },
+   "list": {
+    "n": 76104,
+    "mae_model": 0.3204622392855793,
+    "mae_recent": 0.3799898326396942,
+    "coverage": 0.7881714495952906
+   },
+   "reaction": {
+    "n": 44319,
+    "mae_model": 0.333610287819029,
+    "mae_recent": 0.40068885684013367,
+    "coverage": 0.7881044247388254
+   },
+   "qa": {
+    "n": 110126,
+    "mae_model": 0.31891962090493453,
+    "mae_recent": 0.4692297875881195,
+    "coverage": 0.7924740751502825
+   },
+   "live": {
+    "n": 75090,
+    "mae_model": 0.28062785295694964,
+    "mae_recent": 0.4049322307109833,
+    "coverage": 0.790704487947796
+   },
+   "plain": {
+    "n": 2722806,
+    "mae_model": 0.3320823613923155,
+    "mae_recent": 0.41120144724845886,
+    "coverage": 0.794377197640963
+   }
+  }
+ },
+ "breakouts": {
+  "n": 186531,
+  "share": 0.05457485064628998,
+  "inside_range": 0.364577469696726
+ },
+ "ablation": {
+  "everything": 0.32965,
+  "post history alone": 0.382,
+  "without weekly channel history": 0.32964,
+  "without topic and format": 0.33207,
+  "without title and write-up": 0.36154,
+  "without trend": 0.32977
+ },
+ "importance": {
+  "ew25_d": 0.0846,
+  "med100_d": 0.0818,
+  "word_mean": 0.0779,
+  "word_rare": 0.0731,
+  "dur_lift": 0.0694,
+  "duration_d": 0.0522,
+  "series_ew": 0.0361,
+  "word_max": 0.0305,
+  "med30_d": 0.0299,
+  "cat_lift": 0.0276,
+  "ew6_d": 0.0252,
+  "p10_30_d": 0.0236,
+  "duration": 0.0216,
+  "topic_ew": 0.0187,
+  "format_lift": 0.0181,
+  "all_mean": 0.0171,
+  "word_min": 0.0169,
+  "topic_lift": 0.0156,
+  "med10": 0.0155,
+  "title_len": 0.0128,
+  "word_lift": 0.0122,
+  "format_ew": 0.012,
+  "posts_30d": 0.0102,
+  "reach_ratio": 0.0097,
+  "posts_7d": 0.0095,
+  "series_lift": 0.009,
+  "all_max": 0.0089,
+  "title_len_d": 0.0083,
+  "dur_n": 0.008,
+  "series_n": 0.0072,
+  "q25_d": 0.007,
+  "format_n": 0.0068,
+  "n_prior": 0.0065,
+  "cat_n": 0.0065,
+  "sd10": 0.0062,
+  "dow_lift": 0.0061,
+  "subs": 0.0059,
+  "topic_n": 0.0058,
+  "ew2_d": 0.0057,
+  "all_min": 0.0056,
+  "desc_d": 0.0055,
+  "like_rate": 0.0054,
+  "last1_d": 0.0053,
+  "word_new": 0.0047,
+  "n_tags_d": 0.0045,
+  "p90_30_d": 0.0044,
+  "cat_code": 0.0043,
+  "last3_d": 0.0041,
+  "format_code": 0.004,
+  "subs_g4": 0.0038,
+  "age_days": 0.0037,
+  "dislike_share": 0.0035,
+  "views_per_sub_4w": 0.0035,
+  "views_momentum": 0.0035,
+  "gap_days": 0.0031,
+  "topic_code": 0.003,
+  "q75_d": 0.003,
+  "title_caps": 0.0028,
+  "avg10_d": 0.0025,
+  "trend_lift": 0.0025,
+  "subs_g12": 0.0025,
+  "last2_d": 0.0024,
+  "dow": 0.0024,
+  "geo10_d": 0.0021,
+  "title_caps_d": 0.002,
+  "med5_d": 0.0018,
+  "trend_growth": 0.0013,
+  "n_tags": 0.0011,
+  "desc": 0.001,
+  "n_links_d": 0.0005,
+  "n_links": 0.0004,
+  "title_marks": 0.0004,
+  "sponsor": 0.0,
+  "promo_code": 0.0
+ }
+}

@@ -1,0 +1,54 @@
+Each line describes a YouTube video about to be published in July to September 2019, using only what was known beforehand. Guess how many views it will have by early November 2019.
+Columns: number | topic | format | minutes long | followers | follower growth in 12 weeks | views of the creator's last 10 posts: median | average | latest post | average of last 3 | low and high end of the last 30 | how past posts on this topic did against the creator's usual (number of posts) | the same for this format | trend in topic uploads | posts in last 30 days
+Reply with exactly one line per video: number, tab, your best guess as a plain integer. No other text.
+
+101|Music|plain|2.7|134k|+2%|3.1k|4.28k|11.8k|4.68k|1.36k-10.4k|+26% (221)|+19% (288)|-2%|12
+102|Street food and eating out|review|8.5|830k|+10%|1.98k|3.06k|1.03k|3.42k|976-5.03k|+166% (125)|+189% (135)|-1%|84
+103|Kids and toys|tutorial|4.5|357k|+14%|3.67k|26.6k|2.29k|6.24k|1.59k-17k|-26% (19)|-5% (37)|-5%|2
+104|Everything else|plain|0.6|52.3k|+21%|3|14|62|12|1-87|+18% (12232)|+16% (15117)|+4%|713
+105|Science and space|plain|3.3|50.8k|+6%|1.21k|2.55k|154|607|154-5.26k|+96% (2)|-5% (81)|+4%|3
+106|Everything else|plain|8.0|119k|+3%|328|1.94k|338|464|116-786|+4% (1086)|+11% (1406)|+4%|595
+107|Everything else|plain|1.9|195k|+11%|2.79k|3.96k|2.99k|4.01k|2.28k-7.58k|-1% (255)|+1% (309)|+4%|13
+108|Cooking|plain|3.0|1.21M|+1%|11.3k|43.5k|11.5k|9.66k|10.4k-211k|-19% (33)|-11% (27)|-11%|3
+109|Film and TV|plain|4.0|122k|+6%|706|1.12k|574|904|477-2.51k|+7% (3482)|+7% (3751)|+7%|161
+110|Mind and wellbeing|plain|20.6|19.5M|+8%|4.79k|8.9k|1.94k|2.5k|218-17.9k|+67% (5152)|+16% (39905)|+2%|2314
+111|Everything else|review|31.5|352k|+4%|9.79k|12.8k|24.5k|20.8k|5.37k-22.1k|+17% (487)|-28% (90)|+2%|70
+112|Other sports|plain|15.1|1.33M|+7%|18.9k|27.1k|17.3k|24.3k|6.63k-127k|+17% (902)|+26% (1563)|-14%|121
+113|Everything else|plain|2.3|10.7k|+10%|5|9|32|7|2-10|+5% (21202)|+4% (22120)|+4%|2230
+114|Other gaming|plain|28.5|895k|+33%|386k|390k|192k|357k|192k-611k|+7% (388)|-0% (531)|-4%|32
+115|Cars|plain|0.8|194k|+5%|2.2k|2.53k|724|1.34k|494-8.48k|+25% (2)|+16% (667)|-2%|31
+116|Parenting and family|plain|2.0|39.1k|+4%|304|344|361|305|50-583|+52% (173)|+20% (6654)|-5%|278
+117|Other gaming|plain|32.0|168k|+12%|29.5k|71.1k|23.6k|59.6k|22.8k-279k|+13% (363)|+15% (437)|-8%|24
+118|News and politics|plain|4.1|2.29M|+10%|715|3.35k|1.32k|648|492-9.32k|+17% (16449)|+12% (23795)|-2%|2271
+119|Other gaming|plain|5.4|85.9k|+9%|1.06k|1.22k|1.11k|883|675-2.18k|+7% (1256)|+1% (1232)|-4%|600
+120|Comedy|plain|53.0|4.61M|+17%|24.5k|692k|183k|47.1k|1.72k-1.16M|-27% (246)|-41% (710)|-1%|123
+121|Everything else|plain|3.7|57.8k|+15%|1|3|2|1|1-5|+17% (3690)|+15% (4156)|+4%|820
+122|Smartphones|plain|10.1|129k|+8%|555|1.07k|274|1.05k|203-1.33k|+26% (3397)|+27% (3504)|-5%|63
+123|Film and TV|plain|1.7|3.24M|+11%|2.37k|5.05k|841|1.65k|1k-10k|+12% (22011)|+19% (30430)|+7%|1565
+124|Everything else|plain|11.6|39.5k|+13%|908|904|848|1.03k|498-1.53k|-14% (117)|+5% (265)|+4%|18
+125|Battle royale games|plain|6.7|51.1k|+3%|3.03k|4.92k|1.19k|1.17k|1.46k-10.6k|+17% (121)|+5% (67)|-5%|8
+126|Everything else|plain|186.8|182k|-0%|1.05k|1.05k|599|868|599-1.79k|+3% (591)|+4% (552)|+2%|27
+127|Cars|list|10.1|1.32M|+7%|36k|177k|35.9k|107k|22.3k-307k|-13% (21)|-7% (9)|-2%|8
+128|Pets and animals|plain|2.2|90.7k|+9%|1.24k|3.63k|802|1.57k|802-5.87k|+49% (258)|+27% (438)|-6%|12
+129|Everything else|qa|19.3|456k|+21%|11.8k|31k|83.4k|22.6k|7.03k-82.6k|+29% (1678)|+60% (1420)|+2%|90
+130|Music|plain|60.0|44.4k|+9%|383|824|432|628|160-1.24k|+11% (1627)|-1% (1807)|-4%|100
+131|Study and exams|plain|3.4|14.1k|+0%|862|1.16k|1.08k|668|90-2.01k|-3% (335)|-5% (302)|+17%|70
+132|Business and careers|plain|3.3|46.8M|+8%|269k|457k|888k|262k|16.7k-1.17M|-44% (35)|-16% (7387)|-2%|425
+133|Everything else|plain|2.0|294k|+3%|530|563|386|373|232-1.13k|-1% (12088)|+16% (24488)|+4%|897
+134|Other sports|reaction|3.0|366k|+10%|76.7k|105k|51.4k|51.3k|33.8k-168k|+20% (526)|+4% (10)|+1%|45
+135|Everything else|plain|2.2|25.1k|+3%|341|490|321|393|292-5.3k|-22% (46)|-24% (52)|+2%|3
+136|Everything else|plain|3.4|30.3k|+21%|4.12k|14.6k|3.17k|14.3k|2.79k-40.4k|+73% (8)|+18% (85)|+2%|1
+137|Science and space|plain|1.7|13.2k|+40%|120|156|83|92|68-673|+35% (68)|+10% (6322)|+5%|423
+138|Everything else|review|33.0|88k|+25%|408|5.64k|416|1.37k|183-24.1k|+93% (422)|+22% (848)|+2%|140
+139|News and politics|plain|0.4|61.8k|+6%|196|210|269|148|89-483|+12% (17231)|+16% (22180)|+4%|854
+140|Film and TV|plain|3.0|2.24M|+12%|16.8k|25.4k|11.7k|14.3k|4.79k-113k|+19% (4453)|+18% (4778)|+5%|222
+141|Football|plain|3.2|20.4k|+7%|53|75|30|51|39-298|+24% (7056)|-4% (13622)|-19%|644
+142|News and politics|plain|2.2|496k|+11%|495|88.2k|443|553|54-6.57k|+20% (10812)|+20% (11030)|-2%|944
+143|Everything else|plain|13.6|11.8k|-1%|2.18k|2.61k|5.14k|2.73k|709-5.52k|+12% (88)|-5% (103)|+4%|14
+144|Everything else|review|4.4|116k|+12%|12|12|5|8|5-39|+7% (2723)|+4% (2712)|+3%|2745
+145|Everything else|plain|2.3|19.4k|+6%|547|767|304|524|273-1.78k|+2% (1873)|+1% (1873)|+2%|89
+146|Everything else|plain|2.4|137k|+6%|153|268|68|117|68-344|+18% (5706)|+17% (11430)|+2%|594
+147|Everything else|plain|3.2|19k|+19%|2.4k|3.27k|2.79k|3.13k|1.2k-9.72k|-1% (99)|+3% (91)|+4%|0
+148|Study and exams|plain|2.2|193k|+28%|4.36k|7.52k|27.8k|6.5k|897-65.7k|+2% (1119)|+20% (3420)|+22%|258
+149|News and politics|plain|1.4|469k|+25%|808|5.29k|118|115|82-8.52k|+14% (24576)|+14% (29068)|+3%|2021
+150|Street food and eating out|plain|4.2|249k|+6%|10.6k|264k|4.36k|28.3k|6.71k-264k|-32% (1)|-10% (37)|-2%|11

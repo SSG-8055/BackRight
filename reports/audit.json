@@ -1,0 +1,19 @@
+{
+ "creators": 100767,
+ "status": {
+  "clear": 89408,
+  "check": 9238,
+  "hold": 2121
+ },
+ "flag_counts": {
+  "quiet_audience": 357,
+  "like_rate_odd": 1851,
+  "follower_jump": 7383,
+  "one_hit": 6697,
+  "dislikes": 8955
+ },
+ "simulated_tampering_auc": {
+  "bought followers (+60% in a week)": 0.9487151072726722,
+  "bought views (3x, same likes)": 0.6348978150596859
+ }
+}

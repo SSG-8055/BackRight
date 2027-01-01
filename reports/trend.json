@@ -1,0 +1,9 @@
+{
+ "weeks_ahead": 6,
+ "origins_tested": 8,
+ "mae_model": 0.06282006480326145,
+ "mae_no_change": 0.06788060611948121,
+ "rank_corr": 0.3933758220896331,
+ "direction_right": 0.627906976744186,
+ "range_coverage": 0.688953488372093
+}

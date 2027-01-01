@@ -1,0 +1,11 @@
+polars
+pyarrow
+pandas
+numpy
+scipy
+scikit-learn
+lightgbm
+orjson
+matplotlib
+reportlab
+rapidgzip

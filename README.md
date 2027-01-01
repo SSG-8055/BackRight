@@ -1,12 +1,28 @@
-# BackRight
+<p align="center"><a href="https://back-right.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg"><img src="docs/readme/hero-light.svg" alt="BackRight. Say what you are launching and what you can spend. Get one plan that can defend itself." width="100%"></picture></a></p>
 
-Say what you are launching and what you can spend. BackRight decides which creators to back, how much to give each one and what to expect, then changes its mind when you give it a reason to.
+<p align="center">
+<a href="https://back-right.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/open-dark.svg"><img src="docs/readme/open-light.svg" alt="Open the live app" width="250"></picture></a>
+<a href="docs/video/demo.mp4"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/watch-dark.svg"><img src="docs/readme/watch-light.svg" alt="Watch the demo" width="250"></picture></a>
+<a href="docs/BackRight-report.pdf"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/read-dark.svg"><img src="docs/readme/read-light.svg" alt="Read the report" width="250"></picture></a>
+</p>
 
-Built for EnCode x Live2.ai 2027, "Spend It Right".
+Picking creators by fame is easy. Then the bill arrives, the views don't, and nobody can say why.
 
-Live app: https://back-right.vercel.app · [Demo video](docs/video/demo.mp4) · [Report (PDF)](docs/BackRight-report.pdf) · [System design](docs/design.md)
+**BackRight takes one sentence and makes the call.** It decides which creators to back, how much to give each one and what to expect. Argue with it, and it plans again.
 
-## Results on real posts
+<p align="center"><a href="https://back-right.vercel.app"><img src="docs/readme/tour.gif" alt="A tour of the app: one sentence becomes a plan, a slider shows the chance of keeping a promise, an agent is switched off, the page turns Hindi, Tamil and dark, and the plan is checked against real results." width="100%"></a></p>
+
+## It was tested on posts it had never seen
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/proof-dark.svg"><img src="docs/readme/proof-light.svg" alt="37% less forecast error than a recent average. 79.5% of posts landed inside an 80% range. 6.7 times the views of the most-followed creators for the same money, with simulated prices." width="100%"></picture>
+
+BackRight plans as if today were 1 July 2019. Approve a plan, press **See what really happened**, and it opens those creators' real next posts and marks its own work.
+
+> **Where it does not win.** Give the same planner plain recent averages and its plans do just as well. The trained model earns its place with sharper forecasts for each post and ranges you can trust. We would rather you heard that from us.
+
+<details>
+<summary><b>Every result, including the ones that hurt</b></summary>
+<br>
 
 Trained on posts before May 2019, tested on 34,17,893 posts by 89,716 creators from July to September 2019.
 
@@ -23,21 +39,19 @@ Trained on posts before May 2019, tested on 34,17,893 posts by 89,716 creators f
 
 The last row is a real limit. Most of the gain over famous creators comes from buying by views, price and fit. The trained model adds better single-post forecasts and ranges you can plan around.
 
-## How it works
+</details>
 
-```
-"We are launching a sunscreen for college students and we have ₹10 lakh."
-        |
-   Language model ........ turns words into a brief (never into numbers)
-        |
-   Trend Scout ........... which topics gain or lose share in six weeks
-   Influencer Intel ...... views for the creator's next post, low to high   <- trained on real posts
-   Campaign Auditor ...... do the numbers look like those of similar creators?
-        |
-   Planner ............... the best set of creators and posts for this money
-        |
-   One plan, with reasons, what was given up, and what could prove it wrong
-```
+## One sentence in, one plan out
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/flow-dark.svg"><img src="docs/readme/flow-light.svg" alt="You say one sentence. Trend Scout, Influencer Intel and Campaign Auditor read the evidence. The planner turns it into one plan. Push back and it plans again." width="100%"></picture>
+
+**When the agents disagree, one rule settles it.** The audit limits how much you can lose, and the forecast decides everything within that limit. The app says so whenever it happens, and you can overrule it.
+
+**The language model never supplies a number.** It turns your words into a brief and phrases replies. A reply with a figure we did not supply is thrown away.
+
+<details>
+<summary><b>What is inside each agent</b></summary>
+<br>
 
 - **Influencer Intel** is three LightGBM models: low, middle and high. They predict a post's views relative to that creator's own recent median. The ranges are then corrected on two later months the models did not train on. Those months also guided our choice of inputs and model size; the results above come from the months after that. The trained trees run in the browser, and a test proves they match the Python model.
 - **Trend Scout** is a ridge regression on each topic's weekly share of uploads. Its forecast is also an input to Influencer Intel.
@@ -45,24 +59,36 @@ The last row is a real limit. Most of the gain over famous creators comes from b
 - **The planner** solves a knapsack problem over rupees and creators. If a forecast moves, the plan moves.
 - **The language model** reads the manager's words and phrases replies. Each change it proposes is validated, and any reply containing a figure we did not supply is thrown away. If it is unreachable, a built-in reader takes over and the app keeps working.
 
-When the agents disagree, one rule settles it: the audit limits how much you can lose, and the forecast decides everything within that limit. The app says so whenever it happens, and the manager can overrule it.
+The full design is in [docs/design.md](docs/design.md).
 
-See [docs/design.md](docs/design.md) for the full design.
+</details>
 
-## What you can do in the app
+## Try to break it
 
-- **Say it in your own words, in 20 languages.** English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu, Spanish, French, German, Portuguese, Arabic, Indonesian, Japanese and Chinese, with Urdu and Arabic laid out right to left. Both the screens and the requests you type work in each one. The translations were made with AI and have not been checked by native speakers. Without a language model key, the built-in reader understands common products and requests in these languages, not every sentence.
-- **Steer the plan by hand.** Sliders and switches set the budget, number of creators, limit per creator, risk, aim and creator size. The plan is solved again after each change.
-- **Switch an agent off** in the left sidebar to see the plan without it. Sections of the page can be hidden there too.
-- **See what you can promise.** Drag to any number of views and read the chance of reaching it.
-- **See what more or less money buys**, from a quarter of the budget to two and a half times it.
-- **See everyone it compared**, by price and forecast, and try any creator by number.
-- **See where topics are heading**, with the range around each six-week forecast.
-- **Go back.** Every version of the plan is kept side by side.
-- **A background printed from your plan.** Behind the page is a moving banknote pattern with one petal for each creator, as wide as their share of the money. It redraws when the plan changes, answers the pointer, and can be paused.
-- **Save, share, print, download or listen to it.** Dark and light mode included.
+Open the [live app](https://back-right.vercel.app) and type one of these. No login, no setup.
 
-There is no login on purpose. Saved plans stay in the visitor's browser and a shared link carries the request itself, so there is no account, password or personal data to protect.
+| Say this | And watch |
+| --- | --- |
+| `We are launching a sunscreen for college students and we have ₹10 lakh.` | one sentence become a costed plan |
+| `Cut the budget to 6 lakh` | who drops out, and what it costs you |
+| `Why not C645?` | it try the famous name, and show you the damage |
+| `बजट 5 लाख कर दो` | it follow you into Hindi |
+| Switch off **Influencer Intel** on the left | what the plan looks like without the trained model |
+| **See what really happened**, after you approve | the forecast meet real views |
+
+## Look closer
+
+- **The background is your plan.** That flower is not decoration. It has one petal for each creator, as wide as their share of the money. Change the plan and it redraws itself.
+- **What can you promise your boss?** Drag to any number of views and read the chance of reaching it.
+- **What would more money buy?** See the plan at a quarter of the budget, or at two and a half times it.
+- **Who else was there?** Every creator it compared is on one map, by price and forecast. Try any of them by number.
+- **Where are topics heading?** Six-week forecasts, each with its range.
+- **Changed your mind?** Every version of the plan is kept side by side.
+- **Take it with you.** Save, share by link, print, download, or have it read aloud.
+
+**It speaks 20 languages:** English, हिन्दी, বাংলা, मराठी, తెలుగు, தமிழ், ગુજરાતી, ಕನ್ನಡ, മലയാളം, ਪੰਜਾਬੀ, ଓଡ଼ିଆ, اردو, Español, Français, Deutsch, Português, العربية, Bahasa Indonesia, 日本語 and 中文. The translations were made with AI and have not been checked by native speakers. Without a language model key, the built-in reader understands common products and requests in these languages, not every sentence.
+
+**There is no login on purpose.** Saved plans stay in the visitor's browser and a shared link carries the request itself, so there is no account, password or personal data to protect.
 
 ## Run the app
 
@@ -81,7 +107,9 @@ To deploy, import the repository into Vercel. `vercel.json` has the settings. Fo
 - Free: create a key in Google AI Studio and set `LLM_API_KEY`, `LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai` and `LLM_MODEL=gemini-3.8-flash`.
 - Vercel AI Gateway: no key to set, but the Vercel account needs a card on file.
 
-## Reproduce the results
+<details>
+<summary><b>Rebuild every number from the raw data</b></summary>
+<br>
 
 Needs Python 3.11 or later, about 40 GB of free disk and 16 GB of memory.
 
@@ -95,7 +123,11 @@ Results are written to `reports/`. The app's "Can I trust the forecasts?" page r
 
 The language model comparison is separate because it needs a person or a paid account to ask the model: `python pipeline/llm_baseline.py ask`, save the replies as `reports/llm/reply_N.txt`, then `python pipeline/llm_baseline.py score`.
 
-## Where things are
+</details>
+
+<details>
+<summary><b>Where things are</b></summary>
+<br>
 
 | Path | What it is |
 | --- | --- |
@@ -105,10 +137,15 @@ The language model comparison is separate because it needs a person or a paid ac
 | `web/scripts/` | Tests, and the plan test against real later posts |
 | `api/talk.ts` | The only server code: the call to the language model |
 | `model/` | The trained trees |
+| `docs/readme/` | The moving pictures on this page, and the script that draws them |
 | `reports/` | Every test result, as JSON |
+
+</details>
 
 ## Data and care
 
 Data: [YouNiverse](https://zenodo.org/record/4650046), Ribeiro and West, ICWSM 2021, CC BY 4.0. It covers English-language YouTube up to late 2019 and is not a sample of Indian creators.
 
 Creator names, channel ids and video ids are not in this repository. Creator prices are simulated and labelled as such. Nobody was contacted.
+
+<p align="center"><sub>Built for EnCode x Live2.ai 2027, "Spend It Right".</sub></p>

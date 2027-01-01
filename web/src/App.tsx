@@ -37,7 +37,7 @@ export function App() {
   const [view, setView] = useState<"plan" | "proof">(location.hash === "#proof" ? "proof" : "plan");
   const [lang, setLang] = useState("en"), [theme, setTheme] = useState<Theme>(() => (document.documentElement.dataset.theme as Theme) ?? "light");
   const [moving, setMoving] = useState(() => recall("moving", !matchMedia("(prefers-reduced-motion: reduce)").matches));
-  const [intro, setIntro] = useState(() => !location.hash && !recall("seen", false)), [menu, setMenu] = useState(false), [desk, setDesk] = useState(false);
+  const [intro, setIntro] = useState(() => location.hash !== "#proof"), [menu, setMenu] = useState(false), [desk, setDesk] = useState(false);
 
   const choose = (next: string) => speak(next).then(() => {
     document.documentElement.lang = next; document.documentElement.dir = rightToLeft() ? "rtl" : "ltr";
@@ -59,7 +59,7 @@ export function App() {
   if (broken) return <main className="start"><p className="say">{t("The creator data didn't load. Check your connection, then reload the page.")}</p></main>;
   return (
     <>
-      {intro && <Intro key={lang + theme} onDone={() => { remember("seen", true); setIntro(false); }} />}
+      {intro && <Intro key={lang + theme} onDone={() => setIntro(false)} />}
       <Backdrop moving={moving && !intro} theme={theme} />
       <header className="bar" inert={intro}>
         <a className="brand" href="#" onClick={() => setView("plan")}><img src="/icon.svg" alt="" width="26" height="26" />BackRight</a>

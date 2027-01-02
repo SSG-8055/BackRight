@@ -3,9 +3,9 @@ import { day, money } from "./engine/format.ts";
 import { t } from "./engine/i18n.ts";
 import type { Saved } from "./store.ts";
 
-export type Section = "controls" | "promise" | "curve" | "creators" | "trends" | "evidence" | "versions";
+export type Section = "controls" | "promise" | "curve" | "creators" | "trends" | "evidence" | "versions" | "target" | "standins";
 export const SECTIONS: [Section, string][] = [
-  ["controls", "Controls"], ["promise", "What you can promise"], ["curve", "More or less money"], ["creators", "Everyone I compared"],
+  ["controls", "Controls"], ["promise", "What you can promise"], ["target", "Work back from a target"], ["curve", "More or less money"], ["standins", "If someone says no"], ["creators", "Everyone I compared"],
   ["trends", "Where topics are heading"], ["evidence", "Reasons and risks"], ["versions", "Versions of this plan"],
 ];
 const AGENTS: [Agent, string, string][] = [["trend", "Trend Scout", "Follows topics"], ["intel", "Influencer Intel", "Forecasts views"], ["audit", "Campaign Auditor", "Questions odd numbers"]];

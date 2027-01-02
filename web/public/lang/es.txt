@@ -372,3 +372,19 @@ directos
 publicaciones habituales
 Fondo en movimiento
 El dibujo de fondo de esta página sale de este plan: un pétalo por creador, tan ancho como su parte del dinero.
+Partir de un objetivo
+Si alguien dice que no
+¿Cuánta seguridad necesitas?
+Una de dos
+Un 80% de seguridad
+Para {n} {w} hace falta un presupuesto de unos {m}.
+No puedo llegar a {n} {w} con estos límites, ni siquiera con {m}. Admite más creadores o una parte mayor para cada uno.
+Calculando el presupuesto
+Quién sustituiría a cada creador, usando solo el dinero que deja libre. Los demás siguen como estaba previsto.
+Suplente
+Cambio en {w} previstos
+No encaja nadie adecuado. El dinero queda sin gastar.
+Paga hasta {m} por publicación. Por encima de eso, sale del plan.
+Pediste mantenerlo, así que ningún precio lo saca.
+¿Te dieron un precio? Escribe lo que cuesta una publicación
+Usar este precio

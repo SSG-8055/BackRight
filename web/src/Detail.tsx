@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { what, type Colleague } from "./engine/colleague.ts";
 import { capital, count, percent, rupees, signed } from "./engine/format.ts";
 import { rightToLeft, t } from "./engine/i18n.ts";
-import type { Op } from "./engine/reader.ts";
+import { unhurried } from "./engine/planner.ts";
+import { amounts, type Op } from "./engine/reader.ts";
 import { tellingWords } from "./engine/titles.ts";
 import type { Pick, Plan, Titles } from "./engine/types.ts";
 
@@ -11,6 +12,8 @@ export function Detail({ pick: p, plan, colleague: co, colour, busy, onClose, on
 }) {
   const { c } = p, b = plan.brief, r = co.reasons(p, b), doubt = co.doubt(c, b), tr = co.trend(p.topic);
   const [slack, setSlack] = useState<number | null>(null);
+  const [top, setTop] = useState<number | null | undefined>(undefined);
+  useEffect(() => { let stop = false; setTop(undefined); unhurried(co.pl.ceiling(plan, c.id), () => stop).then((x) => stop || setTop(x)); return () => { stop = true; }; }, [plan, c.id]);
   const set = Math.round(((b.views[c.id] ?? 1) - 1) * 100);
   const [mine, setMine] = useState(set);
   useEffect(() => { setSlack(null); const id = setTimeout(() => setSlack(co.pl.slack(plan, c.id)), 60); return () => clearTimeout(id); }, [plan, c.id]);
@@ -36,6 +39,11 @@ export function Detail({ pick: p, plan, colleague: co, colour, busy, onClose, on
           onPointerUp={() => commit()} onKeyUp={(e) => e.key.startsWith("Arrow") && commit()} />
       </label>
       <p className="soft">{slack === null ? t("Checking how firm this pick is") : slack >= 0.9 ? t("They stay in the plan even if my forecast is far too high.") : slack < 0.03 ? t("This was close. A slightly lower forecast would drop them.") : t("They stay unless my forecast is more than {p} too high.", { p: percent(slack) })}</p>
+      <form className="quote" onSubmit={(e) => { e.preventDefault(); const typed = String(new FormData(e.currentTarget).get("price") ?? ""), m = amounts(typed)[0] ?? Number(typed.replace(/[^\d.]/g, "")); if (m > 0 && m <= 1e9) onEdit([{ op: "price", id: c.id, value: m }], `${c.id}: ${t("{m} a post, as quoted to you.", { m: rupees(m) })}`); }}>
+        {top !== undefined && <p>{top === null ? t("You asked to keep them, so no price drops them.") : t("Pay up to {m} a post. Above that, they drop out of the plan.", { m: rupees(top) })}</p>}
+        <label htmlFor="quoted">{t("Got a quote? Type the price of one post")}</label>
+        <div><input id="quoted" name="price" inputMode="text" maxLength={20} placeholder={rupees(p.price)} disabled={busy} /><button className="plain" disabled={busy}>{t("Use this price")}</button></div>
+      </form>
       <Titled p={p} colleague={co} plan={plan} />
       <div className="acts">
         <button className="plain" disabled={busy} onClick={() => onEdit([{ op: "out", id: c.id }], t("Leave out {topic}", { topic: c.id }))}>{t("Leave them out")}</button>

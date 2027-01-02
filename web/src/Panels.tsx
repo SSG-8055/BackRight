@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { what, type Colleague } from "./engine/colleague.ts";
 import { capital, count, money, percent, rupees, signed } from "./engine/format.ts";
 import { t } from "./engine/i18n.ts";
+import { MOST_BUDGET, unhurried, type Needed, type StandIn } from "./engine/planner.ts";
 import type { Op } from "./engine/reader.ts";
 import type { Brief, Option, Plan, Range } from "./engine/types.ts";
 import { Switch } from "./Sidebar.tsx";
@@ -67,6 +68,53 @@ export function Promise_({ plan }: { plan: Plan }) {
       <input type="range" min={0} max={1} step={0.005} value={k} aria-label={t("Target")} aria-valuetext={count(goal)} onChange={(e) => setK(+e.target.value)} />
       <p>{t("If you must promise a number, say {n}. That leaves about an 80% chance of keeping it.", { n: count(atChance(r, -0.8416)) })}</p>
     </div>
+  );
+}
+
+/** I need this many views. What must I spend? */
+export function Target({ plan, colleague: co, onPick, busy }: { plan: Plan; colleague: Colleague; onPick: (budget: number) => void; busy: boolean }) {
+  const r = plan.total, b = plan.brief, w = what(b), ranged = r.high > r.low * 1.01;
+  const [times, setTimes] = useState(1.5), [sure, setSure] = useState(false), [found, setFound] = useState<Needed | null>(null), goal = r.mid * times;
+  useEffect(() => setTimes(1.5), [plan]);
+  useEffect(() => {
+    let stop = false; setFound(null);
+    const id = setTimeout(() => unhurried(co.pl.budgetFor(b, goal, sure && ranged ? (x) => atChance(x, -0.8416) : (x) => x.mid, plan.options), () => stop).then((n) => n && setFound(n)), 350);
+    return () => { stop = true; clearTimeout(id); };
+  }, [plan, goal, sure]);
+  const budget = found?.plan.brief.budget ?? 0;
+  return (
+    <div className="target">
+      <p className="figure"><b>{count(goal)}</b> {w}</p>
+      <input type="range" min={-2} max={2} step={0.05} value={Math.log2(times)} aria-label={t("Target")} aria-valuetext={`${count(goal)} ${w}`} onChange={(e) => setTimes(2 ** +e.target.value)} />
+      {ranged && <fieldset><legend>{t("How sure do you need to be?")}</legend><div className="choice">
+        <button type="button" aria-pressed={!sure} onClick={() => setSure(false)}>{t("Even chance")}</button>
+        <button type="button" aria-pressed={sure} onClick={() => setSure(true)}>{t("About 80% sure")}</button></div></fieldset>}
+      <p aria-live="polite" className={found ? "" : "soft"}>{!found ? t("Working out the budget") : found.met ? t("{n} {w} needs a budget of about {m}.", { n: count(goal), w, m: money(budget) })
+        : t("I can't get to {n} {w} within these limits, even with {m}. Allow more creators, or a larger share for each.", { n: count(goal), w, m: money(MOST_BUDGET) })}</p>
+      {found?.met && budget !== b.budget && <div className="tries"><button className="plain" disabled={busy} onClick={() => onPick(budget)}>{t("Plan with {m}", { m: money(budget) })}</button></div>}
+    </div>
+  );
+}
+
+/** Who to call next when a creator declines. */
+export function StandIns({ plan, colleague: co }: { plan: Plan; colleague: Colleague }) {
+  const [rows, setRows] = useState<StandIn[]>([]), w = what(plan.brief), move = (x: number) => (Math.abs(x) < 0.005 ? percent(0) : signed(x));
+  useEffect(() => {
+    let stop = false; setRows([]);
+    function* each() { const all: StandIn[] = []; for (const p of plan.picks) { all.push(co.pl.standIn(plan, p.c.id)); yield; } return all; }
+    const id = setTimeout(() => unhurried(each(), () => stop).then((all) => all && setRows(all)), 200);
+    return () => { stop = true; clearTimeout(id); };
+  }, [plan]);
+  return (
+    <>
+      <p>{t("Who would step in for each creator, using only the money they free up. Everyone else stays as planned.")}</p>
+      <div className="scroll"><table className="standins">
+        <thead><tr><th>{t("Creators")}</th><th>{t("Stand-in")}</th><th>{t("Change in expected {w}", { w })}</th></tr></thead>
+        <tbody>{rows.map((s) => <tr key={s.id}><td><bdi>{s.id}</bdi></td>
+          <td>{s.picks.length ? s.picks.map((p) => <span key={p.c.id}><b><bdi>{p.c.id}</bdi></b>, {co.kind(p)}. {t("{n:post:posts}", { n: p.posts })}, {rupees(p.spend)}</span>) : t("Nobody suitable fits. The money stays unspent.")}</td>
+          <td>{t("Suitable {w}: {a}. All {w}: {b}.", { w, a: move(s.suitable), b: move(s.all) })}</td></tr>)}</tbody>
+      </table></div>
+    </>
   );
 }
 

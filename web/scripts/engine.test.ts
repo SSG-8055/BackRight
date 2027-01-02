@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { Colleague } from "../src/engine/colleague.ts";
 import { defaults } from "../src/engine/planner.ts";
-import { amounts, apply, read, valid } from "../src/engine/reader.ts";
+import { amounts, apply, read, target, valid } from "../src/engine/reader.ts";
 import { honest } from "../src/engine/talk.ts";
 import { titleInputs } from "../src/engine/titles.ts";
 import { check, intel, planner } from "./load.ts";
@@ -91,4 +91,50 @@ test("asking about a creator really tries them", () => {
   const w = new Colleague(planner).whyNot(plan, out.c.id);
   assert.ok(w.tried!.picks.some((p) => p.c.id === out.c.id));
   assert.ok(w.tried!.spend <= brief.budget);
+});
+
+test("a number of views is a target, never a budget", () => {
+  assert.deepEqual(read("I need 50 lakh views", intel.meta, plan, null), [{ op: "reach", value: 5000000, goal: "views" }]);
+  assert.deepEqual(read("can we get 20,000 likes?", intel.meta, plan, null), [{ op: "reach", value: 20000, goal: "engagement" }]);
+  assert.deepEqual(read("make it 6 lakh, views matter", intel.meta, plan, null).find((o) => o.op === "budget"), { op: "budget", value: 600000 });
+  assert.equal(target("₹10 lakh views"), null);
+  const fresh = read("Launching a sunscreen with ₹10 lakh, I want 50 lakh views", intel.meta, null, null);
+  assert.deepEqual(fresh.find((o) => o.op === "budget"), { op: "budget", value: 1000000 });
+  assert.ok(!start("Launching a sunscreen, I want 50 lakh views").text.includes("₹") && start("Launching a sunscreen, I want 50 lakh views").budget === defaults.budget);
+  // a language model that mistakes the target for money, or changes it, is ignored
+  assert.deepEqual(valid([{ op: "budget", value: 5000000 }, { op: "reach", value: 6000000, goal: "views" }], intel.meta, new Set(), "I need 50 lakh views"), []);
+});
+
+const finish = <T>(g: Generator<void, T>) => { for (;;) { const s = g.next(); if (s.done) return s.value; } };
+test("working back from a target finds a budget that reaches it, and not much more", () => {
+  for (const k of [0.5, 1.6]) {
+    const goal = plan.total.mid * k, n = finish(planner.budgetFor(brief, goal)), { budget } = n.plan.brief;
+    assert.ok(n.met && n.plan.total.mid >= goal && n.plan.spend <= budget);
+    assert.ok(k < 1 ? budget < brief.budget : budget > brief.budget);
+    assert.ok(planner.plan({ ...brief, budget: budget * 0.9 }).total.mid < goal);
+  }
+  const far = finish(planner.budgetFor(brief, 1e12));
+  assert.ok(!far.met && far.plan.picks.length);
+});
+
+test("a stand-in uses only the money freed up and disturbs nobody else", () => {
+  for (const p of plan.picks) {
+    const s = planner.standIn(plan, p.c.id), rest = plan.picks.filter((x) => x !== p);
+    assert.ok(rest.reduce((n, x) => n + x.spend, 0) + s.picks.reduce((n, x) => n + x.spend, 0) <= brief.budget);
+    assert.ok(rest.length + s.picks.length <= brief.maxCreators);
+    assert.ok(s.suitable <= 1e-9, `${p.c.id}: losing a pick cannot improve an optimal plan`);
+    for (const x of s.picks) assert.ok(!x.blocked && !plan.picks.some((y) => y.c.id === x.c.id) && x.spend <= brief.budget * brief.maxShare + 1);
+  }
+  const asked = { ...brief, keep: [plan.picks[0].c.id] }, kept = planner.plan(asked);
+  assert.ok(!planner.standIn(kept, asked.keep[0]).picks.some((x) => x.c.id === asked.keep[0]));
+});
+
+test("a creator stays at their highest price and goes just above it", () => {
+  for (const { c } of plan.picks.slice(0, 3)) {
+    const top = finish(planner.ceiling(plan, c.id))!, has = (price: number) => planner.plan({ ...brief, prices: { [c.id]: price } }).picks.some((p) => p.c.id === c.id);
+    assert.ok(has(top), `${c.id} at ${top}`);
+    assert.ok(!has(top + 500), `${c.id} above ${top}`);
+  }
+  const asked = { ...brief, keep: [plan.picks[0].c.id] };
+  assert.equal(finish(planner.ceiling(planner.plan(asked), asked.keep[0])), null);
 });

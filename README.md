@@ -71,6 +71,7 @@ Open the [live app](https://back-right.vercel.app) and type one of these. No log
 | --- | --- |
 | `We are launching a sunscreen for college students and we have ₹10 lakh.` | one sentence become a costed plan |
 | `Cut the budget to 6 lakh` | who drops out, and what it costs you |
+| `I need 50 lakh views` | it work back to the budget that would take |
 | `Why not C645?` | it try the famous name, and show you the damage |
 | `बजट 5 लाख कर दो` | it follow you into Hindi |
 | Switch off **Influencer Intel** on the left | what the plan looks like without the trained model |
@@ -81,6 +82,9 @@ Open the [live app](https://back-right.vercel.app) and type one of these. No log
 - **The background is your plan.** That flower is not decoration. It has one petal for each creator, as wide as their share of the money. Change the plan and it redraws itself.
 - **What can you promise your boss?** Drag to any number of views and read the chance of reaching it.
 - **What would more money buy?** See the plan at a quarter of the budget, or at two and a half times it.
+- **Need a certain number of views?** Set the target and how sure you must be, and it finds about the smallest budget that gets there.
+- **What if someone says no?** Each creator has a stand-in, paid for only with the money they free up.
+- **How hard should you bargain?** Open a creator to see the most their post is worth to this plan. Type a real quote and it plans again.
 - **Who else was there?** Every creator it compared is on one map, by price and forecast. Try any of them by number.
 - **Where are topics heading?** Six-week forecasts, each with its range.
 - **Changed your mind?** Every version of the plan is kept side by side.

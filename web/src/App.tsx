@@ -4,15 +4,15 @@ import { Backdrop, engrave, strike } from "./Backdrop.tsx";
 import { capital, count, day, list, money, percent, rupees, solid } from "./engine/format.ts";
 import { language, LANGUAGES, locale, rightToLeft, speak, t } from "./engine/i18n.ts";
 import { Intel } from "./engine/model.ts";
-import { defaults, Planner } from "./engine/planner.ts";
-import { amounts, apply, type Op } from "./engine/reader.ts";
+import { defaults, MOST_BUDGET, Planner, unhurried } from "./engine/planner.ts";
+import { apply, cashIn, type Op } from "./engine/reader.ts";
 import { reveal, type Outcomes, type Result } from "./engine/reveal.ts";
 import { phrase, understand } from "./engine/talk.ts";
 import { inEnglish } from "./engine/words.ts";
 import type { Agent, Brief, Creator, Meta, ModelFile, Plan } from "./engine/types.ts";
 import { Detail } from "./Detail.tsx";
 import { Intro } from "./Intro.tsx";
-import { Controls, CreatorMap, Curve, Panel, Promise_, Sheet, Trends, Versions, type Version } from "./Panels.tsx";
+import { Controls, CreatorMap, Curve, Panel, Promise_, Sheet, StandIns, Target, Trends, Versions, type Version } from "./Panels.tsx";
 import { Proof } from "./Proof.tsx";
 import { River } from "./River.tsx";
 import { SECTIONS, Sidebar, type Section } from "./Sidebar.tsx";
@@ -93,7 +93,7 @@ function Desk({ pl, lang, menu, onMenu, onDesk }: { pl: Planner | null; lang: st
   const [approved, setApproved] = useState(false);
   const [result, setResult] = useState<{ ours: Result; theirs: Result; rival: Plan } | null>(null);
   const [showing, setShowing] = useState(0), [told, setTold] = useState("");
-  const [shown, setShown] = useState<Section[]>(() => recall("sections", SECTIONS.map(([id]) => id)));
+  const [shown, setShown] = useState<Section[]>(() => { const hidden = recall<Section[]>("hidden", []); return SECTIONS.map(([id]) => id).filter((id) => !hidden.includes(id)); });
   const [saved, setSaved] = useState<Saved[]>(() => recall("plans", []));
   const hues = useRef(new Map<number, string>());
 
@@ -172,7 +172,15 @@ function Desk({ pl, lang, menu, onMenu, onDesk }: { pl: Planner | null; lang: st
       const d = plan.total.mid / Math.max(1, m.total.mid);
       return reply(`${t("For the same money, the most-followed creators would be {ids}.", { ids: list(m.picks.slice(0, 4).map((p) => p.c.id)) })} ${t("I'd expect around {a} {w} from them, against {b} from this plan.", { a: count(m.total.mid), b: count(plan.total.mid), w: what(brief) })}${d >= 1.5 ? " " + t("That is {x} times as many.", { x: d.toFixed(1) }) : ""}`);
     }
-if (o.op === "doubt") return reply(`${t("My 80% range is {a} to {b} {w}, so about one time in five the result lands outside it.", { a: count(plan.total.low), b: count(plan.total.high), w: what(brief) })} ${co.couldBeWrong(plan)[0] ?? ""}`);
+    const reach = ops.find((x) => x.op === "reach");
+    if (reach) {
+      const found = await unhurried(pl.budgetFor({ ...brief, goal: reach.goal }, reach.value));
+      if (!found) return setBusy("");
+      const v = { n: count(reach.value), w: what(found.plan.brief) };
+      return found.met ? reply(`${t("{n} {w} needs a budget of about {m}.", { ...v, m: money(found.plan.brief.budget) })} ${co.opening(found.plan)}`, { tried: found.plan.brief })
+        : reply(t("I can't get to {n} {w} within these limits, even with {m}. Allow more creators, or a larger share for each.", { ...v, m: money(MOST_BUDGET) }));
+    }
+    if (o.op === "doubt") return reply(`${t("My 80% range is {a} to {b} {w}, so about one time in five the result lands outside it.", { a: count(plan.total.low), b: count(plan.total.high), w: what(brief) })} ${co.couldBeWrong(plan)[0] ?? ""}`);
 
     const next = land(apply(brief, ops), said, seen);
     setApproved(false); setResult(null);
@@ -229,7 +237,7 @@ if (o.op === "doubt") return reply(`${t("My 80% range is {a} to {b} {w}, so abou
   ];
   return (
     <div className="frame">
-      <Sidebar open={menu} shown={shown} onShow={(s) => { const next = on(s) ? shown.filter((x) => x !== s) : [...shown, s]; setShown(next); remember("sections", next); }} off={off} onAgent={flipAgent} busy={!!busy}
+      <Sidebar open={menu} shown={shown} onShow={(s) => { const next = on(s) ? shown.filter((x) => x !== s) : [...shown, s]; setShown(next); remember("hidden", SECTIONS.map(([id]) => id).filter((id) => !next.includes(id))); }} off={off} onAgent={flipAgent} busy={!!busy}
         saved={saved} onOpen={reopen} onForget={(s) => keep(saved.filter((x) => x !== s))} acts={acts} onClose={() => onMenu(false)} />
       <main className="desk" key={lang}>
         <section className="brief" id="plan" aria-label={t("The plan")}>
@@ -241,7 +249,7 @@ if (o.op === "doubt") return reply(`${t("My 80% range is {a} to {b} {w}, so abou
                 onClick={() => edit([{ op: "drop_topic", id }], t("Leave out {topic}", { topic: co.topic(pl.topicIndex[id]) }))}>{co.topic(pl.topicIndex[id])}<span aria-hidden="true"> ×</span></button>
             ))}{" "}
             {assumptions(brief, co)}
-            {!given_(notes) && !amounts(inEnglish(brief.text)).length && steps[0].brief.budget === brief.budget && <> {t("You didn't mention a budget, so I assumed {m}.", { m: rupees(brief.budget) })}</>}
+            {!given_(notes) && !cashIn(inEnglish(brief.text)).length && steps[0].brief.budget === brief.budget && <> {t("You didn't mention a budget, so I assumed {m}.", { m: rupees(brief.budget) })}</>}
           </p>
         </section>
 
@@ -293,7 +301,9 @@ if (o.op === "doubt") return reply(`${t("My 80% range is {a} to {b} {w}, so abou
 
         {plan.picks.length > 0 && <div className="panels">
           {on("promise") && <Panel id="promise" title={title("promise")}><Promise_ plan={plan} /></Panel>}
-          {on("curve") && <Panel id="curve" title={title("curve")}><Curve plan={plan} colleague={co} busy={!!busy} onPick={(value) => edit([{ op: "budget", value }], t("Plan with {m}", { m: money(value) }))} /></Panel>}
+          {on("target") && <Panel id="target" title={title("target")}><Target plan={plan} colleague={co} busy={!!busy} onPick={(value) => edit([{ op: "budget", value }], t("Plan with {m}", { m: money(value) }))} /></Panel>}
+          {on("curve") && <Panel id="curve" wide title={title("curve")}><Curve plan={plan} colleague={co} busy={!!busy} onPick={(value) => edit([{ op: "budget", value }], t("Plan with {m}", { m: money(value) }))} /></Panel>}
+          {on("standins") && <Panel id="standins" wide title={title("standins")}><StandIns plan={plan} colleague={co} /></Panel>}
           {on("evidence") && (
             <div className="reasons wide" id="evidence">
               {settled.length > 0 && <section><h2>{t("Where the evidence disagreed")}</h2>{settled.map((s) => <div key={s.id} className="point"><h3>{s.title}</h3><p>{s.text}</p></div>)}</section>}
@@ -376,7 +386,7 @@ function Talk({ big, placeholder, busy, onSay, action }: { big?: boolean; placeh
   );
 }
 
-const given_ = (notes: Note[]) => notes.some((n) => amounts(inEnglish(n.said)).length);
+const given_ = (notes: Note[]) => notes.some((n) => cashIn(inEnglish(n.said)).length);
 
 function assumptions(b: Brief, co: Colleague) {
   const s: string[] = [b.goal === "views" ? t("Aim: be seen by suitable people") : t("Aim: get people reacting")];
@@ -402,9 +412,9 @@ function facts(co: Colleague, plan: Plan): string[] {
 function save(plan: Plan, co: Colleague, notes: Note[]) {
   const b = plan.brief, w = what(b), q = (s: unknown) => `"${String(s).replace(/"/g, '""')}"`;
   const rows = [
-    ["Creator", "What to make", "Posts", "Price per post (simulated)", "Spend", `Low ${w}`, `Likely ${w}`, `High ${w}`, "Why", "Watch out for"],
-    ...plan.picks.map((p) => { const r = co.reasons(p, b); return [p.c.id, capital(co.kind(p)), p.posts, p.price, p.spend, Math.round(p.total.low), Math.round(p.total.mid), Math.round(p.total.high), r.good.join(" "), r.unsure.join(" ")]; }),
-    ["Total", "", plan.picks.reduce((s, p) => s + p.posts, 0), "", plan.spend, Math.round(plan.total.low), Math.round(plan.total.mid), Math.round(plan.total.high), "", ""],
+    ["Creator", "What to make", "Posts", "Price per post (simulated)", "Spend", `Low ${w}`, `Likely ${w}`, `High ${w}`, "Why", "Watch out for", "Stand-in if they say no"],
+    ...plan.picks.map((p) => { const r = co.reasons(p, b); return [p.c.id, capital(co.kind(p)), p.posts, p.price, p.spend, Math.round(p.total.low), Math.round(p.total.mid), Math.round(p.total.high), r.good.join(" "), r.unsure.join(" "), co.pl.standIn(plan, p.c.id).picks.map((x) => `${x.c.id} (${t("{n:post:posts}", { n: x.posts })}, ${rupees(x.spend)})`).join("; ")]; }),
+    ["Total", "", plan.picks.reduce((s, p) => s + p.posts, 0), "", plan.spend, Math.round(plan.total.low), Math.round(plan.total.mid), Math.round(plan.total.high), "", "", ""],
     [], ["Your brief", b.text], ["Budget", b.budget], ...co.couldBeWrong(plan).map((x) => ["Could prove this wrong", x]),
     [], ["What you said", "What changed"], ...notes.slice(1).map((n) => [n.said, n.reply]),
   ];

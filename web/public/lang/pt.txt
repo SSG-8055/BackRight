@@ -372,3 +372,19 @@ transmissões ao vivo
 publicações comuns
 Fundo em movimento
 O desenho atrás desta página vem deste plano: uma pétala por criador, tão larga quanto a sua parte do dinheiro.
+Partir de uma meta
+Se alguém disser não
+Quanta certeza você precisa ter?
+Uma chance em duas
+Cerca de 80% de certeza
+Para {n} {w}, é preciso um orçamento de cerca de {m}.
+Não consigo chegar a {n} {w} com estes limites, nem com {m}. Aceite mais criadores ou uma parte maior para cada um.
+Calculando o orçamento
+Quem entraria no lugar de cada criador, usando só o dinheiro que ele libera. Os outros ficam como planejado.
+Substituto
+Mudança em {w} previstas
+Ninguém adequado se encaixa. O dinheiro fica sem gastar.
+Pague até {m} por publicação. Acima disso, o criador sai do plano.
+Você pediu para manter este criador, então nenhum preço o tira.
+Recebeu uma cotação? Digite o preço de uma publicação
+Usar este preço

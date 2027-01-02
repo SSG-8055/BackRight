@@ -19,6 +19,7 @@ export type Op =
   | { op: "out" | "keep" | "trust" | "why" | "why_not"; id: string }
   | { op: "price"; id: string; value: number }
   | { op: "views"; id: string; factor: number }
+  | { op: "reach"; value: number; goal: Brief["goal"] }
   | { op: "agent"; id: Agent; on: boolean }
   | { op: "why_not_famous" | "compare" | "approve" | "undo" | "doubt" };
 
@@ -80,6 +81,21 @@ export function amounts(text: string): number[] {
   return out;
 }
 
+const TARGET = /(₹|rs\.?|inr|rupees)?\s*(\d[\d,]*(?:\.\d+)?)\s*(crores?|cr|lakhs?|lacs?|l|million|mn|m|thousand|hazaa?r|k)?\+?\s+(views|likes)\b/gi;
+
+/** "50 lakh views", "2 million likes" -> the result they want. An amount with a rupee sign is money, not a target. */
+export function target(text: string): { value: number; goal: Brief["goal"] } | null {
+  for (const [, sign, digits, unit = "", kind] of text.matchAll(TARGET)) {
+    if (sign) continue;
+    const u = unit.toLowerCase(), value = parseFloat(digits.replace(/,/g, "")) * (u.startsWith("cr") ? 1e7 : u.startsWith("l") ? 1e5 : u.startsWith("m") ? 1e6 : u ? 1e3 : 1);
+    if (value >= 1000) return { value, goal: kind.toLowerCase() === "likes" ? "engagement" : "views" };
+  }
+  return null;
+}
+
+/** Amounts of money only: "50 lakh views" is not a budget. */
+export const cashIn = (text: string) => amounts(text.replace(TARGET, (all, sign) => (sign ? all : " ")));
+
 export function read(raw: string, meta: Meta, plan: Plan | null, looking: string | null): Op[] {
   const t = " " + raw.toLowerCase().replace(/[’‘]/g, "'") + " ";
   const ops: Op[] = [];
@@ -108,7 +124,9 @@ export function read(raw: string, meta: Meta, plan: Plan | null, looking: string
   const agent = plan && t.match(/\b(?:switch|turn)\s+(on|off)\b.*?\b(trend|intel|audit)/) || plan && t.match(/\b(?:switch|turn)\b.*?\b(trend|intel|audit)\w*(?: scout)?\s+(on|off)\b/);
   if (agent) { const on = agent.includes("on"); return [{ op: "agent", id: agent.find((x) => /^(trend|intel|audit)$/.test(x)) as Agent, on }]; }
 
-  const cash = amounts(raw);
+  const cash = cashIn(raw), goal = target(raw);
+  // a target and no money: they are asking what it would cost
+  if (plan && goal && !id && !cash.length) return [{ op: "reach", ...goal }];
   if (id) {
     const per = raw.match(/(\d+)\s*%/);
     if (cash.length && /price|quot|charg|cost|ask|wants|fee|rate/.test(t)) ops.push({ op: "price", id, value: cash[0] });
@@ -170,13 +188,14 @@ export function valid(ops: unknown, meta: Meta, ids: Set<string>, said: string):
   if (!Array.isArray(ops)) return [];
   const topics = new Set(meta.topics.map((t) => t.id)), formats = new Set(meta.formats.map((f) => f.id));
   const flags = new Set(["gambling", "alcohol and smoking", "violence", "strong language", "sexual content", "divisive politics"]);
-  const spoken = amounts(said), digits = [...said.matchAll(/\d+(?:\.\d+)?/g)].map((m) => +m[0]);
+  const spoken = cashIn(said), goal = target(said), digits = [...said.matchAll(/\d+(?:\.\d+)?/g)].map((m) => +m[0]);
   return ops.filter((o: any): o is Op => {
     switch (o?.op) {
       // rupee figures must be ones the manager actually said
       case "budget": return typeof o.value === "number" && o.value >= 5000 && o.value <= 1e9 && (spoken.includes(o.value) || /half|halve|double|twice|triple/i.test(said));
       case "price": return ids.has(o.id) && typeof o.value === "number" && o.value > 0 && (spoken.includes(o.value) || digits.includes(o.value));
       case "views": return ids.has(o.id) && o.factor > .05 && o.factor < 5 && digits.some((d) => Math.abs(Math.abs(o.factor - 1) * 100 - d) < 1);
+      case "reach": return !!goal && goal.value === o.value && goal.goal === o.goal;
       case "product": return typeof o.value === "string" && o.value.length < 80;
       case "topics": return o.set && typeof o.set === "object" && Object.entries(o.set).length > 0 && Object.entries(o.set).every(([k, v]) => topics.has(k) && typeof v === "number" && v > 0 && v <= 1);
       case "add_topic": case "drop_topic": return topics.has(o.id);

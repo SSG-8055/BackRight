@@ -372,3 +372,19 @@ directs
 publications classiques
 Arrière-plan animé
 Le motif derrière cette page est tiré de ce plan : un pétale par créateur, aussi large que sa part du budget.
+Partir d'un objectif
+Si quelqu'un refuse
+Quel degré de certitude vous faut-il ?
+Une chance sur deux
+Sûr à 80% environ
+Pour {n} {w}, il faut un budget d'environ {m}.
+Je ne peux pas atteindre {n} {w} avec ces limites, même avec {m}. Acceptez plus de créateurs ou une part plus grande pour chacun.
+Calcul du budget
+Qui remplacerait chaque créateur, avec le seul argent qu'il libère. Les autres restent comme prévu.
+Remplaçant
+Évolution prévue : {w}
+Personne ne convient. L'argent reste non dépensé.
+Payez jusqu'à {m} par publication. Au-delà, ce créateur sort du plan.
+Vous avez demandé à le garder, donc aucun prix ne l'écarte.
+Vous avez un devis ? Saisissez le prix d'une publication
+Utiliser ce prix

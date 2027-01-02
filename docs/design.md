@@ -52,6 +52,9 @@ Creators qualify if they were active in the 60 days before today, had 10,000 to 
 6. In a creator's panel, a typed title gives a new forecast. Past titles are shipped only as hashed words with the average result of the posts that used them.
 7. "What each agent changed" is measured the same way: the plan is solved again with that agent switched off.
 8. The app asks a question only if the answer would move at least a quarter of the money. It finds out by planning with each possible answer.
+9. Working back from a target searches budgets up to ₹1 crore and solves the plan at each one. More money can occasionally lower the likely total, because the planner maximises suitable views rather than all views, so the answer is "about" the smallest budget.
+10. A stand-in is found by solving only the gap a creator leaves, with everyone else fixed. The highest price worth paying is found by raising one creator's price until the plan drops them.
+11. A number followed by "views" or "likes" is a target, never money, unless it has a rupee sign. The same rule checks the language model's reading.
 
 ## Screens
 

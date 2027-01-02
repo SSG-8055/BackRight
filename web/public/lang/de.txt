@@ -372,3 +372,19 @@ Livestreams
 normale Uploads
 Bewegter Hintergrund
 Das Muster hinter dieser Seite entsteht aus diesem Plan: ein Blütenblatt pro Creator, so breit wie sein Anteil am Geld.
+Vom Ziel aus rechnen
+Wenn jemand absagt
+Wie sicher musst du sein?
+Halbe-halbe-Chance
+Etwa 80% sicher
+Für {n} {w} brauchst du ein Budget von etwa {m}.
+Mit diesen Grenzen komme ich nicht auf {n} {w}, auch nicht mit {m}. Lass mehr Creator zu oder einen größeren Anteil je Creator.
+Budget wird berechnet
+Wer für jeden Creator einspringen würde, nur mit dem frei werdenden Geld. Alle anderen bleiben wie geplant.
+Ersatz
+Änderung der erwarteten {w}
+Niemand Passendes dabei. Das Geld bleibt übrig.
+Zahle bis zu {m} je Beitrag. Darüber fällt dieser Creator aus dem Plan.
+Du wolltest diesen Creator behalten, daher ändert kein Preis etwas daran.
+Angebot bekommen? Gib den Preis für einen Beitrag ein
+Diesen Preis nehmen

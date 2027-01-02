@@ -372,3 +372,19 @@ siaran langsung
 unggahan biasa
 Latar bergerak
 Pola di balik halaman ini dibuat dari rencana ini: satu kelopak untuk tiap kreator, selebar bagian uangnya.
+Hitung mundur dari target
+Jika ada yang menolak
+Seberapa yakin Anda perlu?
+Peluang separuh
+Sekitar 80% yakin
+Untuk {n} {w} perlu anggaran sekitar {m}.
+Saya tidak bisa mencapai {n} {w} dengan batas ini, bahkan dengan {m}. Izinkan lebih banyak kreator, atau porsi lebih besar untuk masing-masing.
+Menghitung anggaran
+Siapa yang menggantikan tiap kreator, hanya dengan uang yang mereka sisakan. Yang lain tetap sesuai rencana.
+Pengganti
+Perubahan perkiraan {w}
+Tidak ada yang cocok. Uangnya tetap tidak terpakai.
+Bayar hingga {m} per unggahan. Di atas itu, kreator ini keluar dari rencana.
+Anda meminta kreator ini dipertahankan, jadi harga berapa pun tidak mengeluarkannya.
+Sudah dapat penawaran? Ketik harga satu unggahan
+Gunakan harga ini

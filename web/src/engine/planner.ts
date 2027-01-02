@@ -3,6 +3,9 @@ import type { Agent, Brief, Creator, Option, Pick, Plan, Range } from "./types.t
 
 const STEP = 500; // rupees; every price is a multiple of this
 
+/** The largest budget a target search will consider: past this a plan is limited by its rules, not its money. */
+export const MOST_BUDGET = 10_000_000;
+
 /** Expected views decide by default. A careful manager plans nearer the low end, a bold one nearer the high end. */
 const value = (r: Range, risk: Brief["risk"]) =>
   risk === "safe" ? r.mid - 0.6 * (r.mid - r.low) : risk === "bold" ? r.mean + 0.35 * (r.high - r.mid) : r.mean;
@@ -157,6 +160,56 @@ export class Planner {
     return { low: at(s.low), mid: at(s.mid), high: at(s.high), mean: at(s.mid) };
   }
 
+  /**
+   * Works back from a result: about the smallest budget whose plan scores at least `goal`.
+   * A generator, one plan per step, so a page can stay responsive between steps.
+   */
+  *budgetFor(b: Brief, goal: number, score: (r: Range) => number = (r) => r.mid, options = this.options(b)): Generator<void, Needed> {
+    const at = (budget: number) => this.plan({ ...b, budget }, options), meets = (p: Plan) => p.picks.length > 0 && score(p.total) >= goal;
+    const round = (x: number) => Math.round(x / 5000) * 5000;
+    let lo = 5000, hi = Math.min(MOST_BUDGET, Math.max(10_000, round(b.budget))), best = at(hi), closest = best;
+    yield;
+    while (!meets(best)) {
+      if (hi >= MOST_BUDGET) return { met: false, plan: closest };
+      lo = hi; hi = Math.min(MOST_BUDGET, hi * 2); best = at(hi);
+      if (score(best.total) > score(closest.total)) closest = best;
+      yield;
+    }
+    while (hi / lo > 1.02 && hi - lo > 5000) {
+      const m = round(Math.sqrt(lo * hi));
+      if (m <= lo || m >= hi) break;
+      const p = at(m);
+      if (meets(p)) { hi = m; best = p; } else lo = m;
+      yield;
+    }
+    return { met: true, plan: best };
+  }
+
+  /**
+   * If this creator says no: the best use of the money they free up, leaving everyone else as agreed.
+   * `all` is how far the plan's likely total moves (-0.1 = 10% lower). `suitable` counts views by how well they fit
+   * the brief, which is what the planner maximises: a stand-in can bring more views and still be a worse choice.
+   */
+  standIn(plan: Plan, id: string): StandIn {
+    const b = plan.brief, rest = plan.picks.filter((p) => p.c.id !== id), inn = new Set(plan.picks.map((p) => p.c.id));
+    const left = b.budget - rest.reduce((s, p) => s + p.spend, 0);
+    // the share limit still refers to the whole budget
+    const gap: Brief = { ...b, budget: left, maxShare: (b.budget * b.maxShare) / Math.max(left, 1), maxCreators: Math.max(0, b.maxCreators - rest.length), keep: [] };
+    const { picks } = this.plan(gap, plan.options.filter((o) => !inn.has(o.c.id)));
+    const now = [...rest, ...picks], worth = now.reduce((s, p) => s + p.worth * REPEAT[p.posts], 0);
+    return { id, picks, suitable: worth / plan.worth - 1, all: this.realistic(this.total(now)).mid / plan.total.mid - 1 };
+  }
+
+  /** The most one post from this creator could cost before the plan would drop them, or null if the manager insists on them. */
+  *ceiling(plan: Plan, id: string): Generator<void, number | null> {
+    const b = plan.brief, now = plan.picks.find((p) => p.c.id === id);
+    if (!now || b.keep.includes(id)) return null;
+    const inPlan = (price: number) => this.plan(b, plan.options.map((o) => (o.c.id === id ? { ...o, price } : o))).picks.some((p) => p.c.id === id);
+    let lo = Math.floor(now.price / STEP), hi = Math.floor((b.budget * b.maxShare) / STEP) + 1; // in steps: lo is in, hi is over the share limit
+    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (inPlan(m * STEP)) lo = m; else hi = m; yield; }
+    return lo * STEP;
+  }
+
   private pick(o: Option, posts: number): Pick {
     return { ...o, posts, spend: o.price * posts, total: this.total([{ ...o, posts } as Pick]) };
   }
@@ -220,6 +273,21 @@ export class Planner {
     if (inPlan(lo)) return 0.9;
     for (let i = 0; i < 6; i++) { const m = (lo + hi) / 2; if (inPlan(m)) hi = m; else lo = m; }
     return 1 - hi;
+  }
+}
+
+/** The smallest budget found to reach a target, with its plan. `met` is false when even the best plan tried falls short. */
+export type Needed = { met: boolean; plan: Plan };
+/** Who would step in for one creator, with the rest of the plan untouched. */
+export type StandIn = { id: string; picks: Pick[]; suitable: number; all: number };
+
+/** Runs a search one step at a time, letting the page draw in between. Gives null if it was called off. */
+export async function unhurried<T>(steps: Generator<void, T>, stopped = () => false): Promise<T | null> {
+  for (;;) {
+    await new Promise((r) => setTimeout(r));
+    if (stopped()) return null;
+    const s = steps.next();
+    if (s.done) return s.value;
   }
 }
 

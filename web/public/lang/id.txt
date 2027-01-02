@@ -388,3 +388,31 @@ Bayar hingga {m} per unggahan. Di atas itu, kreator ini keluar dari rencana.
 Anda meminta kreator ini dipertahankan, jadi harga berapa pun tidak mengeluarkannya.
 Sudah dapat penawaran? Ketik harga satu unggahan
 Gunakan harga ini
+Kami meluncurkan smartphone murah, ponsel untuk penggemar cricket. 25 lakh, rencana berani.
+Kami meluncurkan ransel perjalanan untuk mahasiswa. 5 lakh, hanya kreator kecil.
+Kami meluncurkan aplikasi investasi untuk orang di India. 20 lakh, hati-hati saja.
+Kami mempromosikan makanan anjing untuk pemilik baru hewan peliharaan. 4 lakh, saya ingin banyak yang suka.
+Kami meluncurkan motor listrik di India. 50 lakh, hanya kreator besar.
+Kami meluncurkan shampo. Saya perlu 50 lakh tayangan. Berapa biayanya?
+smartphone murah
+ransel perjalanan
+aplikasi investasi
+makanan anjing
+motor listrik
+sampo
+Jika ada yang salah
+Guncangan uang direncanakan ulang. Bagian kreator yang mengecewakan hilang begitu saja.
+Semua harga naik 20%
+Anggaran dipotong seperempat
+{id} tidak pernah mengunggah, dan tidak ada penggantinya
+{id} hanya mencapai batas bawah perkiraan saya
+{k} dari {n} kreator tetap dalam rencana.
+Kalender peluncuran
+Unggahan pertama semua kreator tayang di minggu pertama. Unggahan berikutnya menunggu setidaknya dua minggu, agar Anda bisa melihat hasil yang pertama. Ini aturan praktis, bukan perkiraan.
+Hari pertama
+Tambahkan ke kalender saya
+Unggahan {a} dari {b}
+Titik periksa pada {day}: lihat unggahan pertama sebelum membayar sisa {m}. Perkiraan saya untuk sekitar {n} hari tayangan, jadi harapkan jauh lebih sedikit saat itu.
+Salin undangan
+Halo! Kami merencanakan kampanye untuk {product}, dan konten Anda ({kind}) tampaknya cocok. Kami memikirkan {n} unggahan. Apakah memungkinkan, dan berapa tarif Anda untuk satu unggahan?
+Tersalin. Tidak ada yang dikirim.

@@ -12,6 +12,7 @@ export function Detail({ pick: p, plan, colleague: co, colour, busy, onClose, on
 }) {
   const { c } = p, b = plan.brief, r = co.reasons(p, b), doubt = co.doubt(c, b), tr = co.trend(p.topic);
   const [slack, setSlack] = useState<number | null>(null);
+  const [sent, setSent] = useState("");
   const [top, setTop] = useState<number | null | undefined>(undefined);
   useEffect(() => { let stop = false; setTop(undefined); unhurried(co.pl.ceiling(plan, c.id), () => stop).then((x) => stop || setTop(x)); return () => { stop = true; }; }, [plan, c.id]);
   const set = Math.round(((b.views[c.id] ?? 1) - 1) * 100);
@@ -46,9 +47,11 @@ export function Detail({ pick: p, plan, colleague: co, colour, busy, onClose, on
       </form>
       <Titled p={p} colleague={co} plan={plan} />
       <div className="acts">
+        <button className="plain" onClick={() => navigator.clipboard.writeText(t("Hello! We are planning a campaign for {product}, and your {kind} look like a good fit. We have {n:post:posts} in mind. Is that possible, and what would you charge for one post?", { product: b.product || t("your launch"), kind: co.kind(p), n: p.posts })).then(() => setSent(t("Copied. Nothing has been sent.")), () => setSent(t("Your browser blocked copying.")))}>{t("Copy an invitation")}</button>
         <button className="plain" disabled={busy} onClick={() => onEdit([{ op: "out", id: c.id }], t("Leave out {topic}", { topic: c.id }))}>{t("Leave them out")}</button>
         {doubt && <button className="plain" disabled={busy} onClick={() => onEdit([{ op: "trust", id: c.id }], `${c.id}: ${t("I trust their numbers")}`)}>{t("I trust their numbers")}</button>}
       </div>
+      {sent && <p className="soft" role="status">{sent}</p>}
     </aside>
   );
   function commit() {

@@ -39,6 +39,9 @@ export async function understand(original: string, meta: Meta, plan: Plan | null
       // a stated budget is never lost, even if the model misses it
       const cash = own.find((o) => o.op === "budget");
       if (cash && !plan && !ops.some((o) => o.op === "budget")) ops.push(cash);
+      // nor is a target
+      const reach = own.find((o) => o.op === "reach");
+      if (reach && !ops.some((o) => o.op === "reach" || o.op === "budget")) ops.push(reach);
       if (ops.length || plan) return { ops: ops.length ? ops : own, by: "model" };
     } catch { offUntil = Date.now() + 60_000; }
   }

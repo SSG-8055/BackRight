@@ -4,28 +4,33 @@ import { Backdrop, engrave, strike } from "./Backdrop.tsx";
 import { capital, count, day, list, money, percent, rupees, solid } from "./engine/format.ts";
 import { language, LANGUAGES, locale, rightToLeft, speak, t } from "./engine/i18n.ts";
 import { Intel } from "./engine/model.ts";
-import { defaults, MOST_BUDGET, Planner, unhurried } from "./engine/planner.ts";
-import { apply, cashIn, type Op } from "./engine/reader.ts";
+import { defaults, MOST_BUDGET, Planner, unhurried, type Needed } from "./engine/planner.ts";
+import { apply, cashIn, target, type Op } from "./engine/reader.ts";
 import { reveal, type Outcomes, type Result } from "./engine/reveal.ts";
 import { phrase, understand } from "./engine/talk.ts";
 import { inEnglish } from "./engine/words.ts";
 import type { Agent, Brief, Creator, Meta, ModelFile, Plan } from "./engine/types.ts";
 import { Detail } from "./Detail.tsx";
 import { Intro } from "./Intro.tsx";
-import { Controls, CreatorMap, Curve, Panel, Promise_, Sheet, StandIns, Target, Trends, Versions, type Version } from "./Panels.tsx";
+import { Calendar, Controls, CreatorMap, Curve, Panel, Promise_, Sheet, StandIns, Stress, Target, Trends, Versions, type Version } from "./Panels.tsx";
 import { Proof } from "./Proof.tsx";
 import { River } from "./River.tsx";
 import { SECTIONS, Sidebar, type Section } from "./Sidebar.tsx";
 import { fromLink, linkTo, recall, remember, trusted, type Saved } from "./store.ts";
 
 const HUES = ["var(--h1)", "var(--h2)", "var(--h3)", "var(--h4)", "var(--h5)"];
-/** What each example shows, and the English the planner reads. */
-const EXAMPLES = [
-  "We are launching a sunscreen for college students and we have ₹10 lakh.",
-  "Protein bars for people who just joined a gym. 6 lakh, and I can't afford a flop.",
-  "New budget earbuds, 15 lakh, I want people talking about them. No gambling channels.",
+/** What each example shows, the English the planner reads, and what it is selling. */
+const EXAMPLES: [said: string, product: string][] = [
+  ["We are launching a sunscreen for college students and we have ₹10 lakh.", "sunscreen"],
+  ["Protein bars for people who just joined a gym. 6 lakh, and I can't afford a flop.", "protein bars"],
+  ["New budget earbuds, 15 lakh, I want people talking about them. No gambling channels.", "budget earbuds"],
+  ["We are launching a budget smartphone for cricket fans. 25 lakh, go bold.", "budget smartphone"],
+  ["We are launching travel backpacks for students. 5 lakh, smaller creators only.", "travel backpacks"],
+  ["We are launching an investing app for people in India. 20 lakh, play it safe.", "investing app"],
+  ["We are promoting dog food to new pet owners. 4 lakh, I want likes.", "dog food"],
+  ["We are launching an electric scooter in India. 50 lakh, bigger creators only.", "electric scooter"],
+  ["We are launching a shampoo. I need 50 lakh views. What would it cost?", "shampoo"],
 ];
-const PRODUCTS: Record<string, string> = { sunscreen: "sunscreen", "protein bars": "protein bars", "budget earbuds": "budget earbuds" };
 
 type Note = { said: string; reply: string; by: "model" | "rules"; tried?: Brief };
 type Asked = NonNullable<ReturnType<Colleague["question"]>>;
@@ -135,6 +140,12 @@ function Desk({ pl, lang, menu, onMenu, onDesk }: { pl: Planner | null; lang: st
         note(t("I can't tell who this is for yet. What are you selling, and who should buy it?"));
         return setBusy("");
       }
+      const reach = ops.find((x) => x.op === "reach"), paid = ops.some((x) => x.op === "budget");
+      if (reach && !paid) {
+        // a target and no budget: start from what the target costs
+        const found = await unhurried(pl.budgetFor({ ...brief, goal: reach.goal }, reach.value));
+        if (found?.plan.picks.length) { land(found.plan.brief, said, seen); note(needs(reach.value, found, co)); return setBusy(""); }
+      }
       const plan = land(brief, said, seen);
       note(co.opening(plan));
       return setBusy("");
@@ -176,9 +187,7 @@ function Desk({ pl, lang, menu, onMenu, onDesk }: { pl: Planner | null; lang: st
     if (reach) {
       const found = await unhurried(pl.budgetFor({ ...brief, goal: reach.goal }, reach.value));
       if (!found) return setBusy("");
-      const v = { n: count(reach.value), w: what(found.plan.brief) };
-      return found.met ? reply(`${t("{n} {w} needs a budget of about {m}.", { ...v, m: money(found.plan.brief.budget) })} ${co.opening(found.plan)}`, { tried: found.plan.brief })
-        : reply(t("I can't get to {n} {w} within these limits, even with {m}. Allow more creators, or a larger share for each.", { ...v, m: money(MOST_BUDGET) }));
+      return reply(needs(reach.value, found, co), found.met ? { tried: found.plan.brief } : {});
     }
     if (o.op === "doubt") return reply(`${t("My 80% range is {a} to {b} {w}, so about one time in five the result lands outside it.", { a: count(plan.total.low), b: count(plan.total.high), w: what(brief) })} ${co.couldBeWrong(plan)[0] ?? ""}`);
 
@@ -211,11 +220,11 @@ function Desk({ pl, lang, menu, onMenu, onDesk }: { pl: Planner | null; lang: st
     return (
       <main className="start">
         <h1>{t("What are you launching, and what can you spend?")}</h1>
-        <Talk big placeholder={t(EXAMPLES[0])} busy={busy || (pl ? "" : t("Loading creators"))} onSay={handle} action={t("Plan it")} />
+        <Talk big placeholder={t(EXAMPLES[0][0])} busy={busy || (pl ? "" : t("Loading creators"))} onSay={handle} action={t("Plan it")} />
         {notes.length > 0 && <p className="say" role="status">{notes.at(-1)!.reply}</p>}
-        <div className="examples">
+        <div className="examples cases">
           <p>{t("Or start from one of these")}</p>
-          {EXAMPLES.map((e) => <button key={e} className="example" disabled={!!busy || !pl} onClick={() => example(e)}>{t(e)}</button>)}
+          {EXAMPLES.map(([e, product]) => <button key={e} className="example" disabled={!!busy || !pl} onClick={() => example(e, product)}>{t(e)}</button>)}
         </div>
         {saved.length > 0 && <div className="examples"><p>{t("Saved plans")}</p>{saved.slice(0, 3).map((s) => <button key={s.at} className="example" disabled={!pl} onClick={() => reopen(s)}>{s.name || t("Untitled plan")}, {money(s.brief.budget)}</button>)}</div>}
         {pl && <p className="fine">{t("BackRight learned from {n} real videos by {c} public channels. It plans as if today were {day}, so its forecasts can be checked against what happened next. Creator prices are simulated.", { n: count(pl.intel.meta.posts), c: count(pl.intel.meta.creatorsStudied), day: day(pl.intel.meta.today) })}</p>}
@@ -249,14 +258,14 @@ function Desk({ pl, lang, menu, onMenu, onDesk }: { pl: Planner | null; lang: st
                 onClick={() => edit([{ op: "drop_topic", id }], t("Leave out {topic}", { topic: co.topic(pl.topicIndex[id]) }))}>{co.topic(pl.topicIndex[id])}<span aria-hidden="true"> ×</span></button>
             ))}{" "}
             {assumptions(brief, co)}
-            {!given_(notes) && !cashIn(inEnglish(brief.text)).length && steps[0].brief.budget === brief.budget && <> {t("You didn't mention a budget, so I assumed {m}.", { m: rupees(brief.budget) })}</>}
+            {!given_(notes) && !target(inEnglish(steps[0].said)) && !cashIn(inEnglish(brief.text)).length && steps[0].brief.budget === brief.budget && <> {t("You didn't mention a budget, so I assumed {m}.", { m: rupees(brief.budget) })}</>}
           </p>
         </section>
 
         {on("controls") && <section id="controls" className="panel" aria-label={title("controls")}><Controls brief={brief} busy={!!busy} onEdit={edit} /></section>}
 
         <section className="talkback" aria-live="polite">
-          {last && notes.length > 1 && (
+          {last && (notes.length > 1 || target(inEnglish(last.said))) && (
             <div className="note">
               <p className="said">{last.said}</p>
               <p className="reply">{last.reply}</p>
@@ -304,6 +313,8 @@ function Desk({ pl, lang, menu, onMenu, onDesk }: { pl: Planner | null; lang: st
           {on("target") && <Panel id="target" title={title("target")}><Target plan={plan} colleague={co} busy={!!busy} onPick={(value) => edit([{ op: "budget", value }], t("Plan with {m}", { m: money(value) }))} /></Panel>}
           {on("curve") && <Panel id="curve" wide title={title("curve")}><Curve plan={plan} colleague={co} busy={!!busy} onPick={(value) => edit([{ op: "budget", value }], t("Plan with {m}", { m: money(value) }))} /></Panel>}
           {on("standins") && <Panel id="standins" wide title={title("standins")}><StandIns plan={plan} colleague={co} /></Panel>}
+          {on("stress") && <Panel id="stress" title={title("stress")}><Stress plan={plan} colleague={co} /></Panel>}
+          {on("calendar") && <Panel id="calendar" title={title("calendar")}><Calendar plan={plan} colleague={co} /></Panel>}
           {on("evidence") && (
             <div className="reasons wide" id="evidence">
               {settled.length > 0 && <section><h2>{t("Where the evidence disagreed")}</h2>{settled.map((s) => <div key={s.id} className="point"><h3>{s.title}</h3><p>{s.text}</p></div>)}</section>}
@@ -337,8 +348,9 @@ function Desk({ pl, lang, menu, onMenu, onDesk }: { pl: Planner | null; lang: st
   function fresh() { setSteps([]); setShowing(0); setNotes([]); setApproved(false); setResult(null); setKnown(new Set()); setChosen(null); setRival(null); setAsk(null); hues.current.clear(); onMenu(false); scrollTo(0, 0); }
   function reopen(s: Saved) { const b = trusted(s.brief, pl!); if (b) start(b, s.name || t("Saved plan")); }
   /** Examples are read in English and shown in the manager's language. */
-  async function example(e: string) {
-    const ops = (await understand(e, pl!.intel.meta, null, null)).ops.map((o) => (o.op === "product" && PRODUCTS[o.value.toLowerCase()] ? { ...o, value: t(PRODUCTS[o.value.toLowerCase()]) } : o));
+  async function example(e: string, product: string) {
+    const ops: Op[] = (await understand(e, pl!.intel.meta, null, null)).ops.filter((o) => o.op !== "product");
+    ops.push({ op: "product", value: t(product) });
     handle(t(e), ops);
   }
 }
@@ -384,6 +396,13 @@ function Talk({ big, placeholder, busy, onSay, action }: { big?: boolean; placeh
       </div>
     </form>
   );
+}
+
+/** What a target costs, or that it is out of reach. */
+function needs(goal: number, found: Needed, co: Colleague) {
+  const v = { n: count(goal), w: what(found.plan.brief) };
+  return found.met ? `${t("{n} {w} needs a budget of about {m}.", { ...v, m: money(found.plan.brief.budget) })} ${co.opening(found.plan)}`
+    : t("I can't get to {n} {w} within these limits, even with {m}. Allow more creators, or a larger share for each.", { ...v, m: money(MOST_BUDGET) });
 }
 
 const given_ = (notes: Note[]) => notes.some((n) => cashIn(inEnglish(n.said)).length);

@@ -388,3 +388,31 @@ Paga hasta {m} por publicación. Por encima de eso, sale del plan.
 Pediste mantenerlo, así que ningún precio lo saca.
 ¿Te dieron un precio? Escribe lo que cuesta una publicación
 Usar este precio
+Lanzamos un smartphone económico para aficionados al críquet. 25 lakh, plan audaz.
+Lanzamos mochilas de viaje para estudiantes. 5 lakh, solo creadores pequeños.
+Lanzamos una app de inversión para gente de India. 20 lakh, sé prudente.
+Promocionamos comida para perros a nuevos dueños de mascotas. 4 lakh, quiero me gusta.
+Lanzamos una moto eléctrica en India. 50 lakh, solo creadores grandes.
+Lanzamos un champú. Necesito 50 lakh visualizaciones. ¿Cuánto costaría?
+smartphone económico
+mochilas de viaje
+app de inversión
+comida para perros
+moto eléctrica
+champú
+Si algo sale mal
+Los golpes de dinero se vuelven a planificar. Lo de un creador que falla simplemente se pierde.
+Todos los precios suben un 20%
+El presupuesto baja una cuarta parte
+{id} nunca publica y nadie lo sustituye
+{id} solo logra el mínimo de mi rango
+{k} de {n} creadores siguen en el plan.
+Calendario de lanzamiento
+La primera publicación de cada uno sale en la primera semana. Las siguientes esperan al menos dos semanas, para que veas cómo fue la primera. Es una regla práctica, no un pronóstico.
+Primer día
+Añadir a mi calendario
+Publicación {a} de {b}
+Control el {day}: mira las primeras publicaciones antes de pagar los {m} restantes. Mis pronósticos son para unos {n} días de visualizaciones, así que espera mucho menos para entonces.
+Copiar una invitación
+¡Hola! Estamos preparando una campaña de {product} y tu contenido ({kind}) parece encajar bien. Pensamos en {n:publicación:publicaciones}. ¿Es posible, y cuánto cobrarías por una publicación?
+Copiado. No se ha enviado nada.

@@ -388,3 +388,31 @@ Pague até {m} por publicação. Acima disso, o criador sai do plano.
 Você pediu para manter este criador, então nenhum preço o tira.
 Recebeu uma cotação? Digite o preço de uma publicação
 Usar este preço
+Vamos lançar um smartphone barato para fãs de cricket. 25 lakh, plano ousado.
+Vamos lançar mochilas de viagem para estudantes. 5 lakh, só criadores menores.
+Vamos lançar um app de investimento para pessoas na Índia. 20 lakh, com cautela.
+Estamos promovendo ração para cães a novos donos de animais de estimação. 4 lakh, quero curtidas.
+Vamos lançar uma moto elétrica na Índia. 50 lakh, só criadores maiores.
+Vamos lançar um shampoo. Preciso de 50 lakh visualizações. Quanto custaria?
+smartphone barato
+mochilas de viagem
+app de investimento
+ração para cães
+moto elétrica
+shampoo
+Se algo der errado
+Choques de dinheiro são replanejados. A parte de um criador que falha simplesmente se perde.
+Todos os preços ficam 20% maiores
+O orçamento é cortado em um quarto
+{id} nunca publica, e ninguém entra no lugar
+{id} só alcança o mínimo da minha faixa
+{k} de {n} criadores continuam no plano.
+Calendário de lançamento
+A primeira publicação de todos sai na primeira semana. As seguintes esperam pelo menos duas semanas, para você ver como foi a primeira. É uma regra prática, não uma previsão.
+Primeiro dia
+Adicionar ao meu calendário
+Publicação {a} de {b}
+Parada em {day}: veja as primeiras publicações antes de pagar os {m} restantes. Minhas previsões são para cerca de {n} dias de visualizações, então espere bem menos até lá.
+Copiar um convite
+Olá! Estamos planejando uma campanha de {product}, e o seu conteúdo ({kind}) parece combinar bem. Pensamos em {n:publicação:publicações}. É possível, e quanto você cobraria por uma publicação?
+Copiado. Nada foi enviado.

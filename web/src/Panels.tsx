@@ -1,9 +1,10 @@
 /** The optional sections of the desk. Each answers one question a manager asks about a plan. */
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { what, type Colleague } from "./engine/colleague.ts";
-import { capital, count, money, percent, rupees, signed } from "./engine/format.ts";
+import { capital, count, day, money, percent, rupees, signed } from "./engine/format.ts";
+import { ics, later, schedule } from "./engine/calendar.ts";
 import { t } from "./engine/i18n.ts";
-import { MOST_BUDGET, unhurried, type Needed, type StandIn } from "./engine/planner.ts";
+import { MOST_BUDGET, unhurried, type Knock, type Needed, type StandIn } from "./engine/planner.ts";
 import type { Op } from "./engine/reader.ts";
 import type { Brief, Option, Plan, Range } from "./engine/types.ts";
 import { Switch } from "./Sidebar.tsx";
@@ -114,6 +115,53 @@ export function StandIns({ plan, colleague: co }: { plan: Plan; colleague: Colle
           <td>{s.picks.length ? s.picks.map((p) => <span key={p.c.id}><b><bdi>{p.c.id}</bdi></b>, {co.kind(p)}. {t("{n:post:posts}", { n: p.posts })}, {rupees(p.spend)}</span>) : t("Nobody suitable fits. The money stays unspent.")}</td>
           <td>{t("Suitable {w}: {a}. All {w}: {b}.", { w, a: move(s.suitable), b: move(s.all) })}</td></tr>)}</tbody>
       </table></div>
+    </>
+  );
+}
+
+/** What bad luck would do to this plan. */
+export function Stress({ plan, colleague: co }: { plan: Plan; colleague: Colleague }) {
+  const [rows, setRows] = useState<Knock[]>([]), w = what(plan.brief), base = plan.total.mid, top = Math.max(base, ...rows.map((r) => r.total.mid));
+  useEffect(() => {
+    let stop = false; setRows([]);
+    const id = setTimeout(() => unhurried(co.pl.stress(plan), () => stop).then((x) => x && setRows(x)), 250);
+    return () => { stop = true; clearTimeout(id); };
+  }, [plan]);
+  const name = (k: Knock) => k.kind === "prices" ? t("Every price comes in 20% higher") : k.kind === "budget" ? t("The budget is cut by a quarter")
+    : k.kind === "silent" ? t("{id} never posts, and nobody replaces them", { id: k.id }) : t("{id} only gets the low end of my range", { id: k.id });
+  const bar = (v: number, them = false) => <span className="track"><i className={them ? "them" : ""} style={{ width: `${(100 * v) / (top || 1)}%` }} /></span>;
+  return (
+    <>
+      <p>{t("Money shocks are planned again. A creator who lets you down is simply lost.")}</p>
+      <div className="knocks">
+        <div><span>{t("This plan")}</span>{bar(base)}<b>{count(base)} {w}</b></div>
+        {rows.map((r) => { const d = r.total.mid / base - 1; return (
+          <div key={r.kind}><span>{name(r)}{r.stay !== null && <small>{t("{k} of {n} creators stay in the plan.", { k: r.stay, n: plan.picks.length })}</small>}</span>{bar(r.total.mid, true)}<b>{count(r.total.mid)} <small>{Math.abs(d) < 0.005 ? percent(0) : signed(d)}</small></b></div>); })}
+      </div>
+    </>
+  );
+}
+
+const today = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+
+/** Who posts when, and when to stop and look before paying for the rest. */
+export function Calendar({ plan, colleague: co }: { plan: Plan; colleague: Colleague }) {
+  const [start, setStart] = useState(() => later(today(), 7)), { slots, checkpoint } = useMemo(() => schedule(plan, start), [plan, start]);
+  const kinds = new Map(plan.picks.map((p) => [p.c.id, co.kind(p)])), nth = (s: { n: number; of: number }) => t("Post {a} of {b}", { a: s.n, b: s.of });
+  const check = checkpoint && t("Checkpoint on {day}: look at the first posts before paying the remaining {m}. My forecasts are for about {n} days of views, so expect much less by then.", { day: day(checkpoint.date), m: money(checkpoint.held), n: Math.round(10 ** co.pl.intel.meta.ageDays) });
+  const save = () => {
+    const a = document.createElement("a"), name = plan.brief.product || "BackRight";
+    a.href = URL.createObjectURL(new Blob([ics([...slots.map((s) => ({ date: s.date, title: `${s.id}: ${nth(s)}, ${name}`, note: `${kinds.get(s.id)}. ${rupees(s.spend)}` })), ...(checkpoint ? [{ date: checkpoint.date, title: `BackRight: ${name}`, note: check! }] : [])])], { type: "text/calendar" }));
+    a.download = "backright-calendar.ics"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  return (
+    <>
+      <p>{t("Everyone's first post goes out in week one. Later posts wait at least two weeks, so you can see how the first did. This is a rule of thumb, not a forecast.")}</p>
+      <div className="when"><label>{t("First day")} <input type="date" value={start} onChange={(e) => /^\d{4}-\d\d-\d\d$/.test(e.target.value) && setStart(e.target.value)} /></label>
+        <button className="plain" onClick={save}>{t("Add to my calendar")}</button></div>
+      {check && <p><b>{check}</b></p>}
+      <ol className="slots">{slots.map((s) => <li key={s.id + s.n}><b>{day(s.date)}</b><span><bdi>{s.id}</bdi>, {kinds.get(s.id)}. {nth(s)}, {rupees(s.spend)}</span></li>)}</ol>
     </>
   );
 }

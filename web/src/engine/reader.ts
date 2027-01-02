@@ -126,7 +126,7 @@ export function read(raw: string, meta: Meta, plan: Plan | null, looking: string
 
   const cash = cashIn(raw), goal = target(raw);
   // a target and no money: they are asking what it would cost
-  if (plan && goal && !id && !cash.length) return [{ op: "reach", ...goal }];
+  if (goal && !id && !cash.length) { if (plan) return [{ op: "reach", ...goal }]; ops.push({ op: "reach", ...goal }); }
   if (id) {
     const per = raw.match(/(\d+)\s*%/);
     if (cash.length && /price|quot|charg|cost|ask|wants|fee|rate/.test(t)) ops.push({ op: "price", id, value: cash[0] });

@@ -52,11 +52,11 @@ const ASKS: [string, string][] = [
   ["remove", "हटा निकाल काढ সরা বাদ_দ তেస তీసేయ తొలగించ నீக்கு நீக்க કાઢ હટાવ ತೆಗೆ നീക്ക ਹਟਾ ਕੱਢ ହଟା ବାଦ୍ ہٹا نکال quita* elimina* retire* enlève* entfern* rausnehm* nimm remov* tire أزل احذف keluarkan hapus 外し 外す 削除 移除 去掉"],
   ["add", "जोड़ शामिल जोडा সমাবেশ যোগ_কর చేర్చ சேர்க்க ઉમેર ಸೇರಿಸ ചേർക്ക ਜੋੜ ਸ਼ਾਮਲ ଯୋଡ଼ شامل añade* agrega* incluye* ajoute* hinzufüg* nimm_auf adicion* inclua أضف tambahkan masukkan 追加 加入 添加"],
   ["play it safe", "सुरक्षित नाकामी अपयश নিরাপদ ব্যর্থ సురక్షిత విఫల பாதுகாப்ப தோல்வி સલામત નિષ્ફળ ಸುರಕ್ಷಿತ ವಿಫಲ സുരക്ഷിത പരാജയ ਸੁਰੱਖਿਅਤ ਨਾਕਾਮੀ ସୁରକ୍ଷିତ ବିଫଳ محفوظ_کھیل ناکامی cautela prudente fracaso prudent* échec sicher flop vorsichtig com_cautela fracasso الفشل بحذر aman gagal hati-hati 安全 慎重 失敗 稳妥 失败 谨慎"],
-  ["bold big swing", "साहसी जोखिम_लो धाडसी সাহসী ధైర్య துணிச்சல் துணிவ સાહસ ಧೈರ್ಯ ധൈര്യ ਦਲੇਰ ସାହସ جرأت audaz arriesga* audacieu* mutig ousad* جريء berani 大胆"],
+  ["bold big swing", "साहसी जोखिम_लो धाडसी সাহসী ధైర్య துணிச்ச துணிவ સાહસ ಧೈರ್ಯ ധൈര്യ ਦਲੇਰ ସାହସ جرأت audaz arriesga* audacieu* mutig ousad* جريء berani 大胆"],
   ["smaller creators", "छोटे_क्रिएटर छोटे_क्रिएटरों ছোট_ক্রিয়েটর చిన్న_క్రియేటర్ சிறிய_கிரியேட்டர் નાના_ક્રિએટર ಚಿಕ್ಕ_ಕ್ರಿಯೇಟರ್ ചെറിയ_ക്രിയേറ്റ ਛੋਟੇ_ਕ੍ਰਿਏਟਰ ଛୋଟ_କ୍ରିଏଟର چھوٹے_کری creadores_pequeños petits_créateurs kleinere_creator kleine_creator criadores_menores criadores_pequenos محتوى_أصغر kreator_kecil 小さめのクリエイター 小さいクリエイター 较小的创作者 小创作者"],
   ["bigger creators", "बड़े_क्रिएटर मोठे_क्रिएटर মশহুর বড়_ক্রিয়েটর పెద్ద_క్రియేటర్ பெரிய_கிரியேட்டர் મોટા_ક્રિએટર ದೊಡ್ಡ_ಕ್ರಿಯೇಟರ್ വലിയ_ക്രിയേറ്റ ਵੱਡੇ_ਕ੍ਰਿਏਟਰ ବଡ଼_କ୍ରିଏଟର بڑے_کری creadores_grandes grands_créateurs größere_creator criadores_maiores محتوى_أكبر kreator_besar 大きめのクリエイター 较大的创作者 大创作者"],
-  ["likes", "लाइक प्रतिक्रिया लोकांनी_त्यांबद्दल_बोल बात_करें লাইক সাড়া নিয়ে_কথা లైక్ స్పందన గురించి_మాట్లాడ லைக் பற்றிப்_பேச લાઇક પ્રતિભાવ એની_વાત ಲೈಕ್ ಪ್ರತಿಕ್ರಿಯ ಬಗ್ಗೆ_ಮಾತಾಡ ലൈക്ക് പ്രതികരണ ਲਾਈਕ ਹੁੰਗਾਰ ਦੀ_ਗੱਲ ଲାଇକ୍ ପ୍ରତିକ୍ରିୟା لائک ردعمل_دیں کی_بات_کریں me_gusta se_hable interacción j'aime qu'on_en_parle likes reaktionen darüber_reden curtidas que_falem إعجاب تفاعل يتحدث_الناس suka membicarakan いいね 話題に 反応 点赞 互动 讨论"],
-  ["views", "व्यू_ व्ह्यू ভিউ వ్యూస్ பார்வைகள் વ્યૂ ವೀಕ್ಷಣೆ വ്യൂസ് ਵਿਊ ଭ୍ୟୁ ویوز visualizaciones vues aufrufe visualizações مشاهدات tayangan 再生数 观看量"],
+  ["likes", "लाइक प्रतिक्रिया लोकांनी_त्यांबद्दल_बोल बात_करें লাইক সাড়া নিয়ে_কথা లైక్ స్పందన గురించి_మాట్లాడ லைக் பற்றிப்_பேச લાઇક પ્રતિભાવ એની_વાત ಲೈಕ್ ಪ್ರತಿಕ್ರಿಯ ಬಗ್ಗೆ_ಮಾತಾಡ ലൈക്ക പ്രതികരണ ਲਾਈਕ ਹੁੰਗਾਰ ਦੀ_ਗੱਲ ଲାଇକ୍ ପ୍ରତିକ୍ରିୟା لائک ردعمل_دیں کی_بات_کریں me_gusta se_hable interacción j'aime qu'on_en_parle likes reaktionen darüber_reden curtidas que_falem إعجاب تفاعل يتحدث_الناس suka membicarakan いいね 話題に 反応 点赞 互动 讨论"],
+  ["views", "व्यू व्ह्यू ভিউ వ్యూస్ பார்வைகள் વ્યૂ ವೀಕ್ಷಣೆ വ്യൂസ് ਵਿਊ ଭ୍ୟୁ ویوز visualizaciones vues aufrufe visualizações مشاهد tayangan 再生 观看"],
   ["india", "भारत ভারত భారత్ இந்திய ભારત ಭಾರತ ഇന്ത്യ ਭਾਰਤ ଭାରତ بھارت india inde indien índia الهند インド 印度"],
   ["half the budget", "आधा_बजट बजट_आधा निम्मे_बजेट বাজেট_অর্ধেক অর্ধেক_বাজেট సగం_బడ్జెట్ బడ్జెట్_సగం பாதி_பட்ஜெட் અડધું_બજેટ બજેટ_અડધું ಅರ್ಧ_ಬಜೆಟ್ പകുതി_ബജറ്റ് ਅੱਧਾ_ਬਜਟ ਬਜਟ_ਅੱਧਾ آدھا_بجٹ بجٹ_آدھا mitad_del_presupuesto moitié_du_budget halbe_budget halbiere* metade_do_orçamento نصف_الميزانية setengah_anggaran 予算を半分 预算减半"],
   ["trend", "trend_scout"], ["intel", "influencer_intel"], ["audit", "campaign_auditor"],
@@ -77,8 +77,8 @@ const pattern = (stems: string) => stems.split(" ").map((w) => {
   return /^[a-zà-ÿ]/i.test(w) ? `(?<![\\p{L}])${s}${w.endsWith("*") ? "\\p{L}*" : "(?![\\p{L}])"}` : `${s}${end}`;
 }).join("|");
 const compile = (list: [string, string][]) => list.map(([e, s]) => [e, new RegExp(pattern(s), "iu")] as const);
-let ready: { things: ReturnType<typeof compile>; flags: ReturnType<typeof compile>; asks: ReturnType<typeof compile>; not: RegExp; units: [number, RegExp][] } | null = null;
-const book = () => (ready ??= { things: compile(THINGS), flags: compile(FLAGS), asks: compile(ASKS), not: new RegExp(pattern(NOT), "iu"),
+let ready: { things: ReturnType<typeof compile>; flags: ReturnType<typeof compile>; asks: ReturnType<typeof compile>; not: RegExp; units: [number, RegExp][]; wanted: RegExp } | null = null;
+const book = () => (ready ??= { things: compile(THINGS), flags: compile(FLAGS), asks: compile(ASKS), wanted: new RegExp(`¤(\\d+)[\\p{L}\\p{M}]*\\s*(?:de\\s+|回|次)?(?:(${pattern(ASKS.find(([e]) => e === "views")![1])})|(?:${pattern(ASKS.find(([e]) => e === "likes")![1])}))`, "giu"), not: new RegExp(pattern(NOT), "iu"),
   units: UNITS.map(([n, s]) => [n, new RegExp(`(\\d[\\d.,]*)\\s*(?:${pattern(s).replaceAll("(?<![\\p{L}])", "")})`, "giu")]) });
 
 export function inEnglish(raw: string): string {
@@ -86,22 +86,24 @@ export function inEnglish(raw: string): string {
   if (!foreign && !LATIN.has(language())) return raw;
   // someone using a Spanish screen may still type English
   if (!foreign && (raw.match(/\b(?:the|we|our|have|with|and|for|what|drop|them|is|not|i|want)\b/gi)?.length ?? 0) >= 2) return raw;
-  const { things, flags, asks, not, units } = book();
+  const { things, flags, asks, not, units, wanted } = book();
   let s = raw.normalize("NFC").replace(/[\u0966-\u0D6F\u0660-\u06F9\uFF10-\uFF19]/g, (d) => {
     for (const z of ZEROS) { const k = d.charCodeAt(0) - z.charCodeAt(0); if (k >= 0 && k <= 9) return String(k); }
     return d;
   });
   for (const [n, re] of units) s = s.replace(re, (_, d: string) => {
     const x = parseFloat(/^\d+,\d{1,2}$/.test(d) ? d.replace(",", ".") : d.replace(/,/g, ""));
-    return ` ₹${Math.round(x * n)} `;
-  }).replace(/₹\s*₹/g, "₹");
+    return ` ¤${Math.round(x * n)}`;
+  });
+  // "50 lakh views" is a result they want; every other amount is money
+  s = s.replace(/₹\s*¤/g, "₹").replace(wanted, (_, n: string, views?: string) => ` ${n} ${views ? "views" : "likes"} `).replace(/¤(\d+)/g, "₹$1 ");
   const told: string[] = [];
   let product = false;
   for (const part of s.split(/[;!?।۔،、。！？；\n]+|[.,，](?!\d)/)) {
     if (!part.trim()) continue;
     const found = (l: ReturnType<typeof compile>) => l.filter(([, re]) => re.test(part)).map(([e]) => e);
     const [what, bad, ask] = [found(things), found(flags), found(asks)], no = not.test(part);
-    const facts = part.match(/₹\s*[\d.,]+|\bC\s?-?\d{3,5}\b|\d+\s*%/gi) ?? [];
+    const facts = part.match(/\d+ (?:views|likes)\b|₹\s*[\d.,]+|\bC\s?-?\d{3,5}\b|\d+\s*%/gi) ?? [];
     const out: string[] = [];
     if (ask.includes("why")) out.push(no || /ない|不选|不選|\bno\b|\bnicht\b|\bpas\b|\bnão\b|\bbukan\b|ليس|નહ|இல்லை|కాదు|ಇಲ್ಲ|ಯಾಕಿಲ್ಲ|ഇല്ല|ନୁହେଁ|ਨਹੀਂ/iu.test(part) ? "why not" : "why");
     out.push(...ask.filter((a) => a !== "why"));

@@ -200,6 +200,22 @@ export class Planner {
     return { id, picks, suitable: worth / plan.worth - 1, all: this.realistic(this.total(now)).mid / plan.total.mid - 1 };
   }
 
+  /** Four things that go wrong. Money shocks are planned again; a creator letting you down is simply lost. One result per step. */
+  *stress(plan: Plan): Generator<void, Knock[]> {
+    const b = plan.brief, top = plan.picks[0], rest = plan.picks.slice(1), out: Knock[] = [];
+    const stay = (p: Plan) => plan.picks.filter((x) => p.picks.some((y) => y.c.id === x.c.id)).length;
+    const dearer = this.plan(b, plan.options.map((o) => ({ ...o, price: Math.ceil((o.price * 1.2) / STEP) * STEP })));
+    out.push({ kind: "prices", id: "", total: dearer.total, stay: stay(dearer) });
+    yield;
+    const less = this.plan({ ...b, budget: Math.round((b.budget * 0.75) / STEP) * STEP }, plan.options);
+    out.push({ kind: "budget", id: "", total: less.total, stay: stay(less) });
+    yield;
+    out.push({ kind: "silent", id: top.c.id, total: this.realistic(this.total(rest)), stay: null });
+    const k = top.total.low / top.total.mid, weak: Pick = { ...top, perPost: times(top.perPost, k) };
+    out.push({ kind: "low", id: top.c.id, total: this.realistic(this.total([weak, ...rest])), stay: null });
+    return out;
+  }
+
   /** The most one post from this creator could cost before the plan would drop them, or null if the manager insists on them. */
   *ceiling(plan: Plan, id: string): Generator<void, number | null> {
     const b = plan.brief, now = plan.picks.find((p) => p.c.id === id);
@@ -290,6 +306,9 @@ export async function unhurried<T>(steps: Generator<void, T>, stopped = () => fa
     if (s.done) return s.value;
   }
 }
+
+/** One thing going wrong. `stay` counts creators still in the plan, or is null when nobody gets to plan again. */
+export type Knock = { kind: "prices" | "budget" | "silent" | "low"; id: string; total: Range; stay: number | null };
 
 export const REPEAT = [0, 1, 1.92, 2.76];
 

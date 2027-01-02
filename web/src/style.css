@@ -58,6 +58,7 @@ button:disabled { cursor: default; opacity: .5; }
 .say { font-size: 1.15rem; max-width: 60ch; }
 .examples { display: grid; gap: .5rem; justify-items: start; }
 .example { background: none; border: 0; padding: .3rem 0; text-align: start; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .25em; min-height: 36px; }
+.cases { grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: .5rem 2rem; } .cases p { grid-column: 1 / -1; }
 .example:hover { text-decoration-color: var(--ink); }
 
 .desk { min-width: 0; padding: .5rem 0 3rem; display: grid; gap: 1.8rem; }
@@ -171,6 +172,9 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; } legend { padding: 0
 .promise line { stroke-width: 2.2; stroke: var(--line); } .promise .yes { stroke: var(--h1); }
 .target { display: grid; gap: .8rem; align-content: start; } .target fieldset { max-width: 26rem; }
 .standins td, .standins th { text-align: start; vertical-align: top; } .standins td span { display: block; }
+.knocks { display: grid; gap: .9rem; } .knocks > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem .8rem; align-items: end; } .knocks .track { grid-column: 1 / -1; grid-row: 2; } .knocks .track i { height: 12px; } .knocks small { color: var(--soft); font-weight: 400; } .knocks span small { display: block; }
+.when { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center; } .when input { background: var(--sheet); border: 1.5px solid var(--line); border-radius: 10px; min-height: 40px; padding: .2rem .6rem; }
+.slots { list-style: none; margin: 0; padding: 0; } .slots li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .8rem; padding: .35rem 0; border-bottom: 1px solid var(--line); }
 .quote { display: grid; gap: .35rem; } .quote div { display: flex; gap: .5rem; } .quote input { flex: 1; min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: .5rem .7rem; }
 .readout b { font-size: 1.3rem; }
 .curve, .map { display: grid; gap: .7rem; min-width: 0; } .wait { min-height: 340px; }

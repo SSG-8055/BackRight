@@ -388,3 +388,31 @@ Zahle bis zu {m} je Beitrag. Darüber fällt dieser Creator aus dem Plan.
 Du wolltest diesen Creator behalten, daher ändert kein Preis etwas daran.
 Angebot bekommen? Gib den Preis für einen Beitrag ein
 Diesen Preis nehmen
+Wir bringen ein günstiges Smartphone für Cricket Fans heraus. 25 lakh, gern mutig.
+Wir bringen Rucksäcke für die Reise für Studierende heraus. 5 lakh, nur kleinere Creator.
+Wir bringen eine App für die Geldanlage für Menschen in Indien heraus. 20 lakh, bitte vorsichtig.
+Wir bewerben Hundefutter für neue Haustierbesitzer. 4 lakh, ich will Likes.
+Wir bringen ein elektrisches Motorrad in Indien heraus. 50 lakh, nur größere Creator.
+Wir bringen ein Shampoo heraus. Ich brauche 50 lakh Aufrufe. Was würde das kosten?
+günstiges Smartphone
+Reiserucksäcke
+App für die Geldanlage
+Hundefutter
+elektrisches Motorrad
+Shampoo
+Wenn etwas schiefgeht
+Bei Geldproblemen wird neu geplant. Der Anteil eines Creators, der ausfällt, ist einfach verloren.
+Jeder Preis ist 20% höher
+Das Budget sinkt um ein Viertel
+{id} postet nie, und niemand springt ein
+{id} erreicht nur das untere Ende meiner Spanne
+{k} von {n} Creatorn bleiben im Plan.
+Startkalender
+Der erste Beitrag von allen erscheint in der ersten Woche. Spätere Beiträge warten mindestens zwei Wochen, damit du siehst, wie der erste lief. Das ist eine Faustregel, keine Prognose.
+Erster Tag
+In meinen Kalender
+Beitrag {a} von {b}
+Zwischenstopp am {day}: Sieh dir die ersten Beiträge an, bevor du die übrigen {m} zahlst. Meine Prognosen gelten für etwa {n} Tage an Aufrufen, rechne bis dahin also mit viel weniger.
+Einladung kopieren
+Hallo! Wir planen eine Kampagne für {product}, und deine Inhalte ({kind}) passen gut dazu. Wir denken an {n:Beitrag:Beiträge}. Ist das möglich, und was würdest du für einen Beitrag verlangen?
+Kopiert. Es wurde nichts verschickt.

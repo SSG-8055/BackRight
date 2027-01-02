@@ -72,6 +72,7 @@ Open the [live app](https://back-right.vercel.app) and type one of these. No log
 | `We are launching a sunscreen for college students and we have ₹10 lakh.` | one sentence become a costed plan |
 | `Cut the budget to 6 lakh` | who drops out, and what it costs you |
 | `I need 50 lakh views` | it work back to the budget that would take |
+| `We are launching a shampoo. I need 50 lakh views.` | it start from the result and find the budget |
 | `Why not C645?` | it try the famous name, and show you the damage |
 | `बजट 5 लाख कर दो` | it follow you into Hindi |
 | Switch off **Influencer Intel** on the left | what the plan looks like without the trained model |
@@ -84,6 +85,9 @@ Open the [live app](https://back-right.vercel.app) and type one of these. No log
 - **What would more money buy?** See the plan at a quarter of the budget, or at two and a half times it.
 - **Need a certain number of views?** Set the target and how sure you must be, and it finds about the smallest budget that gets there.
 - **What if someone says no?** Each creator has a stand-in, paid for only with the money they free up.
+- **What if things go wrong?** See the plan after a 20% price rise, a budget cut, or your biggest creator letting you down.
+- **When does it all go out?** A launch calendar spaces the posts, marks the day to stop and check, and exports to Google Calendar, Outlook or Apple Calendar.
+- **Ready to reach out?** Copy an invitation for any creator. Nothing is sent for you.
 - **How hard should you bargain?** Open a creator to see the most their post is worth to this plan. Type a real quote and it plans again.
 - **Who else was there?** Every creator it compared is on one map, by price and forecast. Try any of them by number.
 - **Where are topics heading?** Six-week forecasts, each with its range.

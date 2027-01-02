@@ -388,3 +388,31 @@ Payez jusqu'à {m} par publication. Au-delà, ce créateur sort du plan.
 Vous avez demandé à le garder, donc aucun prix ne l'écarte.
 Vous avez un devis ? Saisissez le prix d'une publication
 Utiliser ce prix
+Nous lançons un smartphone à petit prix pour les fans de cricket. 25 lakh, soyez audacieux.
+Nous lançons des sacs à dos de voyage pour les étudiants. 5 lakh, petits créateurs uniquement.
+Nous lançons une appli d'investissement pour les gens en Inde. 20 lakh, restez prudent.
+Nous faisons connaître des croquettes pour chiens aux nouveaux maîtres d'animaux. 4 lakh, je veux des j'aime.
+Nous lançons une moto électrique en Inde. 50 lakh, grands créateurs uniquement.
+Nous lançons un shampoing. Il me faut 50 lakh vues. Combien cela coûterait-il ?
+smartphone à petit prix
+sacs à dos de voyage
+appli d'investissement
+croquettes pour chiens
+moto électrique
+shampoing
+Si les choses tournent mal
+Les chocs d'argent sont replanifiés. La part d'un créateur qui fait défaut est simplement perdue.
+Tous les prix augmentent de 20%
+Le budget baisse d'un quart
+{id} ne publie jamais, et personne ne prend sa place
+{id} n'atteint que le bas de ma fourchette
+{k} créateurs sur {n} restent dans le plan.
+Calendrier de lancement
+La première publication de chacun sort la première semaine. Les suivantes attendent au moins deux semaines, pour que vous voyiez le résultat de la première. C'est une règle pratique, pas une prévision.
+Premier jour
+Ajouter à mon calendrier
+Publication {a} sur {b}
+Point d'étape le {day} : regardez les premières publications avant de payer les {m} restants. Mes prévisions portent sur environ {n} jours de vues, attendez-vous donc à bien moins d'ici là.
+Copier une invitation
+Bonjour ! Nous préparons une campagne pour {product}, et votre contenu ({kind}) semble bien convenir. Nous pensons à {n:publication:publications}. Est-ce possible, et combien demanderiez-vous pour une publication ?
+Copié. Rien n'a été envoyé.

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
+import { ics, later, schedule } from "../src/engine/calendar.ts";
 import { Colleague } from "../src/engine/colleague.ts";
 import { defaults } from "../src/engine/planner.ts";
 import { amounts, apply, read, target, valid } from "../src/engine/reader.ts";
@@ -137,4 +138,32 @@ test("a creator stays at their highest price and goes just above it", () => {
   }
   const asked = { ...brief, keep: [plan.picks[0].c.id] };
   assert.equal(finish(planner.ceiling(planner.plan(asked), asked.keep[0])), null);
+});
+
+test("a first message with a target and no money asks what the target costs", () => {
+  const ops = read("We are launching a shampoo. I need 50 lakh views. What would it cost?", intel.meta, null, null);
+  assert.ok(ops.some((o) => o.op === "reach" && o.value === 5000000) && !ops.some((o) => o.op === "budget"));
+  assert.ok(!read("Launching a shampoo, 10 lakh, I want 50 lakh views", intel.meta, null, null).some((o) => o.op === "reach"));
+});
+
+test("stress results are never better than the plan where that is impossible", () => {
+  const rows = finish(planner.stress(plan)), of = (k: string) => rows.find((r) => r.kind === k)!;
+  assert.equal(rows.length, 4);
+  assert.ok(of("silent").total.mid < of("low").total.mid && of("low").total.mid < plan.total.mid);
+  for (const k of ["prices", "budget"]) assert.ok(of(k).stay! >= 0 && of(k).stay! <= plan.picks.length);
+  const one = planner.plan({ ...brief, maxCreators: 1 });
+  assert.equal(finish(planner.stress(one)).find((r) => r.kind === "silent")!.total.mid, 0);
+});
+
+test("the calendar holds every post, and stops to look before the second round", () => {
+  const { slots, checkpoint } = schedule(plan, "2028-02-25");
+  assert.equal(slots.length, plan.picks.reduce((s, p) => s + p.posts, 0));
+  assert.equal(slots.reduce((s, x) => s + x.spend, 0), plan.spend);
+  for (const s of slots) {
+    if (s.n === 1) assert.ok(s.date >= "2028-02-25" && s.date <= "2028-03-02" && s.date < checkpoint!.date);
+    else { const before = slots.find((x) => x.id === s.id && x.n === s.n - 1)!; assert.ok(s.date >= later(before.date, 14) && s.date > checkpoint!.date); }
+  }
+  assert.equal(later("2028-02-28", 2), "2028-03-01");
+  const file = ics([{ date: "2028-12-31", title: "C1, a; b " + "\u0938".repeat(60) }], new Date(0)), lines = file.split("\r\n");
+  assert.ok(file.includes("SUMMARY:C1\\, a\\; b") && file.includes("DTEND;VALUE=DATE:20290101") && lines.every((l) => Buffer.byteLength(l) <= 75));
 });
